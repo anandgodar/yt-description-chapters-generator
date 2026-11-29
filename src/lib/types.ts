@@ -234,6 +234,9 @@ export interface Unit {
   readonly startMs: number | null;
   /** First cited segment index. */
   readonly firstSegment: number;
+  /** Punctuated input only: UTF-16 span in the joined segment stream (see generate/units.ts). */
+  readonly streamStart?: number;
+  readonly streamEnd?: number;
 }
 
 export interface CheckContext {

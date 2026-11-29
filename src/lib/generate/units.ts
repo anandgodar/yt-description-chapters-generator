@@ -69,9 +69,10 @@ export function buildUnits(transcript: Transcript, index: TranscriptIndex): Unit
   const segs = transcript.segments;
   if (segs.length === 0) return [];
   const units: Unit[] = [];
-  const push = (text: string, citations: number[]) => {
+  const push = (text: string, citations: number[], span?: [number, number]) => {
     const first = citations[0]!;
-    units.push({ index: units.length, text: collapseWhitespace(text), citations, startMs: segs[first]!.startMs, firstSegment: first });
+    units.push({ index: units.length, text: collapseWhitespace(text), citations, startMs: segs[first]!.startMs, firstSegment: first,
+      ...(span ? { streamStart: span[0], streamEnd: span[1] } : {}) });
   };
 
   if (transcript.punctuated) {
@@ -79,9 +80,9 @@ export function buildUnits(transcript: Transcript, index: TranscriptIndex): Unit
     for (const [a, b] of sentenceSpans(text, transcript.language)) {
       const s0 = segmentAt(starts, a);
       const s1 = segmentAt(starts, b - 1);
-      push(text.slice(a, b), Array.from({ length: s1 - s0 + 1 }, (_, k) => s0 + k));
+      push(text.slice(a, b), Array.from({ length: s1 - s0 + 1 }, (_, k) => s0 + k), [a, b]);
     }
-    return units.filter((u) => u.text !== '');
+    return units.filter((u) => u.text !== '').map((u, i) => ({ ...u, index: i }));
   }
 
   const untimed = segs.every((s) => s.startMs === null);

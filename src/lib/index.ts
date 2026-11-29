@@ -8,3 +8,10 @@ export { parseDuration, formatTimestamp, parseTimestamp } from './parse/timestam
 export { buildUnits } from './generate/units';
 export { checkGrounding } from './ground/grounding';
 export { validateTitle } from './validate/title';
+export { generateDraft } from './generate/index';
+export { segmentTopics } from './generate/topics';
+export { evaluateCopyTargets } from './copy/evaluate';
+export { validateChapters } from './validate/chapters';
+export { copyConfirmation } from './validate/messages';
+export { detectFormat } from './parse/detect';
+export { normalizeInput } from './text/normalize';
