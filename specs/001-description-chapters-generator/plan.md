@@ -60,8 +60,12 @@ and word-split with `Intl.Segmenter` either way (research, shared definitions).
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Checked against constitution v1.2.0 (amendment to Principle V **pending owner approval**),
-Principles I–VII and Input & Output Handling.
+Checked against the **approved constitution v1.1.0** (`.specify/memory/constitution.md`) and,
+where noted, the **proposed v1.2.0** amendment to Principle V
+(`.specify/memory/constitution-v1.2.0-proposed.md`, **pending owner approval**), Principles I–VII
+and Input & Output Handling. Every row except the second Principle V row holds under v1.1.0 as
+approved; that row passes only if v1.2.0 is approved. Implementation never edits either
+constitution file; approving the amendment is the owner's action.
 
 | Principle / section | Requirement | How this plan meets it | Status |
 |---|---|---|---|
@@ -81,7 +85,7 @@ Principles I–VII and Input & Output Handling.
 | III | Optional AI step | Out of scope for this feature; nothing built | ✅ (n/a) |
 | IV. Creator control | Edit everything; re-check every edit; no posting; one-click/one-key copy with omitted count; regenerate warns | Edit reducers, copy shortcuts (R-17), `<dialog>` confirm | ✅ |
 | V. Test what matters | Parser/validator/grounding unit tests before UI polish; message assertions; multi-byte byte test | Task order will follow; catalogue tests assert messages | ✅ |
-| V | Real fixtures for the creator's language; labelled synthetic allowed for languages/scripts the creator does not publish in (v1.2.0) | 2 real English transcripts (the creator's language) + 10 derived variants with recorded provenance; non-English and RTL covered by labelled synthetic fixtures (FX-1) | ✅ once FX-1 is committed and v1.2.0 is approved — blocking task FX-1 below |
+| V | v1.1.0 (approved): real fixtures, including non-English and RTL. Proposed v1.2.0: real fixtures for the creator's language; labelled synthetic allowed for languages/scripts the creator does not publish in | 2 real English transcripts (the creator's language) + 10 derived variants with recorded provenance; non-English and RTL covered by labelled synthetic fixtures (FX-1) | ⚠️ Conditional: deviation under approved v1.1.0 (Complexity Tracking #1); ✅ only once v1.2.0 is approved and FX-1 is committed and green |
 | VI. Simple & fast | Static SPA; every runtime dep justified; benchmarks < 1 s / < 100 ms | React only (justified below); `npm run bench` (reference M1) + Chromium timing assertion in the e2e test (R-14) | ✅ |
 | VII. Accessible | Keyboard, live regions, not colour alone, AA contrast, 200% zoom | [contracts/ui.md](contracts/ui.md); axe in e2e + manual smoke check | ✅ |
 | Input & Output Handling | No timestamps; < 30 s; existing lists; `M:SS`/`H:MM:SS`; input forms; 5 MB; Unicode/`Intl.Segmenter`/RTL; no drafts saved | R-6, R-7 (incl. UTF-16 "save as UTF-8" message), R-9, R-12; `dir="auto"` | ✅ (RTL untested until FX-1) |
@@ -95,14 +99,16 @@ renderer saves real code. Nothing else ships: tokenising uses `Intl.Segmenter`, 
 fixtures-suite and generator tasks).** Add at least one non-English fixture written without spaces
 (Japanese or Chinese) and at least one right-to-left fixture (Arabic or Hebrew), timed, ≥ 2 minutes
 each, plus an untimed version of the RTL one. Real transcripts are preferred; **synthetic ones are
-acceptable for these non-English/RTL cases only if labelled** (constitution v1.2.0, Principle V) (`synthetic` in the filename, a
+acceptable for these non-English/RTL cases only if labelled** (proposed constitution v1.2.0, Principle V, pending owner approval; under approved v1.1.0 they are a recorded deviation and are labelled "pending the v1.2.0 amendment") (`synthetic` in the filename, a
 "synthetic fixture" note inside the file, and an entry in `tests/fixtures/README.md`). The fixtures
 suite runs SC-002a/SC-005/SC-008 and the byte, grapheme-position and word-split checks on them
 (research R-15). Neither FX-1 nor the feature may be marked done until they are committed and green.
 
-**Gate result (post-analysis, v1.2.0)**: **PASS, with two conditions** — (1) the project owner
-approves the v1.2.0 amendment to Principle V (until then the Principle V row falls back to the
-v1.1.0 deviation in Complexity Tracking); (2) blocking task FX-1 is committed and green. The Phase 1
+**Gate result (post-analysis)**: **CONDITIONAL.** Against approved v1.1.0: PASS with one recorded
+deviation (Principle V, Complexity Tracking #1), so the feature can be built but not declared done.
+It becomes a full PASS only when (1) the project owner approves the v1.2.0 amendment to Principle V
+(an owner action; no task edits the constitution) and (2) blocking task FX-1 is committed and
+green. If v1.2.0 is not approved, T118 stays unchecked and is reported. The Phase 1
 design introduced no new dependency, storage, network path or rule outside the constitution, and
 the blocking matrix is copied row-for-row from FR-019a. The former deviation on Principle II (English
 lists applied to every transcript) is removed by the Transcript language field.
@@ -275,17 +281,19 @@ keyboard, service worker). Vitest's config includes only `tests/unit`, `tests/fi
 | Shape-only chapter-list rule misreads a short-line timestamped transcript | Spec-mandated; parse summary always says how input was read. |
 | Unpunctuated captions give run-on hook/summary lines | Accepted (R-2); creator edits; grounded by construction. |
 | Tuning values (W, `√L`, spacing, thresholds) give weak chapters on some videos | Values fixed in `params.ts` (full list in R-16); changes are reviewed against all fixtures, never per fixture. Only 2 real episodes (one speaker) back these values today. |
-| No non-English/RTL fixtures yet; 2 real English ones only | Blocking task FX-1 (labelled synthetic, allowed by constitution v1.2.0); gate is conditional until it is done and the amendment is approved. |
+| No non-English/RTL fixtures yet; 2 real English ones only | Blocking task FX-1 (labelled synthetic, allowed only by the proposed v1.2.0, pending owner approval); gate is conditional until it is done and the amendment is approved. |
+| Japanese token expectations come from `Intl.Segmenter` itself, so they prove agreement with ICU, not linguistic correctness | Stated in `tests/fixtures/README.md`; owner (or a Japanese reader) spot-checks 5 cues. |
 | Chromium timing assertion flaky on slow CI hardware | Budgets are the constitution's; a failure is investigated, not relaxed (R-14). |
 | YouTube Help pages not yet re-checked | `release-check` blocks release (constitution). |
 
 ## Complexity Tracking
 
-No deviations from constitution v1.2.0.
+Against approved **v1.1.0**: one deviation (#1 below) until the owner approves v1.2.0. Against
+proposed **v1.2.0**: no deviations.
 
 | # | Former deviation | Resolved by | Status |
 |---|---|---|---|
-| 1 | Principle V (v1.1.0): tests use *real* fixtures, including non-English and right-to-left text. The repo has only 2 real transcripts, both English. | Constitution v1.2.0: real transcripts stay required for the creator's language (English, met by the 2 real episodes); labelled synthetic fixtures are allowed for non-English and RTL (FX-1). | **Pending owner approval of v1.2.0.** If the owner does not approve it, this returns to a recorded v1.1.0 deviation and the feature cannot be declared done. |
+| 1 | Principle V (v1.1.0): tests use *real* fixtures, including non-English and right-to-left text. The repo has only 2 real transcripts, both English. | Constitution v1.2.0: real transcripts stay required for the creator's language (English, met by the 2 real episodes); labelled synthetic fixtures are allowed for non-English and RTL (FX-1). | **Open deviation under approved v1.1.0; pending owner approval of v1.2.0.** Only the owner approves the amendment; implementation never edits a constitution file. Until approval, the synthetic fixtures are labelled "pending the v1.2.0 amendment", T118 stays unchecked, and the feature cannot be declared done. |
 | 2 | Principle II: content words and fillers depend on the transcript's language; v1 applied the English lists to every transcript. | Transcript language field (FR-007b): Other uses no lists. | Removed (analysis finding C1). |
 
 Known limitation, not a deviation: generation quality is backed by one speaker's two English

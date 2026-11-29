@@ -10,7 +10,24 @@ description: "Task list for the YouTube Description & Chapters Generator"
 **Prerequisites**: [plan.md](plan.md), [spec.md](spec.md), [research.md](research.md),
 [data-model.md](data-model.md), [contracts/](contracts/), [quickstart.md](quickstart.md)
 
-**Tests**: REQUIRED. Constitution v1.2.0 Principle V and the plan's implementation order require
+> **Never weaken, delete or loosen a test to make it pass; if an expectation is wrong, fix the
+> expectation with a written reason in the task note.**
+
+**Implement rules (apply to `/speckit-implement` and anyone running these tasks)**:
+
+- **Owner-only tasks** are tagged **[OWNER]** (T116's reference-machine run, T117, T119). Implement
+  stops after the last non-owner task, lists the [OWNER] tasks as outstanding, and never writes
+  results, dates or "pass" for a check it did not run to `docs/validation.md` (it may create the
+  file with empty, clearly marked "not yet run — owner" sections).
+- **The constitution is never edited by implement.** No task may modify
+  `.specify/memory/constitution.md` or `.specify/memory/constitution-v1.2.0-proposed.md`.
+
+**Constitution status**: the approved constitution is **v1.1.0**. The v1.2.0 amendment to
+Principle V (labelled synthetic fixtures allowed for languages/scripts the creator does not publish
+in) is saved as `.specify/memory/constitution-v1.2.0-proposed.md` and is **pending owner approval**.
+References to "v1.2.0" below mean that proposed amendment.
+
+**Tests**: REQUIRED. Constitution Principle V (approved v1.1.0; unchanged in proposed v1.2.0) and the plan's implementation order require
 parser, validator and grounding tests and fixtures before implementation and before any UI
 polish. Every test task below is written first and MUST fail before the matching implementation
 task starts. Validator tests assert the exact message text from
@@ -23,6 +40,7 @@ independently testable increment. US2 and US3 build on US1, as the spec states.
 
 - **[P]**: Can run in parallel (different files, no dependency on an unfinished task)
 - **[Story]**: US1, US2, US3 (user-story phases only)
+- **[OWNER]**: only the project owner can do this (real hardware, VoiceOver, a live YouTube account); implement does not run it or record results for it
 - Paths are from the repository root (single project, plan.md "Project Structure")
 - `R-n` = a decision in [research.md](research.md); field citations use
   `data-model.md` `Entity.field`; constraints are not restated unless a task narrows them
@@ -40,14 +58,14 @@ independently testable increment. US2 and US3 build on US1, as the spec states.
 **Purpose**: Scaffold the static Vite + React + TypeScript project described in plan.md.
 
 - [ ] T001 Create the directory skeleton from plan.md "Project Structure": `src/lib/{text/lang,parse,generate,ground,validate,copy,edit}`, `src/ui/{components,platform}`, `src/sw`, `scripts`, `tests/{fixtures/transcripts/derived,fixtures/edge,unit,fixtures-suite,bench,e2e}` (leave the two real files in `tests/fixtures/transcripts/` untouched)
-- [ ] T002 Create `package.json` (`"type": "module"`, `engines.node` 24) with exact pinned versions (R-8): runtime `react`, `react-dom` (19.x) only; dev `vite`, `@vitejs/plugin-react`, `typescript` (5.x), `vitest`, `@playwright/test`, `@axe-core/playwright`, `@types/react`, `@types/react-dom`, plus `tsx` for running `scripts/*.ts`; scripts `dev`, `build`, `preview`, `typecheck` (`tsc --noEmit`), `test`, `test:fixtures`, `bench`, `e2e`, `fixtures`, `release-check`; run `npm install` to produce `package-lock.json`
+- [ ] T002 Create `package.json` (`"type": "module"`, `engines.node` 24) with exact pinned versions (R-8): runtime `react`, `react-dom` (19.x) only; dev `vite`, `@vitejs/plugin-react`, `typescript` (5.x), `vitest`, `@playwright/test`, `@axe-core/playwright`, `@types/react`, `@types/react-dom`, plus `tsx` for running `scripts/*.ts`; scripts `dev`, `build`, `preview`, `typecheck` (`tsc --noEmit`), `test`, `test:fixtures`, `bench`, `e2e`, `fixtures`, `release-check`; run `npm install` to produce `package-lock.json`, then `npx playwright install chromium` (one-time browser download needed by T005/T113, quickstart.md "Prerequisites")
 - [ ] T003 [P] Create `tsconfig.json`: `strict: true`, `target`/`lib` ES2022 + DOM, `jsx: react-jsx`, `moduleResolution: bundler`, `noEmit`, include `src`, `tests`, `scripts`, `vite.config.ts`, `playwright.config.ts`
 - [ ] T004 [P] Create `vite.config.ts` with `@vitejs/plugin-react`, `build.target: 'es2022'`, and a Vitest `test` block: `npm test` includes only `tests/unit/**`, `npm run test:fixtures` only `tests/fixtures-suite/**`, `npm run bench` only `tests/bench/**` (environment `node`); leave a marked spot for the CSP and service-worker plugins added in T111
 - [ ] T005 [P] Create `playwright.config.ts`: `testDir: tests/e2e`, Chromium project only, `webServer` = `npm run build && npm run preview` on port 4173, clipboard-read/write permissions granted
 - [ ] T006 [P] Create `index.html` (`<html lang="en">`, `<div id="root">`, `<script type="module" src="/src/ui/main.tsx">`, no external fonts/scripts/links) and a placeholder `src/ui/main.tsx` that renders an empty `App`
 - [ ] T007 [P] Extend `.gitignore` with `node_modules/`, `dist/`, `test-results/`, `playwright-report/`, `coverage/`
 
-**Checkpoint**: `npm run typecheck`, `npm test` (no tests yet) and `npm run build` succeed.
+**Checkpoint**: `npm run typecheck`, `npm test` (no tests yet) and `npm run build` succeed, and `npx playwright install chromium` has completed.
 
 ---
 
@@ -69,7 +87,7 @@ parser and grounding tests and fixtures are here, ahead of all UI work.
 ### Text utilities (tests first)
 
 - [ ] T012 [P] Write `tests/unit/text/en.test.ts`: read plan.md, extract the six fenced lists under "English word lists" (stopword groups A, B, C, filler-removal words, filler-removal phrases, abbreviations), and assert the exported arrays from `src/lib/text/lang/en.ts` equal them when sorted (A has 250 entries)
-- [ ] T013 [P] Write `tests/unit/text/normalize-tokenize.test.ts`: BOM strip, CRLF/CR → LF, NFC; comparison key rules (`don’t` = `don't`; pinned consequences `STRASSE`→`strasse` ≠ `straße`, `İ`→`i̇` ≠ `i`, `ΟΔΟΣ`→`οδος`); word tokens via `Intl.Segmenter('en')` `isWordLike` keep `i'll`, `re-check`; Japanese sample splits into the expected token list; number detection (`3.5`, `1,000`, and `twenty` only for `'en'`); content-token rule for `'en'` (stopword groups A/B/C excluded, digit numbers included) and for `'other'` (every word token is a content token, `in`/`me`/`twenty` included, FR-007b)
+- [ ] T013 [P] Write `tests/unit/text/normalize-tokenize.test.ts`: BOM strip, CRLF/CR → LF, NFC; comparison key rules (`don’t` = `don't`; pinned consequences `STRASSE`→`strasse` ≠ `straße`, `İ`→`i̇` ≠ `i`, `ΟΔΟΣ`→`οδος`); word tokens via `Intl.Segmenter('en')` `isWordLike` keep `i'll`, `re-check`; Japanese sample splits into the token list `Intl.Segmenter('ja')` gives (expectation recorded from Intl.Segmenter, not hand-checked); number detection (`3.5`, `1,000`, and `twenty` only for `'en'`); content-token rule for `'en'` (stopword groups A/B/C excluded, digit numbers included) and for `'other'` (every word token is a content token, `in`/`me`/`twenty` included, FR-007b)
 - [ ] T014 [P] Write `tests/unit/text/count.test.ts`: `utf8ByteLength` equals `new TextEncoder().encode(s).length` for ASCII, Latin-1, CJK, Arabic, emoji + ZWJ sequences, lone surrogates; `charCount` = UTF-16 code units (R-4); grapheme position helper converts a UTF-16 offset to 1-based line/character in grapheme clusters
 - [ ] T015 [P] Create `src/lib/text/lang/en.ts` exporting `STOPWORDS_A`, `STOPWORDS_B`, `NUMBER_WORDS`, `FILLER_WORDS`, `FILLER_PHRASES` (`you know`), `ABBREVIATIONS` exactly as in plan.md "English word lists", plus a combined `STOPWORDS` set
 - [ ] T016 Implement `src/lib/text/normalize.ts` (input normalisation and `comparisonKey`) and `src/lib/text/tokenize.ts` (word tokens with UTF-16 offsets, `isNumber(key, language)`, `isStopword(key, language)`, `isContentToken(key, language)`; `'other'` uses no list) per research "Shared definitions" so T013 passes
@@ -89,10 +107,10 @@ parser and grounding tests and fixtures are here, ahead of all UI work.
 
 ### Fixtures (FX-1 is blocking)
 
-- [ ] T024 Create `tests/fixtures/README.md`: provenance table for every fixture (the two real episodes with owner permission, each derived file with its source and transformation from R-15, each edge file, each FX-1 file with author, method and the word `synthetic` where it applies)
+- [ ] T024 Create `tests/fixtures/README.md`: provenance table for every fixture (the two real episodes with owner permission, each derived file with its source and transformation from R-15, each edge file, each FX-1 file with author, method and the word `synthetic` where it applies). Each FX-1 entry MUST say it is "pending the v1.2.0 amendment" (approved constitution v1.1.0 Principle V asks for real fixtures; these synthetic files are a stop-gap until the owner approves v1.2.0 or supplies real transcripts). The `synthetic-ja-01.tokens.json` entry MUST state honestly how its expectations were made: generated with `Intl.Segmenter('ja', { granularity: 'word' })` (`isWordLike`) on Node 24's ICU, **not** checked by hand, so the suite only proves the app's tokenizer agrees with `Intl.Segmenter`, not that the splits are linguistically right; and it is marked **[OWNER] spot-check pending: 5 cues** (owner or a Japanese reader checks the token lists of 5 named cues and records the result and date in the README)
 - [ ] T025 Write `scripts/derive-fixtures.ts` (`npm run fixtures`): deterministically write the 10 derived fixtures listed in R-15 into `tests/fixtures/transcripts/derived/` (`ep01-hourless.vtt`, `ep03-styled.vtt`, `ep03-bom-crlf.srt`, `ep01-no-numbers.srt`, `ep03-overlap.srt`, `ep01-youtube-copy.txt`, `ep03-inline.txt`, `ep03-untimed.txt`, `long-64min.srt` = ep01+ep03+ep01 time-shifted past 1 hour, `rolling-ep01.vtt`), each with a header/NOTE naming source and transformation where the format allows; also write `derived/manifest.json` with expected cue count and first/last cue start/end ms per file (computed from the real source times, not by the app's parser); run it and commit the outputs; a second run must produce no git diff
 - [ ] T026 [P] Write hand-made edge fixtures in `tests/fixtures/edge/`: `chapter-list-story1-s3.txt` (`00:00 Intro` / `04:15 Setup` / `1:02:03 Wrap up`), `chapter-list-story1-s6.txt` (`0:00 Intro` / `0:05 Setup` / `3:00 Demo`), `short-20s.srt` (< 30 s), `bad-timing.srt` (line 57-style invalid `00:01:6,000`), `empty.txt`, `binary.bin`, `utf16le-bom.srt`, `utf16-nobom.srt`, `duplicate-ts.txt` (plain text with repeated timestamps), `no-terminators.srt`, `abbrev-decimal.txt` (`Dr. Smith paid 3.5 dollars.`); the > 5 MB input is generated inside the test at run time, never committed
-- [ ] T027 **FX-1 (BLOCKING, plan.md / R-15)**: add `tests/fixtures/transcripts/synthetic-ja-01.srt` (Japanese, no spaces between words, timed, ≥ 2 minutes, ≥ 40 cues, punctuated with `。`), `tests/fixtures/transcripts/synthetic-ar-01.srt` (Arabic RTL, timed, ≥ 2 minutes, ≥ 40 cues, punctuated with `؟` and `.`, containing no `<` or `>`), and `tests/fixtures/transcripts/synthetic-ar-01-untimed.txt` (same Arabic text as paragraphs); each file's first cue/first line says "synthetic fixture, written for tests"; add `tests/fixtures/transcripts/synthetic-ja-01.tokens.json` with a hand-checked expected word-token list for its first 5 cues; register all four in `tests/fixtures/README.md` (the three-place labelling rule of constitution v1.2.0, Principle V). Replace with real transcripts when the owner supplies them. This task gates T040, T041, every generator task and "feature done"
+- [ ] T027 **FX-1 (BLOCKING, plan.md / R-15)**: add `tests/fixtures/transcripts/synthetic-ja-01.srt` (Japanese, no spaces between words, timed, ≥ 2 minutes, ≥ 40 cues, punctuated with `。`), `tests/fixtures/transcripts/synthetic-ar-01.srt` (Arabic RTL, timed, ≥ 2 minutes, ≥ 40 cues, punctuated with `؟` and `.`, containing no `<` or `>`), and `tests/fixtures/transcripts/synthetic-ar-01-untimed.txt` (same Arabic text as paragraphs); each file's first cue/first line says "synthetic fixture, written for tests"; add `tests/fixtures/transcripts/synthetic-ja-01.tokens.json` with the expected word-token list for its first 5 cues, generated once with `Intl.Segmenter('ja', { granularity: 'word' })` word-like segments (not a hand check; the file's top-level `"method"` field says so, and `"ownerSpotCheck": "pending"` marks the 5-cue owner spot-check); register all four in `tests/fixtures/README.md` (the three-place labelling rule of proposed constitution v1.2.0, Principle V), each labelled "pending the v1.2.0 amendment". Replace with real transcripts when the owner supplies them. This task gates T040, T041, every generator task and "feature done"
 
 ### Parsers (tests first)
 
@@ -138,7 +156,7 @@ and every title uses only words from its section. Story 1 scenarios 1–7 pass.
 - [ ] T047 [P] [US1] Write `tests/unit/validate/chapters.test.ts`: a passing list; one failing case per rule with exact catalogue message and `location.chapter` — `chapters.first-at-zero`, `chapters.min-count`, `chapters.min-length`, `chapters.ascending` (earlier and duplicate time), `chapters.bad-time`, `chapters.empty-title` (time-only line), `chapters.last-before-end` fail, and `skipped` note with `severity: 'note'` when `end` is null (FR-013a); existing-list forms `00:00`, `04:15`, `1:02:03` parse; Story 1 scenario 6 list fails `chapters.min-length` for chapter 1
 - [ ] T048 [P] [US1] Write `tests/unit/generate/topics.test.ts` (R-1) with small synthetic token streams: candidates only at unit starts with strictly later times; W = `clamp(floor(T / (2 × cap)), 10, 80)`; cosine block similarity with empty-block candidates dropped; two width-5 smoothing passes; depth, plateau → rightmost peak, Hearst cutoff; spacing examples (45 s cap 3 → 10 s; 12:00 cap 6 → 60 s; 21:10 cap 10 → 63 s); floored-second spacing checks against `0:00`, accepted candidates and the end; tie-break depth → earlier time → lower unit index; min-of-three passes 2 and 3; equal inputs give equal output
 - [ ] T049 [P] [US1] Write `tests/unit/generate/titles.test.ts` (R-3b): opening window 40 words / 5 segments; run length 2–8 punctuated, 2–5 unpunctuated; never crosses a unit boundary, punctuation, or a cue pause (gap > 0 ms) in unpunctuated input; no stopword at either edge (with `'other'` there are no stopwords, so the edge rule rejects nothing, FR-007b); ≥ 2 distinct content keys; score `Σ salience / √L` with tie → earlier start → shorter; duplicate key sequence of an earlier title skipped; window grows to the whole section; no candidate → empty title, item flagged "no title found"; title text is the exact source substring, whitespace collapsed
-- [ ] T050 [P] [US1] Write `tests/unit/generate/chapters.test.ts`: chapter cap `max(3, floor(lengthS / 120))` from known length (R-6: duration, else max cue end, else last plain timestamp); Story 1 scenario 1 (12-minute input → 3–6 chapters, first `0:00`); FR-012 formatting incl. `H:MM:SS` on `derived/long-64min.srt`; `edge/short-20s.srt` → `too-short` with measured length message, plain-text variant with the "at least … enter its duration" wording; `not-enough-material`; untimed input → `no-timestamps`; `edge/duplicate-ts.txt` never yields two chapters with the same start; chapter-list input → origin `existing-list`, chaptersState `{ kind: 'ok' }`, every item status `user` with `raw` set, even for a 20 s list; ids `ch-<n>`
+- [ ] T050 [P] [US1] Write `tests/unit/generate/chapters.test.ts`: chapter cap `max(3, floor(lengthS / 120))` from known length (R-6: duration, else max cue end, else last plain timestamp); Story 1 scenario 1 (12-minute input → 3–6 chapters, first `0:00`; the 12-minute input is built in the test by trimming the real `spec-kit-ep01.srt` to the cues that start before 12:00, never a separate committed or invented fixture); FR-012 formatting incl. `H:MM:SS` on `derived/long-64min.srt`; `edge/short-20s.srt` → `too-short` with measured length message, plain-text variant with the "at least … enter its duration" wording; `not-enough-material`; untimed input → `no-timestamps`; `edge/duplicate-ts.txt` never yields two chapters with the same start; chapter-list input → origin `existing-list`, chaptersState `{ kind: 'ok' }`, every item status `user` with `raw` set, even for a 20 s list; ids `ch-<n>`
 - [ ] T051 [P] [US1] Write `tests/unit/copy/chapters-target.test.ts`: chapters copy text per [contracts/output-format.md](contracts/output-format.md) (generated → `timeText + " " + title`; unedited existing → `raw`; empty title → `timeText` only and blocked); title failures block the chapters target; skipped last-chapter check is a note and does not block (Story 1 scenario 7) and runs once a duration is given; flagged chapter left out and counted in `omittedFlagged`; FR-024a: 3 chapters with one flagged → blocked with the attribution suffix naming the chapter and `causedBy` set; Story 1 scenario 6 blocks chapters; `copyConfirmation` gives `Copied 5 chapters. No flagged lines were left out.`, `Copied 5 chapters. 1 flagged line was left out.` and `… 2 flagged lines were left out.` for 0/1/2 omitted, and the blocked message (with attribution suffix) when blocked (FR-024, output-format.md)
 
 ### Implementation for User Story 1
@@ -263,10 +281,11 @@ gates. UI polish only after Phases 2–5 tests are green (constitution V).
 - [ ] T113 Write `tests/e2e/flow.spec.ts` (single Playwright test, production build, keyboard only) following quickstart.md steps 1–7: load `spec-kit-ep03.srt` via file input, generate, all five targets "Ready"; chapter 2 to 5 s after chapter 1 → blocked + message, fix → ready; `<` in hook → position, unchanged until Fix → `‹`; `chapter-2-time` has `aria-invalid="true"` and `aria-describedby` resolving to the `chapters.min-length` message while blocked; `source-ch-1` focuses its cited segment; `Alt+Shift+D` → clipboard equals `description-preview` and the status text ends with the flagged clause; request guard failing on any non-app origin; `@axe-core/playwright` WCAG 2.2 AA scan in light and dark colour schemes; 320 px viewport has no horizontal scroll; choose Transcript language Other, load `synthetic-ar-01.srt` and assert transcript/source fields keep `dir="auto"` and render RTL (FX-1 item 3); Chromium timing on `long-64min.srt` (`generate` < 1,000 ms, median of 10 `edit` < 100 ms via `performance.getEntriesByName`)
 - [ ] T114 [P] UI polish in `src/ui/styles.css` and components: spacing, 200% zoom check, contrast verification of every token pair in both themes (after T113's axe scan is green)
 - [ ] T115 [P] Update `README.md` with what the tool does, privacy promise, how to run (`npm ci`, `npm run dev`, `npm run build && npm run preview`), the test commands from quickstart.md, the Transcript language choice (English word lists only; choose Other for any other language), and the synthetic FX-1 fixtures note
-- [ ] T116 Run every command in quickstart.md "Automated validation" (`typecheck`, `test`, `test:fixtures`, `bench`, `e2e`, `build`/`preview`, `fixtures` with no git diff) and record bench numbers from the reference M1 MacBook Air in `docs/validation.md`
-- [ ] T117 Manual keyboard + VoiceOver smoke check (constitution gate 4) and network/offline check (SC-007) per quickstart.md "Manual checks" 1–3; record date and results in `docs/validation.md`
-- [ ] T118 Feature-done gate: confirm constitution v1.2.0 has been approved by the owner (Sync Impact Report no longer says "pending owner approval"); confirm the FX-1 files (T027) are committed, each meets the v1.2.0 labelling rule (`synthetic` in the filename, the note inside the file, an entry in `tests/fixtures/README.md`), and `parse.suite`, `chapters.suite`, `description.suite` are green on them; update the Complexity Tracking #1 status in `specs/001-description-chapters-generator/plan.md` from "pending owner approval" to resolved. If v1.2.0 was not approved, this gate fails
-- [ ] T119 Release gate (owner): re-check each YouTube Help source in `src/lib/rules.ts`, set `lastChecked`, confirm the R-4 character unit, run `npm run release-check` (exit 0), and do SC-002b on YouTube (SRT, WebVTT, plain-text fixtures, one > 1 hour) with results and date in `docs/validation.md`
+- [ ] T116 Run every command in quickstart.md "Automated validation" (`typecheck`, `test`, `test:fixtures`, `bench`, `e2e`, `build`/`preview`, `fixtures` with no git diff) on the implementing machine and report the output (bench numbers there are labelled with that machine, not the reference one)
+- [ ] T116a [OWNER] Run `npm run bench` and the e2e timing check on the reference M1 MacBook Air and record the numbers and date in `docs/validation.md` (constitution VI budgets are judged on this machine only)
+- [ ] T117 [OWNER] Manual keyboard + VoiceOver smoke check (constitution gate 4) and network/offline check (SC-007) per quickstart.md "Manual checks" 1–3; record date and results in `docs/validation.md`
+- [ ] T118 Feature-done gate (check only; implement MUST NOT edit any constitution file): check whether the owner has approved v1.2.0, i.e. `.specify/memory/constitution.md` itself reads **Version 1.2.0** and its Sync Impact Report no longer says "pending owner approval" (the proposed file `.specify/memory/constitution-v1.2.0-proposed.md` existing is **not** approval); confirm the FX-1 files (T027) are committed, each meets the v1.2.0 labelling rule (`synthetic` in the filename, the note inside the file, an entry in `tests/fixtures/README.md` saying "pending the v1.2.0 amendment"), and `parse.suite`, `chapters.suite`, `description.suite` are green on them. **If v1.2.0 is approved**: update the Complexity Tracking #1 status in `specs/001-description-chapters-generator/plan.md` to resolved and drop the "pending" labels. **If it is still unapproved**: leave T118 unchecked, change nothing in the constitution or plan, and report "T118 blocked: constitution v1.2.0 amendment not approved; synthetic FX-1 fixtures remain labelled pending the amendment; feature not done under approved v1.1.0".
+- [ ] T119 [OWNER] Release gate: re-check each YouTube Help source in `src/lib/rules.ts`, set `lastChecked`, confirm the R-4 character unit, run `npm run release-check` (exit 0), and do SC-002b on YouTube (SRT, WebVTT, plain-text fixtures, one > 1 hour) with results and date in `docs/validation.md`
 
 ---
 
@@ -282,7 +301,9 @@ gates. UI polish only after Phases 2–5 tests are green (constitution V).
 - **US2 (Phase 4)**: after US1 (uses its sections, `assemble.ts`, `evaluate.ts`, `CopyBar`, `App`).
 - **US3 (Phase 5)**: after US2 (edits all four item kinds and every copy target).
 - **Polish (Phase 6)**: after the stories it covers; T113 needs US1–US3; T114 only after T113's
-  axe scan and all unit/fixture suites are green; T118 gates "feature done"; T119 gates release.
+  axe scan and all unit/fixture suites are green; T118 gates "feature done" (stays unchecked while v1.2.0 is unapproved); T119 gates release.
+- **Implement stop point**: after the last non-[OWNER] task (T118's check). T116a, T117, T119 and
+  the FX-1 5-cue Japanese spot-check are left for the owner and listed as outstanding.
 
 ### Story completion order
 
@@ -358,6 +379,11 @@ T101 reducers.test.ts · T102 edited-grounding.test.ts · T103 us3.test.ts · T1
 ### Gates that cannot be skipped
 
 - Tests before implementation in every phase; validator tests assert exact messages.
-- FX-1 (T027) before T040 and every generator task; feature not done until T118 passes.
+- FX-1 (T027) before T040 and every generator task; feature not done until T118 passes, which
+  needs owner approval of v1.2.0 (implement never edits the constitution).
+- No test is weakened, deleted or loosened to go green; a wrong expectation is fixed with a
+  written reason in the task note.
+- Only checks that were actually run are recorded in `docs/validation.md`; [OWNER] checks stay
+  empty until the owner runs them.
 - UI polish (T114) only after unit, fixture and e2e suites are green.
 - No release until T119 (`release-check` exit 0, SC-002b recorded).

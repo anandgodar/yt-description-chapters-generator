@@ -1,38 +1,6 @@
 <!--
-Sync Impact Report (v1.2.0)
-===========================
-STATUS: PENDING OWNER APPROVAL. Governance requires the project owner to approve this amendment
-before it is committed. Not committed.
-
-Version change: 1.1.0 → 1.2.0
-Bump rationale: MINOR. Principle V gains one bullet that expands guidance on fixtures in a
-meaningful way. No principle is removed or redefined incompatibly: real transcripts are still
-required for every language the creator publishes in.
-Reason: the creator publishes in English only and has no real non-English or right-to-left
-transcripts with permission to commit. /speckit-analyze (spec 001) found that the plan's labelled
-synthetic fixtures broke Principle V as written (finding C3). The project owner chose to amend the
-principle instead of blocking the feature.
-
-Modified principles:
-  - V. Test What Matters: new bullet. Real transcripts are required for every language the creator
-    publishes in. For other languages and scripts (non-English, right-to-left, no spaces between
-    words), synthetic fixtures are allowed only if labelled in three places (filename contains
-    `synthetic`, a note inside the file, an entry in tests/fixtures/README.md), and they are
-    replaced by real ones when available. Format variants derived from real transcripts count as
-    real only if their source and transformation are recorded.
-Constants changed: none
-Added sections: none
-Removed sections: none
-
-Dependent artifacts (not modified by this command):
-  - specs/001-description-chapters-generator/plan.md — Complexity Tracking #1 and the Principle V
-    gate row can move from "Conditional" to pass once this amendment is approved
-  - specs/001-description-chapters-generator/tasks.md — T118 checks the labelling rule
-
-Deferred TODOs: unchanged from v1.1.0 (TODO(YOUTUBE_HELP_CHECK), below).
-
-Previous report (v1.1.0)
-------------------------
+Sync Impact Report
+==================
 Version change: 1.0.0 → 1.1.0
 Bump rationale: MINOR. Rules from /speckit-clarify (spec 001, session 2026-11-29) and from an
 independent review of the draft amendment are written into existing principles, and one
@@ -237,15 +205,6 @@ Rationale: the tool writes the first draft. The creator has the final say.
   tags, SRT comma and VTT dot separators, hourless VTT timestamps, timestamps over an hour, text
   with no timestamps, non-English and right-to-left text, input over the size limit, and empty or
   malformed input.
-- Real transcripts MUST be used for every language the creator publishes in. For languages and
-  scripts the creator does not publish in (for example, non-English languages, right-to-left
-  scripts, and scripts written without spaces), synthetic fixtures are acceptable only if each one
-  is clearly labelled: the word `synthetic` in its filename, a "synthetic fixture" note inside the
-  file, and an entry in `tests/fixtures/README.md` saying who wrote it and how. A synthetic fixture
-  MUST be replaced by a real transcript when one with permission to commit becomes available.
-  Format variants derived from real transcripts (for example, the same cues re-saved as WebVTT or
-  with CRLF line endings) count as real only if `tests/fixtures/README.md` records their source and
-  transformation.
 - Every validator MUST have at least one passing case and one case for each way it can fail. The
   tests MUST check the failure message the user sees. The byte-limit tests MUST include
   multi-byte text where the character count is under 5,000 but the byte count is over.
@@ -367,4 +326,4 @@ These behaviours are required. Values marked **App policy** are this project's c
   alignment with this constitution. `/speckit-analyze` findings that conflict with a principle
   are CRITICAL.
 
-**Version**: 1.2.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.1.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
