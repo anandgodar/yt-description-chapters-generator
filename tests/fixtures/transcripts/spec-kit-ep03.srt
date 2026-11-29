@@ -1,0 +1,1777 @@
+1
+00:00:00,000 --> 00:00:06,182
+I asked Spec Kit to spec the same YouTube
+description tool twice with the exact same
+
+2
+00:00:06,182 --> 00:00:07,360
+feature request.
+
+3
+00:00:07,640 --> 00:00:10,140
+Same words, same tool, same AI.
+
+4
+00:00:10,560 --> 00:00:16,780
+Once spec decided that your video
+transcripts can be sent to an outside
+service,
+
+5
+00:00:17,180 --> 00:00:19,880
+the other one promised they never leave
+your computer.
+
+6
+00:00:20,660 --> 00:00:23,720
+The only difference between the two
+projects was the constitution.
+
+7
+00:00:24,140 --> 00:00:27,540
+One sentence in the first seven principles
+in the second.
+
+8
+00:00:27,540 --> 00:00:33,310
+Today, you'll see exactly what that one
+file changes and how to write one that
+
+9
+00:00:33,310 --> 00:00:34,420
+actually works.
+
+10
+00:00:35,160 --> 00:00:40,382
+And before I trusted either of them, I had
+a second independent AI model review,
+
+11
+00:00:40,382 --> 00:00:41,100
+Every Step.
+
+12
+00:00:41,400 --> 00:00:46,280
+It caught a factual mistake about
+YouTube's own limits, one that I wrote
+myself.
+
+13
+00:00:46,680 --> 00:00:49,520
+That review is now a rule for this series.
+
+14
+00:00:53,080 --> 00:00:57,660
+In episode one, the constitution took
+about a minute and I barely talked about
+it.
+
+15
+00:00:57,660 --> 00:01:02,500
+In episode two, I amended it, but most
+people treat it as boilerplate.
+
+16
+00:01:02,940 --> 00:01:07,220
+They type something like write clean code
+and move straight on to the spec.
+
+17
+00:01:07,860 --> 00:01:08,780
+That's a mistake.
+
+18
+00:01:09,200 --> 00:01:11,160
+Because every later stage reads it.
+
+19
+00:01:11,540 --> 00:01:13,900
+The specifist step checks against it.
+
+20
+00:01:14,400 --> 00:01:16,300
+The plan has a gate built from it.
+
+21
+00:01:16,440 --> 00:01:20,340
+Tasks analyze and implement all point back
+to it.
+
+22
+00:01:20,340 --> 00:01:25,504
+If the constitution says nothing, every
+one of those stages fills the gap with its
+
+23
+00:01:25,504 --> 00:01:26,260
+own guesses.
+
+24
+00:01:27,120 --> 00:01:30,220
+So this episode starts a brand new project
+from zero.
+
+25
+00:01:30,700 --> 00:01:35,824
+A tool that turns a video transcript into
+a ready-to-paste YouTube description with
+
+26
+00:01:35,824 --> 00:01:36,380
+chapters.
+
+27
+00:01:36,760 --> 00:01:41,661
+We'll install Spec Kit fresh, tour every
+folder it creates, and then run an
+
+28
+00:01:41,661 --> 00:01:42,380
+experiment.
+
+29
+00:01:42,800 --> 00:01:44,880
+A weak constitution against a strong one.
+
+30
+00:01:44,880 --> 00:01:49,070
+Here's the plan.
+
+31
+00:01:49,390 --> 00:01:52,790
+A fresh install including the errors
+you're most likely to hit.
+
+32
+00:01:53,190 --> 00:01:55,890
+A tour of every file that init creates.
+
+33
+00:01:56,250 --> 00:02:01,724
+Then two copies of the same project, one
+with a one-line constitution and one with
+a
+
+34
+00:02:01,724 --> 00:02:02,310
+real one.
+
+35
+00:02:02,770 --> 00:02:04,570
+Same feature request into both.
+
+36
+00:02:04,830 --> 00:02:07,890
+Then clarify and an amendment on the
+strong one.
+
+37
+00:02:07,890 --> 00:02:12,090
+The reviewer for every step is Claude
+Fable, the newest model.
+
+38
+00:02:12,610 --> 00:02:15,250
+It gets the actual files, never my summary
+of them.
+
+39
+00:02:15,590 --> 00:02:17,250
+So it can't just agree with me.
+
+40
+00:02:17,650 --> 00:02:22,590
+Every finding and what I changed is logged
+in a file in the episode folder.
+
+41
+00:02:23,390 --> 00:02:26,970
+And the app is something I genuinely need
+for this channel.
+
+42
+00:02:27,490 --> 00:02:35,560
+You paste a transcript in SRT, VTT, or
+plain text with timestamps, plus your
+video
+
+43
+00:02:35,560 --> 00:02:36,150
+title.
+
+44
+00:02:36,150 --> 00:02:42,599
+You get a hook, a short summary, a
+chapters list, and a few hashtags, all
+checked
+
+45
+00:02:42,599 --> 00:02:44,510
+against YouTube's rules.
+
+46
+00:02:44,810 --> 00:02:48,950
+We'll only get as far as the constitution
+and the spec today.
+
+47
+00:02:49,410 --> 00:02:51,130
+Episode 4 builds it.
+
+48
+00:02:54,610 --> 00:02:55,150
+Step 1.
+
+49
+00:02:55,250 --> 00:02:55,830
+The install.
+
+50
+00:02:56,370 --> 00:02:59,350
+You need Python, Git, and a tool called
+UV.
+
+51
+00:02:59,910 --> 00:03:04,572
+Then one command installs the specify
+command line tool straight from GitHub's
+
+52
+00:03:04,572 --> 00:03:05,230
+repository.
+
+53
+00:03:05,230 --> 00:03:09,070
+That's the official way and it gives you
+the latest version.
+
+54
+00:03:09,910 --> 00:03:11,390
+Then run specify check.
+
+55
+00:03:11,590 --> 00:03:16,266
+It lists every AI coding agent Spec Kit
+knows about and marks which ones it found
+on
+
+56
+00:03:16,266 --> 00:03:16,990
+your machine.
+
+57
+00:03:17,470 --> 00:03:18,470
+There are dozens now.
+
+58
+00:03:18,850 --> 00:03:19,870
+You only need one.
+
+59
+00:03:20,310 --> 00:03:21,810
+For me, that's Claude code.
+
+60
+00:03:22,190 --> 00:03:25,730
+Now the two errors I see people hit most.
+
+61
+00:03:25,830 --> 00:03:32,390
+The first one, you follow an older
+tutorial and type specify init with dash
+dash AI.
+
+62
+00:03:32,390 --> 00:03:34,390
+You get no such option.
+
+63
+00:03:34,810 --> 00:03:37,130
+The flag is now dash dash integration.
+
+64
+00:03:37,770 --> 00:03:38,730
+Nothing is broken.
+
+65
+00:03:39,010 --> 00:03:40,670
+The tutorial is just old.
+
+66
+00:03:41,450 --> 00:03:45,850
+The second one, you run init inside a
+folder that already has files init.
+
+67
+00:03:46,330 --> 00:03:52,090
+In my run, Spec Kit refused and told me to
+use dash dash force if I really wanted to
+
+68
+00:03:52,090 --> 00:03:53,050
+merge into it.
+
+69
+00:03:53,290 --> 00:03:54,510
+That's a good default.
+
+70
+00:03:54,890 --> 00:03:57,770
+Make sure you're in the right folder
+before you force anything.
+
+71
+00:03:57,770 --> 00:04:07,050
+Step 2, init with the integration set to
+Claude creates two hidden folders.
+
+72
+00:04:07,330 --> 00:04:08,450
+Let's walk through both.
+
+73
+00:04:08,870 --> 00:04:13,850
+Because once you know what each file does,
+Spec Kit stops feeling like magic.
+
+74
+00:04:14,630 --> 00:04:17,570
+The first folder is .claude slash skills.
+
+75
+00:04:17,990 --> 00:04:24,581
+It holds nine skills, one per command,
+constitution, specify, clarify, plan,
+tasks,
+
+76
+00:04:24,581 --> 00:04:26,090
+analyze, implement,
+
+77
+00:04:26,470 --> 00:04:27,790
+converge and checklist.
+
+78
+00:04:27,790 --> 00:04:33,486
+Each one is a markdown file of
+instructions that Claude follows when you
+type the
+
+79
+00:04:33,486 --> 00:04:34,470
+slash command.
+
+80
+00:04:34,970 --> 00:04:37,590
+Here's the top of the specify skill.
+
+81
+00:04:38,250 --> 00:04:42,649
+It's just instructions in plain English
+with the scripts it should run and the
+order
+
+82
+00:04:42,649 --> 00:04:43,330
+of the steps.
+
+83
+00:04:43,730 --> 00:04:47,290
+You can read every one of them and you
+should at least once.
+
+84
+00:04:47,990 --> 00:04:51,916
+Let me show you how to read one of these
+because it takes two minutes and it pays
+
+85
+00:04:51,916 --> 00:04:52,110
+off.
+
+86
+00:04:52,110 --> 00:04:56,946
+At the very top there's a small header,
+the name of the command, a one line
+
+87
+00:04:56,946 --> 00:05:00,170
+description and the Spec Kit version it
+came from.
+
+88
+00:05:00,450 --> 00:05:02,690
+Then a block called user input.
+
+89
+00:05:03,110 --> 00:05:06,490
+That's where whatever you type after the
+slash command lands.
+
+90
+00:05:07,070 --> 00:05:09,110
+Below that are the steps in order.
+
+91
+00:05:09,530 --> 00:05:11,290
+Run this script, load this template.
+
+92
+00:05:11,290 --> 00:05:15,110
+And about a third of the way down the
+specify skill.
+
+93
+00:05:15,570 --> 00:05:17,370
+One line that matters a lot today.
+
+94
+00:05:18,030 --> 00:05:23,110
+If a constitution exists, load it for
+project principles and governance
+constraints.
+
+95
+00:05:23,770 --> 00:05:27,670
+That single line is the reason the
+constitution can change a spec.
+
+96
+00:05:28,190 --> 00:05:32,070
+The specify skill is about 350 lines.
+
+97
+00:05:32,470 --> 00:05:35,570
+All nine together are about 2400.
+
+98
+00:05:35,570 --> 00:05:38,990
+It's a lot of instruction, but it's all
+plain text.
+
+99
+00:05:39,750 --> 00:05:41,710
+The second folder is dot specify.
+
+100
+00:05:42,090 --> 00:05:45,150
+Templates holds the skeleton for every
+document.
+
+101
+00:05:45,330 --> 00:05:49,450
+The constitution, the spec, the plan, the
+task and a checklist.
+
+102
+00:05:49,970 --> 00:05:53,090
+When a skill writes a spec, it starts from
+this template.
+
+103
+00:05:53,450 --> 00:05:57,010
+Which is why every Spec Kit spec has the
+same sections.
+
+104
+00:05:57,850 --> 00:06:02,070
+Scripts holds small shell scripts that do
+the mechanical work.
+
+105
+00:06:02,070 --> 00:06:06,728
+Creating a numbered feature folder,
+finding the current feature and checking
+that
+
+106
+00:06:06,728 --> 00:06:08,970
+the files a stage needs actually exist.
+
+107
+00:06:09,470 --> 00:06:12,410
+The AI calls these instead of guessing
+paths.
+
+108
+00:06:13,070 --> 00:06:14,430
+And then memory.
+
+109
+00:06:14,770 --> 00:06:17,310
+With one file that matters, the
+constitution.
+
+110
+00:06:17,870 --> 00:06:20,630
+Right now, it's a blank template with
+placeholders.
+
+111
+00:06:21,210 --> 00:06:23,630
+This is the file that every other stage
+reads.
+
+112
+00:06:24,290 --> 00:06:27,770
+Everything we do today is about what goes
+in here.
+
+113
+00:06:27,770 --> 00:06:32,250
+There's also a workflow file that lists
+the stages in order.
+
+114
+00:06:32,790 --> 00:06:37,817
+And a couple of small settings files that
+record which agent and which script type
+
+115
+00:06:37,817 --> 00:06:38,430
+you chose.
+
+116
+00:06:38,870 --> 00:06:39,970
+You rarely touch those.
+
+117
+00:06:40,330 --> 00:06:43,690
+The two that matter are the skills and the
+memory folder.
+
+118
+00:06:47,250 --> 00:06:47,790
+Step 3.
+
+119
+00:06:47,930 --> 00:06:51,650
+I copied the freshly initialized project
+into a second folder.
+
+120
+00:06:52,070 --> 00:06:53,210
+Two identical projects.
+
+121
+00:06:53,390 --> 00:06:57,550
+In the first, the weak one, I ran the
+constitution command with one sentence.
+
+122
+00:06:57,550 --> 00:07:00,310
+Make good, clean, fast software.
+
+123
+00:07:00,850 --> 00:07:03,090
+That's roughly what I see most people
+type.
+
+124
+00:07:03,810 --> 00:07:05,750
+And to be fair, Spec Kit did its best.
+
+125
+00:07:06,110 --> 00:07:10,550
+In 37 seconds, it turned my three
+adjectives into three principles.
+
+126
+00:07:11,250 --> 00:07:14,010
+Good became correct behavior with tests.
+
+127
+00:07:14,510 --> 00:07:15,570
+Clean became readable.
+
+128
+00:07:15,890 --> 00:07:17,190
+Code with a linter.
+
+129
+00:07:17,710 --> 00:07:21,550
+Fast became a rule that every spec must
+state a performance number.
+
+130
+00:07:21,810 --> 00:07:23,750
+Sensible but completely generic.
+
+131
+00:07:23,750 --> 00:07:28,950
+Look closely at that third principle
+because it explains what happens later.
+
+132
+00:07:29,270 --> 00:07:34,790
+The rule says every spec must state a
+measurable performance target with a
+number.
+
+133
+00:07:35,270 --> 00:07:36,470
+It doesn't say which number.
+
+134
+00:07:36,830 --> 00:07:37,490
+It can't.
+
+135
+00:07:37,790 --> 00:07:39,650
+Because I never told it what I'm building.
+
+136
+00:07:39,930 --> 00:07:44,570
+So the constitution hands the real
+decision to whatever stage comes next.
+
+137
+00:07:45,070 --> 00:07:47,250
+Spec Kit even said so in its summary.
+
+138
+00:07:47,770 --> 00:07:52,029
+And at the top of the file, it left a note
+that the project name was guessed from
+
+139
+00:07:52,029 --> 00:07:52,870
+the folder name.
+
+140
+00:07:52,870 --> 00:07:55,490
+A weak constitution isn't empty.
+
+141
+00:07:56,050 --> 00:07:59,450
+It's full of rules that sound strict and
+decide nothing.
+
+142
+00:08:00,270 --> 00:08:04,670
+In the strong project, I wrote seven
+principles that are specific to this
+product.
+
+143
+00:08:04,850 --> 00:08:08,870
+And the way they're written matters more
+than how many there are.
+
+144
+00:08:09,590 --> 00:08:10,270
+Principle one.
+
+145
+00:08:10,550 --> 00:08:13,390
+YouTube's own rules are requirements, not
+suggestions.
+
+146
+00:08:13,970 --> 00:08:15,250
+Chapters start at zero.
+
+147
+00:08:15,730 --> 00:08:17,090
+There are at least three.
+
+148
+00:08:17,610 --> 00:08:20,390
+Each at least 10 seconds in order.
+
+149
+00:08:20,390 --> 00:08:21,390
+Principle two.
+
+150
+00:08:21,870 --> 00:08:23,070
+Grounded in the transcript.
+
+151
+00:08:23,850 --> 00:08:28,310
+Never invent facts, links, or numbers that
+aren't in what you actually said.
+
+152
+00:08:28,790 --> 00:08:29,610
+Principle three.
+
+153
+00:08:29,830 --> 00:08:31,350
+Local first and private.
+
+154
+00:08:31,970 --> 00:08:36,609
+The transcript never leaves your machine
+unless you turn on an AI step with your
+own
+
+155
+00:08:36,609 --> 00:08:36,830
+key.
+
+156
+00:08:37,530 --> 00:08:40,630
+Here's what principle one looks like in
+full.
+
+157
+00:08:40,890 --> 00:08:41,690
+After the review.
+
+158
+00:08:42,130 --> 00:08:43,650
+Every rule carries a label.
+
+159
+00:08:44,110 --> 00:08:49,234
+Either YouTube rule, meaning YouTube
+published it, or app policy, meaning it's
+my
+
+160
+00:08:49,234 --> 00:08:49,930
+own choice.
+
+161
+00:08:50,390 --> 00:08:54,550
+The first chapter starting at zero is a
+YouTube rule.
+
+162
+00:08:55,170 --> 00:08:58,930
+Suggesting at most 15 hashtags is app
+policy.
+
+163
+00:08:59,370 --> 00:09:00,890
+That label matters.
+
+164
+00:09:01,050 --> 00:09:05,610
+Because six months from now, I need to
+know which numbers I'm allowed to change.
+
+165
+00:09:06,030 --> 00:09:09,050
+Then every rule must be its own name.
+
+166
+00:09:09,610 --> 00:09:10,750
+Check in the code.
+
+167
+00:09:10,750 --> 00:09:16,870
+And when it fails, the message has to say
+which rule, where, and how to fix it.
+
+168
+00:09:17,230 --> 00:09:22,700
+And at the bottom, there's a table, one
+row per number, the value, the page it
+came
+
+169
+00:09:22,700 --> 00:09:25,270
+from, and the date it was last checked.
+
+170
+00:09:25,730 --> 00:09:29,670
+That's the level of detail the later
+stages can actually use.
+
+171
+00:09:29,670 --> 00:09:33,310
+The rest cover the creator staying in
+control.
+
+172
+00:09:33,750 --> 00:09:35,970
+Tests for the parsers and validators.
+
+173
+00:09:36,470 --> 00:09:42,470
+Before any polish, a speed target of under
+one second for a 60-minute transcript and
+
+174
+00:09:42,470 --> 00:09:43,470
+accessibility.
+
+175
+00:09:44,290 --> 00:09:45,170
+Notice the pattern.
+
+176
+00:09:45,450 --> 00:09:49,290
+Each one names a number, a forbidden
+behavior, or a test.
+
+177
+00:09:49,490 --> 00:09:52,570
+That's what makes a principle useful to
+the stages after it.
+
+178
+00:09:52,570 --> 00:09:58,330
+Then the first independent review.
+
+179
+00:09:58,750 --> 00:10:03,010
+I gave Fable the constitution file and
+asked it to check every YouTube rule.
+
+180
+00:10:03,490 --> 00:10:06,530
+And to find anything vague, untestable, or
+contradictory.
+
+181
+00:10:07,170 --> 00:10:09,950
+It found a real factual problem straight
+away.
+
+182
+00:10:09,950 --> 00:10:14,170
+I had written that the description limit
+is 5,000 characters.
+
+183
+00:10:14,610 --> 00:10:18,750
+YouTube's own developer documentation says
+5,000 bytes.
+
+184
+00:10:19,230 --> 00:10:22,190
+And it doesn't allow angle brackets at
+all.
+
+185
+00:10:22,190 --> 00:10:26,370
+That sounds like a detail, but an emoji
+can take 4 bytes.
+
+186
+00:10:26,570 --> 00:10:31,030
+A description full of emoji could look
+fine and still be too long.
+
+187
+00:10:32,170 --> 00:10:34,910
+The hashtag rule was worded ambiguously
+too.
+
+188
+00:10:35,330 --> 00:10:39,290
+It could be read as if YouTube only drops
+the extra hashtags.
+
+189
+00:10:39,690 --> 00:10:41,130
+The real rule is harsher.
+
+190
+00:10:41,530 --> 00:10:46,190
+If a video has more than 60, YouTube
+ignores every single one of them.
+
+191
+00:10:46,870 --> 00:10:49,390
+And it found one critical contradiction.
+
+192
+00:10:49,390 --> 00:10:52,870
+I asked for output that never invents
+anything.
+
+193
+00:10:53,150 --> 00:10:56,650
+And also output that's always usable
+without an AI.
+
+194
+00:10:57,170 --> 00:11:02,190
+Together those quietly forced the tool to
+only copy words from your transcript.
+
+195
+00:11:02,770 --> 00:11:05,870
+And nobody had defined what usable means.
+
+196
+00:11:06,330 --> 00:11:08,830
+Fable suggested defining grounded
+precisely.
+
+197
+00:11:09,430 --> 00:11:15,294
+Every meaningful word and number in a
+generated line must appear in the
+transcript
+
+198
+00:11:15,294 --> 00:11:16,510
+segment it cites.
+
+199
+00:11:16,510 --> 00:11:21,670
+I passed all of that back to the
+constitution command as fixes.
+
+200
+00:11:22,230 --> 00:11:23,970
+Two minutes later it was done.
+
+201
+00:11:24,290 --> 00:11:25,390
+With one honest note.
+
+202
+00:11:25,770 --> 00:11:28,790
+It couldn't open YouTube's help pages from
+my machine.
+
+203
+00:11:29,270 --> 00:11:34,092
+So it marked those limits as to be checked
+before release instead of pretending it
+
+204
+00:11:34,092 --> 00:11:35,150
+had verified them.
+
+205
+00:11:38,640 --> 00:11:40,520
+Step 4 is the real test.
+
+206
+00:11:40,980 --> 00:11:42,820
+The exact same feature request.
+
+207
+00:11:43,260 --> 00:11:44,740
+Typed into both projects.
+
+208
+00:11:44,740 --> 00:11:50,258
+A creator pastes a transcript and the
+title gets a description with a hook, a
+
+209
+00:11:50,258 --> 00:11:52,480
+summary, chapters and hashtags.
+
+210
+00:11:52,960 --> 00:11:54,740
+Can edit everything and copy it.
+
+211
+00:11:54,960 --> 00:11:55,380
+That's all.
+
+212
+00:11:56,120 --> 00:12:00,794
+The weak spec assumed the hook, summary
+and chapter titles come from an outside
+
+213
+00:12:00,794 --> 00:12:01,800
+language service.
+
+214
+00:12:02,220 --> 00:12:06,720
+And wrote in its assumptions that
+transcript text may be sent to it.
+
+215
+00:12:07,080 --> 00:12:08,320
+Nobody asked for that.
+
+216
+00:12:08,660 --> 00:12:10,860
+Nothing in its constitution said not to.
+
+217
+00:12:10,860 --> 00:12:15,240
+So it made a reasonable sounding guess
+with real privacy consequences.
+
+218
+00:12:16,160 --> 00:12:18,280
+And here's why this is so easy to miss.
+
+219
+00:12:18,780 --> 00:12:20,420
+That sentence isn't in the requirements.
+
+220
+00:12:20,760 --> 00:12:22,480
+It's in a section called assumptions.
+
+221
+00:12:22,860 --> 00:12:24,760
+At the very bottom of the file.
+
+222
+00:12:25,200 --> 00:12:27,140
+The requirements above it look careful.
+
+223
+00:12:27,700 --> 00:12:32,980
+One of them even says the output must not
+state facts that aren't in the transcript.
+
+224
+00:12:33,500 --> 00:12:37,880
+If you skim the user stories and the
+requirements which is what most of us do.
+
+225
+00:12:38,340 --> 00:12:39,660
+You approve this spec.
+
+226
+00:12:39,660 --> 00:12:45,226
+To be fair to spec it, its summary did
+flag it as an assumption to check before
+
+227
+00:12:45,226 --> 00:12:45,860
+planning.
+
+228
+00:12:46,380 --> 00:12:48,900
+But you have to read that summary to the
+end.
+
+229
+00:12:49,460 --> 00:12:50,940
+So here's a habit worth building.
+
+230
+00:12:51,540 --> 00:12:54,280
+In any spec, read the assumptions section
+first.
+
+231
+00:12:54,880 --> 00:12:58,600
+That's where the AI puts the decisions
+nobody asked it to make.
+
+232
+00:12:59,200 --> 00:13:04,480
+Then in review number two, I asked Fable
+to compare the two specs line by line.
+
+233
+00:13:04,480 --> 00:13:10,625
+The weak one only warns when a chapter
+breaks YouTube's rules and still lets you
+
+234
+00:13:10,625 --> 00:13:11,240
+copy it.
+
+235
+00:13:11,240 --> 00:13:14,200
+It counts correctors instead of bytes.
+
+236
+00:13:14,400 --> 00:13:17,160
+Has no rule for the 60 hashtag limit.
+
+237
+00:13:17,600 --> 00:13:18,480
+Keeps your drafts.
+
+238
+00:13:18,580 --> 00:13:20,840
+Has no accessibility requirements.
+
+239
+00:13:21,360 --> 00:13:24,940
+And is happy with 15 seconds for a 60
+minute transcript.
+
+240
+00:13:24,940 --> 00:13:31,180
+The strong spec blocks copying anything
+YouTube would reject and names the rule.
+
+241
+00:13:31,180 --> 00:13:35,060
+It traces every generated line back to a
+timestamp.
+
+242
+00:13:35,060 --> 00:13:40,467
+It never sends the transcript anywhere
+because the optional AI step is left out
+of
+
+243
+00:13:40,467 --> 00:13:41,720
+this first feature.
+
+244
+00:13:41,720 --> 00:13:46,700
+And it targets under one second, 30
+requirements instead of 21.
+
+245
+00:13:47,180 --> 00:13:51,040
+And you can trace most of the extra ones
+back to a line in the constitution.
+
+246
+00:13:51,860 --> 00:13:55,100
+To be fair, the weak spec had two good
+ideas.
+
+247
+00:13:55,240 --> 00:13:56,220
+The strong one didn't.
+
+248
+00:13:56,760 --> 00:14:01,060
+Regenerating one section at a time and a
+fallback when the clipboard fails.
+
+249
+00:14:01,580 --> 00:14:03,920
+A constitution shapes priorities.
+
+250
+00:14:04,720 --> 00:14:06,320
+It doesn't replace thinking.
+
+251
+00:14:06,320 --> 00:14:10,120
+And Fable also found a critical bug in the
+strong spec.
+
+252
+00:14:10,600 --> 00:14:15,655
+Leaving out a flagged chapter at copy time
+could leave you with only two chapters
+
+253
+00:14:15,655 --> 00:14:17,340
+which YouTube would reject.
+
+254
+00:14:20,980 --> 00:14:21,600
+Step 5.
+
+255
+00:14:21,840 --> 00:14:22,460
+Clarify.
+
+256
+00:14:22,880 --> 00:14:25,520
+This time I didn't pick the topics myself.
+
+257
+00:14:26,060 --> 00:14:29,360
+I handed it the five open questions from
+Fable's review.
+
+258
+00:14:29,900 --> 00:14:34,620
+And let Spec Kit turn each one into a
+proper multiple choice question.
+
+259
+00:14:35,420 --> 00:14:36,440
+Question 1.
+
+260
+00:14:36,440 --> 00:14:38,940
+How are chapter boundaries chosen?
+
+261
+00:14:39,360 --> 00:14:44,260
+The recommendation was to start a chapter
+where the vocabulary changes most.
+
+262
+00:14:44,440 --> 00:14:49,740
+For example, where I stop talking about
+installing and start talking about
+folders.
+
+263
+00:14:50,280 --> 00:14:53,500
+And take the title word for word from that
+section.
+
+264
+00:14:53,980 --> 00:14:55,220
+I picked a variant.
+
+265
+00:14:55,460 --> 00:14:59,997
+If you paste text that's already a chapter
+list, the app uses your list exactly as
+
+266
+00:14:59,997 --> 00:15:00,440
+written.
+
+267
+00:15:00,920 --> 00:15:02,020
+And only checks it.
+
+268
+00:15:02,660 --> 00:15:05,760
+It's worth looking at how each question is
+laid out.
+
+269
+00:15:06,080 --> 00:15:08,200
+Because they all have the same shape.
+
+270
+00:15:08,200 --> 00:15:09,380
+First the question.
+
+271
+00:15:09,860 --> 00:15:13,380
+Then a short paragraph called Why It
+Matters.
+
+272
+00:15:13,700 --> 00:15:18,081
+Here it's said that without a rule, the
+test can't predict which chapters a
+
+273
+00:15:18,081 --> 00:15:19,600
+transcript should produce.
+
+274
+00:15:19,920 --> 00:15:23,740
+Then a recommendation with a reason and a
+table of options.
+
+275
+00:15:23,900 --> 00:15:24,580
+Option A.
+
+276
+00:15:24,940 --> 00:15:26,680
+Cut where the words change most.
+
+277
+00:15:27,100 --> 00:15:27,720
+Option B.
+
+278
+00:15:28,180 --> 00:15:32,720
+Split the video into equal parts, which is
+simple but ignores topics.
+
+279
+00:15:32,720 --> 00:15:33,620
+Option C.
+
+280
+00:15:33,620 --> 00:15:38,810
+Start a chapter after the longest pauses,
+which works for scripted videos but not
+
+281
+00:15:38,810 --> 00:15:40,220
+for continuous speech.
+
+282
+00:15:40,680 --> 00:15:41,380
+And option D.
+
+283
+00:15:41,480 --> 00:15:42,160
+Which I picked.
+
+284
+00:15:42,620 --> 00:15:44,000
+You can answer with a letter.
+
+285
+00:15:44,320 --> 00:15:48,380
+Say yes to take the recommendation or type
+a short answer of your own.
+
+286
+00:15:48,760 --> 00:15:51,680
+Five letters and five decisions written
+into the spec.
+
+287
+00:15:51,680 --> 00:15:54,220
+Question 2 was about honesty.
+
+288
+00:15:54,600 --> 00:15:58,920
+Should the hook and summary be whole
+sentences copied from the transcript?
+
+289
+00:15:59,620 --> 00:16:04,800
+I said yes with filler words like um and
+uh removed and nothing else changed.
+
+290
+00:16:05,000 --> 00:16:09,433
+That makes the grounding rule easy to test
+and it means the app can't put words in
+
+291
+00:16:09,433 --> 00:16:09,920
+my mouth.
+
+292
+00:16:09,920 --> 00:16:15,865
+The other three edited lines are still
+checked against the transcript but they
+only
+
+293
+00:16:15,865 --> 00:16:18,300
+get a note and are never left out.
+
+294
+00:16:18,720 --> 00:16:24,532
+Every YouTube rule is checked on the exact
+text you're about to copy and the title
+
+295
+00:16:24,532 --> 00:16:29,280
+is required at most 100 characters with
+five separate copy buttons.
+
+296
+00:16:32,840 --> 00:16:34,980
+Some of those decisions change the rules.
+
+297
+00:16:35,520 --> 00:16:40,220
+Not just the feature edited lines are
+still checked but only get a note.
+
+298
+00:16:40,220 --> 00:16:43,620
+Checks run on the exact copied text.
+
+299
+00:16:44,140 --> 00:16:49,500
+So the constitution itself needed an
+amendment and this is how you do it
+properly.
+
+300
+00:16:50,280 --> 00:16:53,640
+I asked for an amendment not a rewrite.
+
+301
+00:16:54,080 --> 00:16:57,960
+It bumped the version from 1.0 to 1.1.
+
+302
+00:16:58,340 --> 00:17:03,464
+A minor bump because it adds rules without
+removing any and it updated the change
+
+303
+00:17:03,464 --> 00:17:07,260
+report at the top of the file so the
+history stays readable.
+
+304
+00:17:07,260 --> 00:17:10,560
+That change report has a name.
+
+305
+00:17:11,080 --> 00:17:16,050
+It's called the sync impact report and
+it's a comment at the very top of the
+
+306
+00:17:16,050 --> 00:17:16,900
+constitution.
+
+307
+00:17:16,960 --> 00:17:21,969
+It lists the version, change, the reason
+for the bump, which principles were
+
+308
+00:17:21,969 --> 00:17:24,540
+modified and which sections were added.
+
+309
+00:17:24,540 --> 00:17:29,862
+Then it goes through the templates and the
+spec and says for each one whether it
+
+310
+00:17:29,862 --> 00:17:31,060
+needs a follow-up.
+
+311
+00:17:31,340 --> 00:17:37,116
+And at the end, the open to do's like the
+YouTube help pages I still have to check
+
+312
+00:17:37,116 --> 00:17:37,680
+by hand.
+
+313
+00:17:38,140 --> 00:17:41,980
+The size of the bump comes from rules in
+the constitution itself.
+
+314
+00:17:42,460 --> 00:17:48,279
+Remove or redefine a principle that's
+major, add guidance or change a YouTube
+number
+
+315
+00:17:48,279 --> 00:17:49,180
+that's minor.
+
+316
+00:17:49,600 --> 00:17:51,420
+Fix wording that's a patch.
+
+317
+00:17:51,420 --> 00:17:53,680
+But don't trust the report blindly.
+
+318
+00:17:54,160 --> 00:17:57,160
+After my amendment, it said no constants
+had changed.
+
+319
+00:17:57,660 --> 00:18:01,240
+When a new one, the title limit had come
+in from clarify.
+
+320
+00:18:01,580 --> 00:18:03,120
+The reviewer caught that too.
+
+321
+00:18:03,860 --> 00:18:07,180
+The review after the amendment found three
+more contradictions.
+
+322
+00:18:07,660 --> 00:18:13,235
+My own chapter list would still be
+reformatted even though the constitution
+now says
+
+323
+00:18:13,235 --> 00:18:15,160
+it's used exactly as written.
+
+324
+00:18:15,700 --> 00:18:19,660
+A list with one mistake would be
+regenerated instead of reported.
+
+325
+00:18:19,660 --> 00:18:24,744
+And plain text has no end time so one of
+the chapter checks couldn't even be
+
+326
+00:18:24,744 --> 00:18:25,480
+calculated.
+
+327
+00:18:26,220 --> 00:18:27,420
+All three were fixed.
+
+328
+00:18:27,920 --> 00:18:32,907
+The algorithm questions like exactly how
+to detect a topic change went into a list
+
+329
+00:18:32,907 --> 00:18:35,400
+of open questions at the end of the spec.
+
+330
+00:18:35,940 --> 00:18:38,540
+That's where the plan in episode 4 will
+start.
+
+331
+00:18:39,440 --> 00:18:42,860
+Here's what's on that list so you know
+what the plan has to answer.
+
+332
+00:18:42,860 --> 00:18:46,100
+First, the exact method for finding a
+topic change.
+
+333
+00:18:46,520 --> 00:18:51,400
+How big each window of text is and what
+happens when two points tie.
+
+334
+00:18:51,880 --> 00:18:56,580
+Second, what counts as a sentence when
+auto captions have no full stops at all.
+
+335
+00:18:57,120 --> 00:19:01,120
+Third, how the hook, the summary lines and
+the hashtags are picked.
+
+336
+00:19:01,500 --> 00:19:04,180
+So the same transcript always gives the
+same result.
+
+337
+00:19:04,180 --> 00:19:08,880
+Fourth, how to count characters for the
+100 character title limit.
+
+338
+00:19:09,320 --> 00:19:12,400
+Because an emoji can count as one or as
+several.
+
+339
+00:19:12,920 --> 00:19:15,420
+And fifth, what exactly counts as one
+hashtag.
+
+340
+00:19:16,020 --> 00:19:17,820
+None of these belong in a spec.
+
+341
+00:19:18,180 --> 00:19:19,360
+They're how questions.
+
+342
+00:19:19,780 --> 00:19:22,180
+And the plan is where how gets decided.
+
+343
+00:19:25,740 --> 00:19:27,800
+Here's what went wrong this time.
+
+344
+00:19:27,980 --> 00:19:29,160
+And what surprised me.
+
+345
+00:19:29,820 --> 00:19:31,940
+First, the 5,000 characters.
+
+346
+00:19:36,840 --> 00:19:39,980
+A second model reading the actual file
+caught it.
+
+347
+00:19:40,320 --> 00:19:43,160
+Lesson, facts in a constitution need a
+source.
+
+348
+00:19:43,580 --> 00:19:45,240
+And a reviewer that isn't you.
+
+349
+00:19:46,200 --> 00:19:51,380
+Second, the help pages for chapters and
+hashtags couldn't be opened from my
+machine.
+
+350
+00:19:51,760 --> 00:19:56,660
+Instead of guessing Spec Kit marked those
+limits as to be checked before release.
+
+351
+00:19:57,000 --> 00:19:58,420
+That's the right behavior.
+
+352
+00:19:58,820 --> 00:20:02,500
+But it means I still have a manual check
+to do before this ships.
+
+353
+00:20:02,500 --> 00:20:07,500
+Third, I expected the weak constitution to
+produce a useless spec.
+
+354
+00:20:07,940 --> 00:20:08,500
+It didn't.
+
+355
+00:20:08,700 --> 00:20:13,921
+It produced a confident, reasonable
+looking spec with a privacy decision
+hidden in
+
+356
+00:20:13,921 --> 00:20:14,940
+its assumptions.
+
+357
+00:20:15,440 --> 00:20:19,560
+That's worse than useless because it's
+easy to approve without noticing.
+
+358
+00:20:20,960 --> 00:20:26,240
+And fourth, the spec quality checklist
+ended at 16 out of 16 every time.
+
+359
+00:20:26,240 --> 00:20:31,980
+The independent review still found a
+critical bug, three contradictions and an
+
+360
+00:20:31,980 --> 00:20:33,820
+impossible test scenario.
+
+361
+00:20:34,420 --> 00:20:36,540
+A checklist checks the shape of a
+document.
+
+362
+00:20:36,940 --> 00:20:38,960
+A reviewer checks whether it makes sense.
+
+363
+00:20:42,490 --> 00:20:43,710
+So, where are we?
+
+364
+00:20:44,170 --> 00:20:47,270
+A seven-principle constitution at version
+1.1.
+
+365
+00:20:47,650 --> 00:20:50,550
+A spec that grew to 39 requirements.
+
+366
+00:20:51,090 --> 00:20:54,590
+With five clarifications and a list of
+open questions.
+
+367
+00:20:54,590 --> 00:20:59,778
+Three independent reviews with every
+critical and high finding fixed in the
+
+368
+00:20:59,778 --> 00:21:00,470
+documents.
+
+369
+00:21:00,950 --> 00:21:02,350
+Two things are still open.
+
+370
+00:21:02,750 --> 00:21:04,150
+I need to approve the amendment.
+
+371
+00:21:04,710 --> 00:21:09,390
+And the YouTube limits need a manual check
+against YouTube's help pages.
+
+372
+00:21:09,830 --> 00:21:11,750
+And still zero lines of code.
+
+373
+00:21:12,530 --> 00:21:18,979
+The Spec Kit runs took about 14 minutes of
+AI time and about $7 of usage at API
+
+374
+00:21:18,979 --> 00:21:19,550
+prices.
+
+375
+00:21:19,550 --> 00:21:25,087
+That's cheap next to building from the
+weak spec and finding the privacy problem
+
+376
+00:21:25,087 --> 00:21:26,610
+after the code exists.
+
+377
+00:21:27,370 --> 00:21:29,390
+If you take one thing from this video.
+
+378
+00:21:29,870 --> 00:21:32,530
+Make every principle specific to your
+product.
+
+379
+00:21:32,830 --> 00:21:33,530
+Give it a number.
+
+380
+00:21:33,950 --> 00:21:34,910
+Say what's forbidden.
+
+381
+00:21:35,370 --> 00:21:37,350
+Cite a source for any outside fact.
+
+382
+00:21:37,510 --> 00:21:41,450
+And have something other than yourself
+review it before you build.
+
+383
+00:21:42,230 --> 00:21:47,453
+In episode 4, we take this spec into plan,
+tasks, analyze and implement and answer
+
+384
+00:21:47,453 --> 00:21:48,790
+those open questions.
+
+385
+00:21:48,790 --> 00:21:53,430
+Starting with how to find where a topic
+changes in a transcript.
+
+386
+00:21:54,050 --> 00:21:58,610
+The constitution and both specs from
+today's experiment are on GitHub.
+
+387
+00:21:58,890 --> 00:22:00,010
+Link in the description.
+
+388
+00:22:00,530 --> 00:22:02,410
+Subscribe and I'll see you there.
