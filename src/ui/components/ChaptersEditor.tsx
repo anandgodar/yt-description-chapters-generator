@@ -37,7 +37,7 @@ export function ChaptersEditor({ draft, evaluation, c, onAdd, onRemove }: {
                   <div className="row-actions">
                     <SourceLink id={ch.id} item={`chapter ${n}`} citations={ch.citations} segments={c.segments} onShow={c.onShow} />
                     {ch.status === 'flagged' && <ApproveButton id={ch.id} item={`chapter ${n}`} onApprove={c.onApprove} />}
-                    <button type="button" className="small" aria-label={`Add a chapter after chapter ${n}`} onClick={() => onAdd(ch.id)}>Add after</button>
+                    <button type="button" className="small" aria-label={`Add chapter after chapter ${n}`} onClick={() => onAdd(ch.id)}>Add chapter after</button>
                     <button type="button" className="small" aria-label={`Remove chapter ${n}`} onClick={() => onRemove(ch.id)}>Remove</button>
                   </div>
                   {ch.status === 'flagged' && (

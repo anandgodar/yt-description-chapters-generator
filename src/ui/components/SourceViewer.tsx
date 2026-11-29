@@ -24,8 +24,8 @@ export const SourceViewer = forwardRef<SourceViewerHandle, { segments: readonly 
         <ol ref={list} className="segments" aria-label="Transcript sources">
           {segments.map((s) => (
             <li key={s.index} tabIndex={-1} data-testid={`segment-${s.index}`} dir="auto" className={set.has(s.index) ? 'segment cited' : 'segment'}>
-              <span className="seg-label">{s.label}</span>
-              {set.has(s.index) && <strong className="cited-label"> Cited</strong>}
+              <span className="seg-label" dir="ltr">{s.label}</span>
+              {set.has(s.index) && <strong className="cited-label" dir="ltr"> Cited</strong>}
               <span className="seg-text"> {s.text}</span>
             </li>
           ))}

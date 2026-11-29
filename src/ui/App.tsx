@@ -42,6 +42,8 @@ function Main() {
   // generate:end / edit:end after the re-check for the new draft is committed.
   useEffect(() => { if (state.generation > 0) markEnd('generate'); }, [state.generation, evaluations]);
   useEffect(() => { markEnd('edit'); }, [state.draft]);
+  // Citations point into the previous transcript after a new generation.
+  useEffect(() => { setCited([]); }, [state.generation]);
 
   // Announce only changes in readiness after edits (not every keystroke).
   const prev = useRef<{ gen: number; states: Record<string, string> } | null>(null);

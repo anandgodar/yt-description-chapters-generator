@@ -18,7 +18,7 @@ export function StatusList({ rows, label, onFix }: { rows: readonly StatusRow[];
             <span className="status-word">{WORD[sev]}:</span> <span className="status-message">{result.message}</span>
             {onFix && result.fix && (
               <button type="button" className="small" data-testid={`fix-${result.fix.itemId}`} aria-label={result.fix.label}
-                onClick={() => onFix(result.fix!)}>Fix</button>
+                onClick={() => onFix(result.fix!)}>{result.fix.label.replace(/ in .*$/, "")}</button>
             )}
           </li>
         );

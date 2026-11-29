@@ -9,8 +9,8 @@ export function SourceLink({ id, item, citations, segments, onShow }: {
   const last = segments[citations[citations.length - 1]!]!;
   const label = citations.length === 1 ? first.label : `${first.label.split('–')[0]}–${(last.label.split('–')[1] ?? last.label)}`;
   return (
-    <button type="button" className="link" data-testid={`source-${id}`} aria-label={`Show source for ${item}`} onClick={() => onShow(citations)}>
-      Source: {label}
+    <button type="button" className="link" data-testid={`source-${id}`} onClick={() => onShow(citations)}>
+      <span className="sr-only">Show source for {item}. </span>Source: {label}
     </button>
   );
 }
