@@ -7,7 +7,7 @@ are left out (FR-024); everything else is included exactly as stored.
 |---|---|
 | `hook` | Included hook lines joined with a single space. |
 | `summary` | Included summary lines, one per line. |
-| `chapters` | One chapter per line: generated/edited → `timeText + " " + title`; unedited existing-list chapter → `raw`. |
+| `chapters` | One chapter per line: generated/edited → `timeText + " " + title`; unedited existing-list chapter → `raw`. An included chapter whose title is empty or whitespace-only is written as `timeText` alone (no trailing space) and fails `chapters.empty-title`, so the target is blocked. |
 | `hashtags` | Included hashtag items joined with a single space, on one line. |
 | `description` | The non-empty blocks above in the order hook, summary, chapters, hashtags, joined by one blank line (`\n\n`) (FR-011). Empty blocks are skipped, so there are never two blank lines in a row. |
 

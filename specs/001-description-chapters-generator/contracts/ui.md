@@ -47,3 +47,11 @@ are what the end-to-end test uses.
   and UI borders ≥ 3:1 (WCAG 2.2 AA), checked by axe in the e2e test.
 - Works at 200% zoom and 320 px width with no horizontal scroll.
 - System font stack; no external assets (CSP in R-10).
+
+## Performance marks (for the e2e timing assertion, R-14)
+
+`src/ui/platform/perf.ts` sets User Timing marks only (`performance.mark`/`measure`; nothing shown,
+sent or stored): `generate:start` → `generate:end` (Generate action until the five copy states are
+committed) and `edit:start` → `edit:end` (one edit's input event until its re-check is committed).
+The e2e test asserts `generate` < 1,000 ms and median `edit` < 100 ms in Chromium on
+`long-64min.srt`.

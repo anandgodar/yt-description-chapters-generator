@@ -25,7 +25,7 @@ Draft + Transcript + VideoDetails ──evaluateCopyTargets()──▶ CopyEvalu
 |---|---|---|
 | `format` | `'srt' \| 'vtt' \| 'plain-timed' \| 'plain-untimed' \| 'chapter-list'` | Detected (R-7); user never chooses. |
 | `byteSize` | `number` | UTF-8 bytes of the input as given. |
-| `language` | `string` | Pack code (`'en'`) or `'und'` (R-1 shared definitions). |
+| `language` | `'en'` | Always `'en'` in v1: English word lists only, **no language detection** (research, shared definitions; plan Complexity Tracking #2). Kept so later versions can add packs without changing the type. |
 | `direction` | `'ltr' \| 'rtl'` | First strong character; display also uses `dir="auto"`. |
 | `punctuated` | `boolean` | ≥ 1 terminator per 50 words (R-2). |
 | `segments` | `Segment[]` | Sorted by start, stable by input order. Empty for `chapter-list`. |
@@ -35,6 +35,7 @@ Draft + Transcript + VideoDetails ──evaluateCopyTargets()──▶ CopyEvalu
 | `notes` | `string[]` | e.g. "3 lines out of time order", "rolling captions de-duplicated". |
 
 **Validation**: input > 5 MB → `ParseError{code:'too-large', limit, actual}` before decoding;
+UTF-16 file bytes → `ParseError{code:'utf16'}` ("save it as UTF-8") before decoding (R-7);
 empty, binary or malformed → `ParseError` with `line` when known. No partial `Transcript` is ever
 returned.
 
@@ -76,7 +77,7 @@ by the grounding check (R-11).
 |---|---|---|
 | `origin` | `'generated' \| 'existing-list'` | Existing lists are never regenerated (FR-006c). |
 | `chapters` | `ChapterItem[]` | |
-| `chaptersState` | `'ok' \| 'no-timestamps' \| 'too-short' \| 'not-enough-material'` | Blocked states carry `measuredMs` and a message. |
+| `chaptersState` | `'ok' \| 'no-timestamps' \| 'too-short' \| 'not-enough-material'` | Blocked states carry `measuredMs` and a message. `too-short` and `not-enough-material` occur **only when `origin === 'generated'`** (R-6). An `existing-list` draft is always `'ok'`: its lines are kept and shown as written, and any rule failure (e.g. a 20-second video's list failing `chapters.min-length`) is reported by the validators and blocks through the matrix. |
 | `hook` | `LineItem[]` | 0–2 items. |
 | `summary` | `LineItem[]` | 0 or 2–5 items as generated; user may add/remove freely. |
 | `hashtags` | `HashtagItem[]` | 3 by default; generation limit `min(cap, 60 − titleHashtags)`. |
@@ -90,7 +91,7 @@ by the grounding check (R-11).
 |---|---|---|
 | `id` | `string` | Deterministic: `ch-<n>` at generation; `ch-u<n>` for user-added. |
 | `timeText` | `string` | Generated: `M:SS` / `H:MM:SS`. Existing/edited: as typed. |
-| `title` | `string` | |
+| `title` | `string` | May be empty only for a generated chapter flagged "no title found" (R-3b). An empty or whitespace-only title in any **included** chapter (approved, edited, user-added) fails `chapters.empty-title` and blocks chapters + description; it is never silently dropped. |
 | `raw` | `string \| null` | Existing-list line, used verbatim while unedited. |
 | `citations` | `number[]` | Segment indexes the chapter covers (empty for existing/user-added). |
 | `status` | `ItemStatus` | See state machine. Existing-list chapters start as `user`. |
@@ -136,8 +137,8 @@ by the grounding check (R-11).
 |---|---|---|
 | `generated` | Yes | Grounded at generation (FR-018). |
 | `flagged` | **No** (left out; counted in copy confirmation, FR-024) | Label names missing words. |
-| `approved` | Yes | Not re-checked (constitution II). |
-| `edited` | Yes | Re-checked after every edit vs transcript + typed fields; note only (FR-018a). |
+| `approved` | Yes | Not re-checked for grounding (constitution II). Still validated by every YouTube rule; an approved chapter with an empty title fails `chapters.empty-title`. |
+| `edited` | Yes | Re-checked after every edit vs transcript + typed fields; note only (FR-018a). Editing a chapter title to empty fails `chapters.empty-title` (blocking). |
 | `user` | Yes | Added or existing-list item: creator's text; added lines get the FR-018a note, existing-list chapters get none (constitution II). |
 
 Regenerate (only after confirmation when `dirty`) replaces the whole draft; an `existing-list`
@@ -170,7 +171,7 @@ draft has no regenerate action.
 | `target` | `'hook' \| 'summary' \| 'chapters' \| 'hashtags' \| 'description'` | Five targets (FR-023). |
 | `text` | `string` | Exact clipboard text, flagged lines left out ([contracts/output-format.md](contracts/output-format.md)). |
 | `state` | `'ready' \| 'blocked' \| 'empty'` | `blocked` ⇒ copy writes nothing. |
-| `blocking` | `CheckResult[]` | Failures that block this target per the FR-019a matrix. |
+| `blocking` | `CheckResult[]` | Failures that block this target per the FR-019a matrix: text-level validators on `text`, plus item-level validators (`hashtags.no-spaces`) on the included items `text` was built from. |
 | `notes` | `CheckResult[]` | Skipped check, edited-line notes, hashtag notes. |
 | `omittedFlagged` | `number` | Shown in the copy confirmation. |
 | `bytes` / `chars` | `number` | UTF-8 bytes and UTF-16 chars of `text` (shown for description). |

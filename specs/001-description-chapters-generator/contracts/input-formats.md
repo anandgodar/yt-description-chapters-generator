@@ -7,8 +7,13 @@ grammar the parser tests are written against.
 
 1. Size: > 5 MB (5,242,880 bytes, UTF-8) → error `too-large` ("This transcript is 6.2 MB; the
    limit is 5 MB. Nothing was read."). Checked before decoding.
-2. Decode UTF-8 (fatal); strip one leading U+FEFF; `\r\n`/`\r` → `\n`; NFC.
-3. Empty after trimming → `empty`. Contains U+0000 or > 1% U+FFFD → `not-text`.
+2. Files only: UTF-16 check on the raw bytes (`checkFileEncoding`): bytes start with `FF FE` or
+   `FE FF`, or ≥ 40% of the first 512 bytes are `00` → error `utf16` ("This file is saved as
+   UTF-16 text. Save it as UTF-8 and load it again. Nothing was read."). Checked before decoding.
+3. Decode UTF-8 (fatal); strip one leading U+FEFF; `\r\n`/`\r` → `\n`; NFC.
+4. Empty after trimming → `empty`. Contains U+0000 or > 1% U+FFFD → `not-text`.
+
+No language detection is done (v1 is English-only for word lists); any language is read.
 
 ## Timestamps
 
@@ -57,4 +62,5 @@ Rolling duplicate first line removed (R-7).
 - `Read as plain text with timestamps: 180 lines, at least 21:05 long (enter the duration for the exact length).`
 - `Read as an existing chapter list: 3 chapters. They are used exactly as written and only checked.`
 - `Read as plain text without timestamps: 14 paragraphs. Chapters need timestamps, so none were made.`
+- `Could not read the transcript: this file is saved as UTF-16 text. Save it as UTF-8 and load it again.`
 - Errors: `Could not read the transcript: line 57 has the time "00:01:6,000", which is not a valid SRT time (expected HH:MM:SS,mmm).`

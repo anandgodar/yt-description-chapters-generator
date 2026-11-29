@@ -28,7 +28,7 @@ npm run fixtures      # regenerates tests/fixtures/transcripts/derived/ from the
 | `npm test` | Parsers, validators (pass + every fail message), grounding, generator determinism, blocking matrix, purity/no-network/no-storage scans, rules-module shape | All pass. |
 | `npm run test:fixtures` | SC-002a, SC-005, SC-008 over all fixtures | For every timestamped fixture: cue times match the source exactly; every *ready* chapters copy passes all FR-013 validators; 100% of hook/summary lines equal a cited unit with only fillers removed and are ≤ 200 chars. |
 | `npm run bench` | Principle VI | `long-64min.srt`: parse + generate + check < 1,000 ms; one edit re-check < 100 ms (median of 20 runs). Record the numbers printed on the reference setup. |
-| `npm run e2e` | One end-to-end flow (below) | Passes; zero requests to any origin other than the app's. |
+| `npm run e2e` | One end-to-end flow (below) | Passes; zero requests to any origin other than the app's; Chromium timing budgets met. |
 | `npm run build && npm run preview` | Static build, CSP, service worker | Opens on `http://localhost:4173`. |
 | `npm run release-check` | Constitution release gate | Fails (exit 1) while any `TODO(YOUTUBE_HELP_CHECK)` remains in `src/lib/rules.ts`. |
 
@@ -45,6 +45,9 @@ Against the production build, keyboard only:
 5. Press `Alt+Shift+D` → clipboard equals the description preview text; status announces the copy.
 6. Throughout: no request to another origin; axe reports no WCAG 2.2 AA violations in light and
    dark colour schemes.
+7. **Chromium timing assertion** (R-14): load `tests/fixtures/transcripts/derived/long-64min.srt`,
+   press Generate, then make 10 single-character edits; read the `generate` and `edit` User Timing
+   measures via `page.evaluate` and assert `generate` < 1,000 ms and median `edit` < 100 ms.
 
 ## Manual checks (before each release / any UI change)
 
