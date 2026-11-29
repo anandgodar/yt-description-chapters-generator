@@ -1,0 +1,10 @@
+._*
+.DS_Store
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+*.log
+.claude/settings.local.json
