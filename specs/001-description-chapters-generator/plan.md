@@ -50,16 +50,18 @@ keyboard-only operable; all YouTube constants in `src/lib/rules.ts` with source 
 No `NEEDS CLARIFICATION` remains: the six open questions from the spec are resolved in
 [research.md](research.md) R-1 to R-6.
 
-**Language scope (v1)**: English word lists only, with **no language detection** (research, shared
-definitions). Any-language transcripts are still read, displayed, byte-counted and word-split with
-`Intl.Segmenter`; only the stopword/filler lists are English. Recorded as a deviation in
-Complexity Tracking.
+**Language scope (v1)**: English word lists only, with **no language detection**. The creator picks
+the **Transcript language** (English / Other, default English; FR-007b). English applies the lists
+below; Other applies no list, so every word is a content word, only digit numbers are numbers, and
+no filler is removed (constitution II). Any-language transcripts are read, displayed, byte-counted
+and word-split with `Intl.Segmenter` either way (research, shared definitions).
 
 ## Constitution Check
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-Checked against constitution v1.1.0, Principles I–VII and Input & Output Handling.
+Checked against constitution v1.2.0 (amendment to Principle V **pending owner approval**),
+Principles I–VII and Input & Output Handling.
 
 | Principle / section | Requirement | How this plan meets it | Status |
 |---|---|---|---|
@@ -71,7 +73,7 @@ Checked against constitution v1.1.0, Principles I–VII and Input & Output Handl
 | I | Hashtags: > 60 incl. title blocks; no spaces; default cap 15 | R-5 token rule; `validateHashtagTotal`, `validateHashtagItems` | ✅ |
 | I | All constants in one module with source, kind, last-checked | `src/lib/rules.ts` (R-16) + shape test + `release-check` | ✅ |
 | II. Grounded | Extractive generator; content words & numbers must appear in cited segment; NFC + case-insensitive compare | R-1 shared definitions (NFC, `’`→`'`, simple `toLowerCase`, documented limits), R-3, R-11; guarantee 2 in [contracts/lib-api.md](contracts/lib-api.md) | ✅ |
-| II | Content word = not in the stopword list *for the transcript's language*; no list → every word is content | English lists applied to every transcript, no detection | ⚠️ **Deviation** — Complexity Tracking #2 |
+| II | Content word = not in the stopword list *for the transcript's language*; no list → every word is content | `VideoDetails.language`: English → English lists; Other → no lists, every word content, no filler removed (FR-007b) | ✅ |
 | II | Flagged lines labelled and left out until edited/approved; edited lines re-checked with note only; approved not re-checked | `ItemStatus` state machine in [data-model.md](data-model.md) | ✅ |
 | II | Existing chapter list recognised by shape only, used verbatim, never regenerated or flagged | R-7 detection step 3; `origin: 'existing-list'`, no regenerate | ✅ |
 | II | Not enough material → empty with note | `sectionNotes`; blocked chapter states for *generated* chapters only — existing lists are always kept and reported (R-6) | ✅ |
@@ -79,7 +81,7 @@ Checked against constitution v1.1.0, Principles I–VII and Input & Output Handl
 | III | Optional AI step | Out of scope for this feature; nothing built | ✅ (n/a) |
 | IV. Creator control | Edit everything; re-check every edit; no posting; one-click/one-key copy with omitted count; regenerate warns | Edit reducers, copy shortcuts (R-17), `<dialog>` confirm | ✅ |
 | V. Test what matters | Parser/validator/grounding unit tests before UI polish; message assertions; multi-byte byte test | Task order will follow; catalogue tests assert messages | ✅ |
-| V | Real fixtures incl. messy real-world, non-English and right-to-left | **Only 2 real transcripts, both English.** 10 derived format variants of them; **no** non-English or RTL fixtures exist | ⚠️ **Conditional** — Complexity Tracking #1; blocking task FX-1 below |
+| V | Real fixtures for the creator's language; labelled synthetic allowed for languages/scripts the creator does not publish in (v1.2.0) | 2 real English transcripts (the creator's language) + 10 derived variants with recorded provenance; non-English and RTL covered by labelled synthetic fixtures (FX-1) | ✅ once FX-1 is committed and v1.2.0 is approved — blocking task FX-1 below |
 | VI. Simple & fast | Static SPA; every runtime dep justified; benchmarks < 1 s / < 100 ms | React only (justified below); `npm run bench` (reference M1) + Chromium timing assertion in the e2e test (R-14) | ✅ |
 | VII. Accessible | Keyboard, live regions, not colour alone, AA contrast, 200% zoom | [contracts/ui.md](contracts/ui.md); axe in e2e + manual smoke check | ✅ |
 | Input & Output Handling | No timestamps; < 30 s; existing lists; `M:SS`/`H:MM:SS`; input forms; 5 MB; Unicode/`Intl.Segmenter`/RTL; no drafts saved | R-6, R-7 (incl. UTF-16 "save as UTF-8" message), R-9, R-12; `dir="auto"` | ✅ (RTL untested until FX-1) |
@@ -93,24 +95,24 @@ renderer saves real code. Nothing else ships: tokenising uses `Intl.Segmenter`, 
 fixtures-suite and generator tasks).** Add at least one non-English fixture written without spaces
 (Japanese or Chinese) and at least one right-to-left fixture (Arabic or Hebrew), timed, ≥ 2 minutes
 each, plus an untimed version of the RTL one. Real transcripts are preferred; **synthetic ones are
-acceptable for these non-English/RTL cases only if labelled** (`synthetic` in the filename, a
+acceptable for these non-English/RTL cases only if labelled** (constitution v1.2.0, Principle V) (`synthetic` in the filename, a
 "synthetic fixture" note inside the file, and an entry in `tests/fixtures/README.md`). The fixtures
 suite runs SC-002a/SC-005/SC-008 and the byte, grapheme-position and word-split checks on them
 (research R-15). Neither FX-1 nor the feature may be marked done until they are committed and green.
 
-**Gate result (pre-research)**: **CONDITIONAL PASS** — passes on every principle except the
-real-fixture requirement of Principle V, which the repository cannot meet today (2 real English
-transcripts only). **Gate result (post-design)**: **CONDITIONAL PASS** — the Phase 1 design (data
-model, contracts) introduced no new dependency, storage, network path or rule outside the
-constitution, and the blocking matrix is copied row-for-row from FR-019a; the condition is FX-1,
-and the two deviations are recorded in Complexity Tracking.
+**Gate result (post-analysis, v1.2.0)**: **PASS, with two conditions** — (1) the project owner
+approves the v1.2.0 amendment to Principle V (until then the Principle V row falls back to the
+v1.1.0 deviation in Complexity Tracking); (2) blocking task FX-1 is committed and green. The Phase 1
+design introduced no new dependency, storage, network path or rule outside the constitution, and
+the blocking matrix is copied row-for-row from FR-019a. The former deviation on Principle II (English
+lists applied to every transcript) is removed by the Transcript language field.
 
 ## English word lists (`src/lib/text/lang/en.ts`)
 
 Committed here verbatim so they are reviewed with the plan; `en.ts` must match exactly (a unit test
 compares the exported arrays with this section's lists, sorted). All entries are comparison keys
-(NFC, `’`/`‘` → `'`, lower case; research shared definitions). Lists are applied to every
-transcript in v1 (no language detection).
+(NFC, `’`/`‘` → `'`, lower case; research shared definitions). Lists are applied **only when the
+Transcript language is English** (FR-007b); with Other, no list below is used.
 
 **Stopwords, group A — function words (250):**
 
@@ -160,12 +162,27 @@ half once twice dozen
 
 (`once` appears in both A and C; that is harmless — the union is what matters.)
 
-**Filler-removal list (FR-007a; removed from hook and summary text):** whole words `um uh uhm erm
-ah hmm mm mhm`, and the two-word filler `you know` only when followed by a comma or at the end of a
-unit. `er` is **not** removed (it is a common German word and v1 has no language detection);
-`like` is **not** removed (`I like it`).
+**Filler-removal words (FR-007a; removed from hook and summary text as whole words):**
 
-**Abbreviations that do not end a sentence (R-2):** `mr mrs ms dr prof sr jr st vs etc e.g i.e`.
+```text
+um uh uhm erm ah hmm mm mhm
+```
+
+**Filler-removal phrases (removed only when followed by a comma or at the end of a unit):**
+
+```text
+you know
+```
+
+`er` is **not** removed (the list stays conservative: `er` is also a word in other languages, and a
+creator who picks English for mixed-language captions should not lose it); `like` is **not**
+removed (`I like it`).
+
+**Abbreviations that do not end a sentence (R-2):**
+
+```text
+mr mrs ms dr prof sr jr st vs etc e.g i.e
+```
 
 ## Project Structure
 
@@ -254,22 +271,25 @@ keyboard, service worker). Vitest's config includes only `tests/unit`, `tests/fi
 |---|---|
 | ICU version differences between Node and browsers change word splits for CJK/Thai | Determinism guaranteed per engine; fixture tests run in Node; e2e spot-checks in Chromium. |
 | `Math.log`/`Math.sqrt` are implementation-approximated, so scores can differ in the last bits between engines | Output is promised *deterministic per engine* only; 9-decimal rounding before comparison; hashtag ranking uses integer comparisons only (R-3d). |
-| English word lists applied to non-English transcripts | Documented deviation (Complexity Tracking #2); generation is extractive so output stays grounded; `er` left off the removal list. |
+| Creator leaves Transcript language on English for a non-English transcript | The language field sits next to the title with the hint "Choose Other if the transcript is not in English"; the parse summary repeats the choice; generation is extractive so output stays grounded. |
 | Shape-only chapter-list rule misreads a short-line timestamped transcript | Spec-mandated; parse summary always says how input was read. |
 | Unpunctuated captions give run-on hook/summary lines | Accepted (R-2); creator edits; grounded by construction. |
 | Tuning values (W, `√L`, spacing, thresholds) give weak chapters on some videos | Values fixed in `params.ts` (full list in R-16); changes are reviewed against all fixtures, never per fixture. Only 2 real episodes (one speaker) back these values today. |
-| No non-English/RTL fixtures yet; 2 real English ones only | Blocking task FX-1; gate is conditional until it is done. |
+| No non-English/RTL fixtures yet; 2 real English ones only | Blocking task FX-1 (labelled synthetic, allowed by constitution v1.2.0); gate is conditional until it is done and the amendment is approved. |
 | Chromium timing assertion flaky on slow CI hardware | Budgets are the constitution's; a failure is investigated, not relaxed (R-14). |
 | YouTube Help pages not yet re-checked | `release-check` blocks release (constitution). |
 
 ## Complexity Tracking
 
-Deviations from constitution v1.1.0, recorded honestly. The gate is **conditional** on #1.
+No deviations from constitution v1.2.0.
 
-| # | Constitution requirement | What this plan does instead | Why | Condition / way back |
-|---|---|---|---|---|
-| 1 | Principle V: tests use *real* fixtures, including non-English and right-to-left text | The repo has **only 2 real transcripts, both English** (the creator's own Spec Kit episodes 1 and 3). The 10 derived fixtures are format variants of those 2, not new content. There are **no non-English and no RTL fixtures** at all today. FX-1 allows **synthetic** non-English/RTL fixtures if labelled. | No real non-English/RTL transcript with permission to commit is available; blocking all work on it would stall parser and validator work that does not depend on it. | **Blocking:** FX-1 must be a task before the fixtures-suite and generator tasks, and the feature cannot be declared done until it is green. Synthetic fixtures are replaced by real ones when the owner supplies them. Generation quality is backed by one speaker's two episodes only; this is a known v1 limitation, not a passed check. |
-| 2 | Principle II: a content word is one not in the stopword list *for the transcript's language*; with no list for that language, every word is a content word (and, per FR-007a, no filler is removed) | v1 has **no language detection**: the English stopword and filler lists are applied to every transcript. A non-English word spelled like an English stopword (German `in`, Spanish `me`) is not scored and not grounding-checked; an English filler that is also a word elsewhere could be removed. | Detection by stopword ratio was fragile and untestable without non-English fixtures (#1); English-only lists are simple and honest for the creator's own English videos. | Documented in research (shared definitions, R-3). Mitigations: generation is extractive, so generated lines stay grounded by construction; `er` is kept off the removal list; the plan's word lists are the only lists. A later version adds packs and a detection rule (the types keep `language`). |
+| # | Former deviation | Resolved by | Status |
+|---|---|---|---|
+| 1 | Principle V (v1.1.0): tests use *real* fixtures, including non-English and right-to-left text. The repo has only 2 real transcripts, both English. | Constitution v1.2.0: real transcripts stay required for the creator's language (English, met by the 2 real episodes); labelled synthetic fixtures are allowed for non-English and RTL (FX-1). | **Pending owner approval of v1.2.0.** If the owner does not approve it, this returns to a recorded v1.1.0 deviation and the feature cannot be declared done. |
+| 2 | Principle II: content words and fillers depend on the transcript's language; v1 applied the English lists to every transcript. | Transcript language field (FR-007b): Other uses no lists. | Removed (analysis finding C1). |
+
+Known limitation, not a deviation: generation quality is backed by one speaker's two English
+episodes only. Synthetic fixtures are replaced by real ones when the owner supplies them.
 
 Nothing else deviates: no new runtime dependency beyond React (justified above), no storage, no
 network path.

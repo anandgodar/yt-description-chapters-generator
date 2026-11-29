@@ -35,24 +35,27 @@ shipped. Documented consequences, each pinned by a unit test so a change is noti
 - `ß` and `SS` do not match (`STRASSE` → `strasse`, `Straße` → `straße`);
 - `İ` (U+0130) becomes `i̇` (`i` + U+0307), which does not match `i`;
 - Greek final sigma follows `toLowerCase`'s context rule (`ΟΔΟΣ` → `οδος`).
-These only affect non-English text, which v1 handles without word lists (below).
+These only affect non-English text; with Transcript language Other no word list is used (below).
 
-**Number.** A token whose key matches `^\p{Nd}+([.,]\p{Nd}+)*$`, or whose key is on the English
-number-word list (plan, "English word lists"). Numbers are always checked by grounding (R-11).
+**Number.** A token whose key matches `^\p{Nd}+([.,]\p{Nd}+)*$`, or, when the Transcript language
+is English, whose key is on the English number-word list (plan, "English word lists"). Numbers are
+always checked by grounding (R-11).
 
-**Word lists — English only in v1 (no language detection).** v1 ships one set of word lists,
-English, committed verbatim in [plan.md](plan.md#english-word-lists-srclibtextlangents) and
-implemented in `src/lib/text/lang/en.ts`: function-word stopwords, spoken-filler stopwords, number
-words, the filler-removal list (FR-007a) and the abbreviation list (R-2). There is **no language
-detection**: the English lists are applied to every transcript. Non-English transcripts are still
-read, displayed, counted and split into words correctly (`Intl.Segmenter`), but a non-English word
-spelled like an English stopword (German `in`, Spanish `me`) is treated as a stopword. This departs
-from constitution II ("if no stopword list exists for that language, every word is a content word")
-and is recorded in the plan's Complexity Tracking. Adding a second language later means adding a
-pack and a detection rule; the types keep a `language` field (always `'en'`) for that.
+**Word lists — chosen by the creator (FR-007b).** v1 ships one set of word lists, English,
+committed verbatim in [plan.md](plan.md#english-word-lists-srclibtextlangents) and implemented in
+`src/lib/text/lang/en.ts`: function-word stopwords, spoken-filler stopwords, number words, the
+filler-removal words and phrases (FR-007a) and the abbreviation list (R-2). There is **no language
+detection**. The creator picks the Transcript language (`VideoDetails.language`: `'en'` default, or
+`'other'`), and `parseTranscript` copies it to `Transcript.language`:
+- `'en'`: all English lists apply.
+- `'other'`: **no list applies** (constitution II): no stopwords, no number words, no filler
+  removal, no abbreviations. Every word token is a content token.
+Detection by stopword ratio was rejected: fragile, and untestable without real non-English
+fixtures. Text is read, displayed, counted and split into words the same way for both choices.
+Adding a language later means adding a pack and a third choice.
 
-**Content token.** A word token whose key is not on the English stopword list (any of its three
-groups). Digit numbers are always content tokens. Number words are stopwords for scoring, title
+**Content token.** With `'en'`, a word token whose key is not on the English stopword list (any of
+its three groups); with `'other'`, every word token. Digit numbers are always content tokens. Number words are stopwords for scoring, title
 edges and hashtags, but still count as numbers for grounding.
 
 **Score comparison.** Floating-point scores that use `Math.log` or `Math.sqrt` (R-1 cosine,
@@ -209,9 +212,10 @@ comparison"). Used by R-3b and R-3c only; hashtags (R-3d) use their own integer 
 **Filler removal (FR-007a).** The exact removal list is in the plan ("English word lists"):
 `um`, `uh`, `uhm`, `erm`, `ah`, `hmm`, `mm`, `mhm` (removed wherever they appear as whole words,
 matched by comparison key) and `you know` (removed only when followed by a comma or at the very end
-of the unit, so "do you know the answer" is untouched). `er` is deliberately **not** on the list:
-with no language detection (shared definitions) the list is applied to every transcript, and `er`
-is a common German word ("he"). Removing a filler also removes one comma directly after it, then
+of the unit, so "do you know the answer" is untouched). The list is used only when the Transcript
+language is `'en'`; with `'other'` nothing is removed (FR-007b), so German `um` ("um 8 Uhr") and
+Portuguese `um` survive. `er` is deliberately **not** on the list, to stay conservative for
+mixed-language captions marked English. Removing a filler also removes one comma directly after it, then
 spaces are collapsed. Nothing is re-capitalised. The removal list is separate from the
 spoken-filler *stopwords* (`like`, `you`, `know`, `yeah`…): those are never removed from text, they
 only stop a word from being scored, starting/ending a title, or becoming a hashtag.
@@ -395,7 +399,8 @@ line, and a 20-second plain text would get chapters); always requiring a duratio
 1. **WebVTT** if the first line starts with `WEBVTT`.
 2. **SRT** if any line matches `^\d{1,2}:\d{2}:\d{2}[,.]\d{1,3}\s*-->\s*\d{1,2}:\d{2}:\d{2}[,.]\d{1,3}`.
 3. **Plain-text chapter list** if every non-empty line matches
-   `^\s*\[?TS\]?\s+(.+)$` and the rest has ≤ 10 words (FR-006c, shape only).
+   `^\s*\[?TS\]?\s+(.+)$` and the rest has ≤ 10 word tokens (FR-006c, shape only; word tokens as
+   in the shared definitions, independent of the Transcript language).
 4. **Plain text with timestamps** if any line starts with `\[?TS\]?` (followed by text or by nothing —
    the YouTube "Show transcript" copy puts the time on its own line).
 5. Otherwise **plain text without timestamps**.
@@ -553,15 +558,18 @@ came from:
 
 Plus small hand-written edge fixtures in `tests/fixtures/edge/` (chapter lists from Story 1
 scenarios 3 and 6, < 30 s clip, malformed timing line, empty file, binary file, over-5 MB generated
-in the test at run time, not committed). That gives 12 timestamped real-content fixtures for
-SC-002a/SC-008.
+in the test at run time, not committed). That gives 12 timestamped fixtures derived from 2 real
+transcripts (the 2 real files plus 10 derived ones), which meets SC-002a ("at least 10 fixtures
+derived from at least 2 real transcripts").
 
 **Honest state of the fixture set.** Only **2 real transcripts** exist, both English, both by the
 creator (`spec-kit-ep01.srt` unpunctuated auto-captions, `spec-kit-ep03.srt` punctuated). There
 are **no non-English and no right-to-left fixtures** of any kind. The 10 derived files above are
 format variations of those 2 episodes, not new content: they test parsing, not generation quality
-across speakers or languages. The plan's constitution gate for Principle V is therefore
-**conditional** (plan, Complexity Tracking).
+across speakers or languages. Under constitution v1.2.0 (pending owner approval) real transcripts
+are required for the creator's own language (English: met), and labelled synthetic fixtures are
+allowed for non-English and RTL. The plan's Principle V gate is conditional on that approval and on
+the blocking requirement below.
 
 **Blocking task-level requirement (must appear in `tasks.md`, before the fixtures-suite and
 generator tasks, and gates "feature done").**
@@ -569,7 +577,7 @@ generator tasks, and gates "feature done").**
    Chinese) and at least one **right-to-left** fixture (Arabic or Hebrew), each a timed SRT or
    WebVTT file of ≥ 2 minutes, plus one untimed plain-text version of the RTL one.
 2. Real transcripts are preferred (with permission to commit). **Synthetic fixtures are acceptable
-   for the non-English/RTL cases** if they are labelled: the filename contains `synthetic`
+   for the non-English/RTL cases** (constitution v1.2.0, Principle V) if they are labelled: the filename contains `synthetic`
    (`tests/fixtures/transcripts/synthetic-ar-01.srt`), the first cue or a `NOTE` block says
    "synthetic fixture, written for tests", and `tests/fixtures/README.md` lists each one with who
    wrote it and how.
@@ -598,8 +606,8 @@ outside `rules.ts` for the distinctive literals `5000`, `5_000` and `1024 * 1024
 15-word phrase cap; short-cue attachment ≤ 2 words at gap ≤ 0 ms; 1 terminator per 50 words;
 title window 40 words / 5 segments; title run 2–8 words (2–5 unpunctuated); ≥ 2 distinct content
 tokens per title; compound-bigram ratios `2c ≥ b`, `4c ≥ a`, `c ≥ 3`; hook opening region 60 s;
-eligible unit ≥ 4 words / ≥ 3 content tokens. (There is no language-detection threshold: v1 has no
-detection.)
+eligible unit ≥ 4 words / ≥ 3 content tokens. (There is no language-detection threshold: the creator
+chooses the language, FR-007b.)
 
 ## R-17. Keyboard shortcuts and accessibility
 

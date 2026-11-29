@@ -18,6 +18,11 @@
 - Q: If leaving out a flagged chapter at copy time would break YouTube's chapter rules, what should the copy button do? → A: Every copy target builds its final text (flagged lines left out) and runs all checks on that exact text. If any rule fails, the copy is blocked, and the message names the flagged chapter(s) causing it and says to edit or approve them.
 - Q: Should the video title be required and limited to 100 characters, and which copy buttons should the app offer? → A: The title is required and at most 100 characters; copying is blocked with a message until it is. There are five copy targets: hook, summary, chapters, hashtags and full description. "Everything at once" means the full description.
 
+### Session 2026-11-29 (from /speckit-analyze)
+
+- Q: v1 has word lists for English only and no language detection. How should a non-English transcript be handled so that no list is applied to a language it was not written for? → A: Add a "Transcript language" field with two choices, English and Other, defaulting to English. English uses the English stopword, number-word, filler and abbreviation lists. Other uses no lists: every word is a content word and no filler is removed.
+- Q: Only 2 real transcripts exist. What should SC-002a require? → A: At least 10 fixtures derived from at least 2 real transcripts, of different formats and lengths.
+
 ## User Scenarios & Testing *(mandatory)*
 
 ### User Story 1 - Get valid chapters from a timestamped transcript (Priority: P1)
@@ -198,7 +203,8 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 - **FR-001**: Users MUST be able to paste a transcript or load one from a local file, and enter a
   video title. The title is required, MUST be at most 100 characters and MUST NOT contain `<` or
   `>`. A video duration field MUST be available. It is optional, but for plain-text input it is
-  needed for the last-chapter check (FR-013a).
+  needed for the last-chapter check (FR-013a). A "Transcript language" field MUST be available
+  with the choices English and Other, defaulting to English (FR-007b).
 - **FR-002**: The system MUST read SRT, WebVTT and plain text with timestamps, and detect which
   one it was given without the user choosing. It MUST accept the timestamp forms `00:01:02,500`
   (SRT), `00:01:02.500` and `01:02.500` (WebVTT), and `M:SS`, `MM:SS`, `H:MM:SS` (plain text).
@@ -236,6 +242,11 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
   transcript's language (for English, for example "um", "uh", "you know"). If no filler list
   exists for the language, nothing is removed. Sentences longer than 200 characters after filler
   removal MUST NOT be chosen.
+- **FR-007b**: The system MUST apply the English word lists (stopwords, number words, fillers,
+  abbreviations) only when the Transcript language is English. When it is Other, the system MUST
+  use no word list: every word is a content word for scoring, titles, hashtags and the source
+  check, only digit numbers count as numbers, and no filler is removed. Changing the language
+  after a draft exists MUST NOT change that draft; the user regenerates (FR-025) to apply it.
 - **FR-008**: Every chapter title, hook sentence, summary line and hashtag MUST be built only from
   words and numbers found in the transcript section it cites, or in text the user typed. The
   generator MUST NOT add words that are not in its source.
@@ -341,8 +352,9 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
   direction, ordered list of segments, end time (if timestamped).
 - **Segment**: one cue or line of the transcript. Attributes: start time and end time (when
   present), text, position in the transcript.
-- **Video details**: title (required, at most 100 characters) and optional duration entered by
-  the creator; the title's hashtags count toward the hashtag total.
+- **Video details**: title (required, at most 100 characters), optional duration, and transcript
+  language (English or Other, default English), all entered by the creator; the title's hashtags
+  count toward the hashtag total.
 - **Chapter**: start time, title, the segments it covers, and whether it has been edited.
 - **Description line**: a hook sentence or summary line, with the segments it cites, its source
   check result, and whether it has been edited or approved.
@@ -355,8 +367,8 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 
 - **SC-001**: A creator can go from pasting a transcript to copying a complete description in
   under 2 minutes when they accept the draft with no edits.
-- **SC-002a** (automated): on a fixture set of at least 10 real transcripts of different formats
-  and lengths, 100% of chapters lists the app marks ready to copy pass every chapter validator
+- **SC-002a** (automated): on a fixture set of at least 10 fixtures derived from at least 2 real
+  transcripts, of different formats and lengths, 100% of chapters lists the app marks ready to copy pass every chapter validator
   (FR-013) when run on the exact copied text, in the automated test suite.
 - **SC-002b** (manual, before each release): the project owner pastes the copied chapters for at
   least 3 fixtures (covering SRT, WebVTT and plain text, one of them over an hour long) into the
@@ -397,6 +409,8 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 - The description template has no links, calls to action, or social handles; the creator adds
   those by editing.
 - Transcripts may be in any language; the generated text stays in the transcript's language.
+  v1 has word lists for English only and does not detect the language: the creator chooses
+  English or Other (FR-007b).
 - YouTube's chapter, description and hashtag rules are as recorded in the project constitution;
   the YouTube Help pages must be re-checked by the owner before release (constitution TODO).
   The title rule (at most 100 characters, no `<` or `>`) is in the constitution's constants table;

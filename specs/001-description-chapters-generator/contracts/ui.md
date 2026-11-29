@@ -12,13 +12,14 @@ are what the end-to-end test uses.
 | 2 | Textarea, `dir="auto"` | "Transcript" | `transcript` | Paste or type. |
 | 3 | Text input, `dir="auto"` | "Video title (required, up to 100 characters)" | `title` | Live count `42 / 100`; errors via `aria-describedby`. |
 | 4 | Text input | "Video duration (optional, like 12:30)" | `duration` | |
+| 4a | Select: English / Other | "Transcript language" | `language` | Default English. Hint: "Choose Other if the transcript is not in English. Other uses no word lists." Changing it after a draft exists shows the note "Regenerate to use the new language." and does not change the draft (FR-007b). |
 | 5 | Button | "Generate" / "Regenerate" | `generate` | Parses, shows parse summary, generates. Regenerate with edits opens confirm `<dialog>` (FR-025). Hidden for chapter-list input. |
 | 6 | Parse summary (`role="status"`) | — | `parse-summary` | Messages from input-formats.md. |
-| 7 | Hook editor: one input per line + add/remove | "Hook sentence {n}" | `hook-{n}` | |
+| 7 | Hook editor: one input per line (edit only; no add/remove, FR-020) | "Hook sentence {n}" | `hook-{n}` | |
 | 8 | Summary editor | "Summary line {n}" | `summary-{n}` | |
-| 9 | Chapters editor: time + title per row | "Chapter {n} time", "Chapter {n} title" | `chapter-{n}-time`, `chapter-{n}-title` | Blocked states replace the list. |
+| 9 | Chapters editor: time + title per row, plus add/remove | "Chapter {n} time", "Chapter {n} title" | `chapter-{n}-time`, `chapter-{n}-title` | Blocked states replace the list. Each generated chapter has a source link (row 11). |
 | 10 | Hashtag editor | "Hashtag {n}" | `hashtag-{n}` | Shows total `3 of 60 (0 in title)`. |
-| 11 | Per item: "Source: 4:15–4:32" link-button | "Show source for {item}" | `source-{id}` | Scrolls to and focuses the cited segment in the source viewer (FR-009). |
+| 11 | Per item with citations (every generated chapter, hook sentence, summary line, hashtag): "Source: 4:15–4:32" link-button | "Show source for {item}" | `source-{id}` | Scrolls to and focuses the cited segment in the source viewer (FR-009). |
 | 12 | Per flagged item: "Approve" button | "Approve {item}" | `approve-{id}` | |
 | 13 | Per `<`/`>` failure: "Fix" button | "Replace < with ‹ in {item}" | `fix-{id}` | Never auto-applied. |
 | 14 | Description preview (read-only) with byte meter `2,431 / 5,000 bytes` | "Full description preview" | `description-preview` | Shows exactly the copy text. |
@@ -40,6 +41,11 @@ are what the end-to-end test uses.
   "Chapters can't be copied: 1 problem.").
 - `role="alert"`: parse errors and the message shown when a blocked copy is attempted.
 - Each status row: icon (✓ / ✕ / ⓘ) + text word ("Ready", "Blocked", "Note") — never colour alone.
+- Errors are linked to their field (constitution VII): every item input (`chapter-{n}-time`,
+  `chapter-{n}-title`, `hook-{n}`, `summary-{n}`, `hashtag-{n}`) and the title/duration fields have
+  `aria-describedby` pointing at the ids of their own status rows and notes, and
+  `aria-invalid="true"` while a blocking check fails on that item. Text-level failures with an
+  item location (`CheckResult.location` via `ItemSpan`) are attached to that item's input.
 
 ## Themes and layout
 

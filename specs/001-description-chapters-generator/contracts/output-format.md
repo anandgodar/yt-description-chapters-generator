@@ -34,6 +34,29 @@ and still be ready to copy.)
 
 ## Copy confirmation (announced via `role="status"`)
 
-- `Copied the full description (2,431 bytes). 1 flagged line was left out.`
-- `Copied 5 chapters.`
-- Blocked: `Nothing was copied: chapters break a YouTube rule — see the chapter messages above.`
+Built by the pure `copyConfirmation(evaluation)` (lib-api). Every successful copy ends with the
+**flagged clause** (constitution IV, FR-024), with `k = CopyEvaluation.omittedFlagged`. Any left-out
+item counts as a "flagged line", whatever its kind (chapter, hook sentence, summary line, hashtag):
+
+| `k` | Flagged clause |
+|---|---|
+| 0 | `No flagged lines were left out.` |
+| 1 | `1 flagged line was left out.` |
+| ≥ 2 | `{k} flagged lines were left out.` |
+
+| Target | Confirmation (`{n}` = included items; singular when `n = 1`) |
+|---|---|
+| `hook` | `Copied the hook ({n} sentence/sentences). {flagged clause}` |
+| `summary` | `Copied the summary ({n} line/lines). {flagged clause}` |
+| `chapters` | `Copied {n} chapter/chapters. {flagged clause}` |
+| `hashtags` | `Copied {n} hashtag/hashtags. {flagged clause}` |
+| `description` | `Copied the full description ({bytes} bytes). {flagged clause}` (bytes with thousands separators) |
+
+Examples: `Copied the hook (1 sentence). No flagged lines were left out.` ·
+`Copied 5 chapters. 1 flagged line was left out.` ·
+`Copied the full description (2,431 bytes). 2 flagged lines were left out.`
+
+Blocked (announced via `role="alert"`; nothing is copied):
+`Nothing was copied: the {target name} can't be copied — see the messages above.` with
+`{target name}` = `hook`, `summary`, `chapters`, `hashtags`, `full description`; when
+`CheckResult.causedBy` is set, the FR-024a attribution suffix from check-catalogue.md is appended.

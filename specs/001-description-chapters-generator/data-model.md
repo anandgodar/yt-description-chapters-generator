@@ -25,7 +25,7 @@ Draft + Transcript + VideoDetails ──evaluateCopyTargets()──▶ CopyEvalu
 |---|---|---|
 | `format` | `'srt' \| 'vtt' \| 'plain-timed' \| 'plain-untimed' \| 'chapter-list'` | Detected (R-7); user never chooses. |
 | `byteSize` | `number` | UTF-8 bytes of the input as given. |
-| `language` | `'en'` | Always `'en'` in v1: English word lists only, **no language detection** (research, shared definitions; plan Complexity Tracking #2). Kept so later versions can add packs without changing the type. |
+| `language` | `'en' \| 'other'` | Copied from `VideoDetails.language` at parse time; never detected (FR-007b). `'en'` applies the English word lists; `'other'` applies none (every word is a content word, only digits are numbers, no filler removed). |
 | `direction` | `'ltr' \| 'rtl'` | First strong character; display also uses `dir="auto"`. |
 | `punctuated` | `boolean` | ≥ 1 terminator per 50 words (R-2). |
 | `segments` | `Segment[]` | Sorted by start, stable by input order. Empty for `chapter-list`. |
@@ -70,6 +70,7 @@ by the grounding check (R-11).
 | `title` | `string` | Required; ≤ 100 UTF-16 code units (R-4); no `<` `>` (FR-016a). Hashtags in it count toward 60 (R-5). |
 | `durationText` | `string` | Optional; plain-text `TS` forms (R-7). Invalid → field error, treated as not entered. |
 | `durationMs` | `number \| null` | Parsed from `durationText`. Note shown if shorter than the transcript's last cue. |
+| `language` | `'en' \| 'other'` | Required; default `'en'` (FR-007b). Changing it does not change an existing draft; it applies on the next Generate/Regenerate. |
 
 ## Draft
 
@@ -77,11 +78,11 @@ by the grounding check (R-11).
 |---|---|---|
 | `origin` | `'generated' \| 'existing-list'` | Existing lists are never regenerated (FR-006c). |
 | `chapters` | `ChapterItem[]` | |
-| `chaptersState` | `'ok' \| 'no-timestamps' \| 'too-short' \| 'not-enough-material'` | Blocked states carry `measuredMs` and a message. `too-short` and `not-enough-material` occur **only when `origin === 'generated'`** (R-6). An `existing-list` draft is always `'ok'`: its lines are kept and shown as written, and any rule failure (e.g. a 20-second video's list failing `chapters.min-length`) is reported by the validators and blocks through the matrix. |
-| `hook` | `LineItem[]` | 0–2 items. |
+| `chaptersState` | `{ kind: 'ok' } \| { kind: 'no-timestamps'; message } \| { kind: 'too-short' \| 'not-enough-material'; measuredMs; message }` | Discriminated union; the blocked states carry `measuredMs` and the catalogue message. `too-short` and `not-enough-material` occur **only when `origin === 'generated'`** (R-6). An `existing-list` draft is always `'ok'`: its lines are kept and shown as written, and any rule failure (e.g. a 20-second video's list failing `chapters.min-length`) is reported by the validators and blocks through the matrix. |
+| `hook` | `LineItem[]` | 0–2 items. Hook lines can be edited but not added or removed (FR-020). |
 | `summary` | `LineItem[]` | 0 or 2–5 items as generated; user may add/remove freely. |
 | `hashtags` | `HashtagItem[]` | 3 by default; generation limit `min(cap, 60 − titleHashtags)`. |
-| `hashtagCap` | `number` | Default 15 (rules); user may raise until title + output total reaches 60. |
+| `hashtagCap` | `number` | Default 15 (rules); user may raise it to at most `60 − (hashtags in the title + hashtags in the hook and summary text)` (R-5 token rule), so title plus output never passes 60. |
 | `sectionNotes` | `Record<'hook'\|'summary'\|'chapters'\|'hashtags', string \| null>` | FR-010 "left empty because…". |
 | `dirty` | `boolean` | True after any edit, approve, add or remove; drives the regenerate warning (FR-025). |
 
@@ -89,7 +90,7 @@ by the grounding check (R-11).
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `string` | Deterministic: `ch-<n>` at generation; `ch-u<n>` for user-added. |
+| `id` | `string` | Deterministic: `ch-<n>` at generation; `ch-u<n>` for user-added (`u<n>` counts additions in the draft, never reused after removal). |
 | `timeText` | `string` | Generated: `M:SS` / `H:MM:SS`. Existing/edited: as typed. |
 | `title` | `string` | May be empty only for a generated chapter flagged "no title found" (R-3b). An empty or whitespace-only title in any **included** chapter (approved, edited, user-added) fails `chapters.empty-title` and blocks chapters + description; it is never silently dropped. |
 | `raw` | `string \| null` | Existing-list line, used verbatim while unedited. |
@@ -101,7 +102,7 @@ by the grounding check (R-11).
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `string` | `hook-<n>`, `sum-<n>`, `sum-u<n>`. |
+| `id` | `string` | Generated: `hook-<n>`, `sum-<n>`; user-added summary line: `sum-u<n>`. There is no user-added hook id (hook lines cannot be added). `<n>` is 1-based; `u<n>` counts additions in the draft, never reused after removal. |
 | `text` | `string` | Generated: exact unit text after filler removal (R-3). |
 | `citations` | `number[]` | Segments the unit overlaps (FR-009). |
 | `sourceText` | `string \| null` | The unit before filler removal (shown in the source viewer). |
@@ -112,7 +113,7 @@ by the grounding check (R-11).
 
 | Field | Type | Notes |
 |---|---|---|
-| `id` | `string` | `tag-<n>`, `tag-u<n>`. |
+| `id` | `string` | `tag-<n>` at generation; `tag-u<n>` for user-added (never reused after removal). |
 | `text` | `string` | Includes `#`. |
 | `citations` | `number[]` | Segment(s) of first occurrence. |
 | `status` | `ItemStatus` | |
@@ -130,7 +131,7 @@ by the grounding check (R-11).
        │
        └──────edit──────▶ edited
 
-  (user adds item / existing chapter list) ──▶ user ──edit──▶ user
+  (user adds chapter, summary line or hashtag / existing chapter list) ──▶ user ──edit──▶ user
 ```
 
 | Status | Included in copies? | Checked how? |

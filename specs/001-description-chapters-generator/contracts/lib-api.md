@@ -10,7 +10,7 @@ export function utf8ByteLength(text: string): number;
 export function checkInputSize(byteLength: number): ParseError | null;     // FR-003
 export function checkFileEncoding(head: Uint8Array): ParseError | null;    // R-7: UTF-16 BOM or ≥40% 0x00 in first 512 bytes → 'utf16'
 
-export function parseTranscript(text: string): ParseResult;                // FR-002, FR-004
+export function parseTranscript(text: string, language: 'en' | 'other'): ParseResult; // FR-002, FR-004, FR-007b
 export type ParseResult =
   | { ok: true; transcript: Transcript; index: TranscriptIndex; summary: ParseSummary }
   | { ok: false; error: ParseError };
@@ -31,18 +31,21 @@ export function generateDraft(input: {
 export function segmentTopics(index: TranscriptIndex, opts: { capChapters: number;
   knownLengthMs: number }): number[];                 // accepted gap segment indexes, R-1
 export function buildUnits(transcript: Transcript, index: TranscriptIndex): Unit[]; // R-2
-export function removeFillers(text: string): string;  // FR-007a; English removal list (plan), v1 has no language parameter
+export function removeFillers(text: string, language: 'en' | 'other'): string;  // FR-007a/b; 'other' returns text unchanged (whitespace collapsed)
 
 // ── Editing (pure reducers; return a new Draft, set dirty = true) ───────
 export function editItem(draft: Draft, id: string, patch: { text?: string; timeText?: string; title?: string }, ctx: CheckContext): Draft;
 export function approveItem(draft: Draft, id: string): Draft;
-export function addItem(draft: Draft, kind: 'chapter' | 'summary' | 'hashtag' | 'hook', afterId: string | null): Draft;
-export function removeItem(draft: Draft, id: string): Draft;
+export function addItem(draft: Draft, kind: 'chapter' | 'summary' | 'hashtag', afterId: string | null): Draft; // no hook adds (FR-020)
+export function removeItem(draft: Draft, id: string): Draft;                 // hook items cannot be removed (FR-020)
+export function setHashtagCap(draft: Draft, n: number, ctx: CheckContext): Draft;
+  // clamped to 60 − (hashtags in title + hashtags in hook and summary text), R-5; data-model Draft.hashtagCap
 export function applyFix(draft: Draft, fix: NonNullable<CheckResult['fix']>): Draft;   // FR-015
 
 // ── Checking ────────────────────────────────────────────────────────────
 export interface CheckContext { transcript: Transcript; index: TranscriptIndex; details: VideoDetails; }
-export function checkGrounding(text: string, sourceKeys: ReadonlySet<string>): GroundingResult; // English lists; number words checked as numbers
+export function checkGrounding(text: string, sourceKeys: ReadonlySet<string>, language: 'en' | 'other'): GroundingResult;
+  // 'en': English stopwords skipped, number words checked as numbers; 'other': every word checked
 export function evaluateCopyTargets(draft: Draft, ctx: CheckContext): Record<CopyTarget, CopyEvaluation>;
 // Named validators (each pure, each returns CheckResult[]; see check-catalogue.md):
 export function validateTitle(title: string): CheckResult[];
@@ -51,6 +54,7 @@ export function validateDescriptionBytes(text: string): CheckResult[];
 export function validateBannedChars(text: string, target: CopyTarget, itemMap: ItemSpan[]): CheckResult[];
 export function validateHashtagTotal(title: string, descriptionText: string): CheckResult[];
 export function validateHashtagItems(items: readonly HashtagItem[]): CheckResult[]; // item-level: no-spaces, shape
+export function copyConfirmation(e: CopyEvaluation): string;  // FR-024 status text, output-format.md "Copy confirmation"
 
 // ── Formatting ──────────────────────────────────────────────────────────
 export function formatTimestamp(ms: number): string;  // floor to s; M:SS / H:MM:SS (FR-012)
