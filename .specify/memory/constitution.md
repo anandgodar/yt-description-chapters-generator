@@ -1,41 +1,52 @@
 <!--
 Sync Impact Report
 ==================
-Version change: 1.0.0 → 1.0.0 (revised in place before ratification)
-Bump rationale: 1.0.0 has not been committed and nothing has been built. The owner asked for the
-first version to be fixed in place after an independent review, so no bump is applied. Any change
-after this file is committed follows the Governance versioning rules.
+Version change: 1.0.0 → 1.1.0
+Bump rationale: MINOR. Rules from /speckit-clarify (spec 001, session 2026-11-29) and from an
+independent review of the draft amendment are written into existing principles, and one
+YouTube-rule constant is added (video title). Each of these is a MINOR change under Governance.
+No principle is removed or redefined incompatibly: flagged generated lines are still left out of
+copies, and edited lines still stay in copies as before.
 
 Modified principles:
-  - I. YouTube Rules Are Requirements: 5,000 UTF-8 bytes (not characters); `<` and `>` banned;
-    hashtag rule reworded (all ignored above 60, title hashtags count, no spaces); default cap and
-    last-chapter check labelled as app policy; constants table with sources and check dates.
-  - II. Grounded in the Transcript: operational definition of "grounded"; extractive rule-based
-    generator; definition of "usable"; ungrounded lines flagged and excluded from copy.
-  - III. Local-First and Private: AI step may use the user's own key or a localhost endpoint;
-    keys kept for the session only by default; no third-party requests, including fonts; drafts
-    do not persist by default.
-  - VI. Simple and Fast: named reference setup; < 1 s for 60 minutes; < 100 ms re-validation.
-Added sections:
-  - Input & Output Handling (required behaviour for edge cases)
+  - I. YouTube Rules Are Requirements:
+    - New bullet: every rule is checked on the exact text that will be copied, after flagged lines
+      are left out; a failing copy is blocked with a message naming the cause (for example, the
+      flagged chapter whose removal breaks a chapter rule).
+    - New YouTube rule and constant: the video title is at most 100 characters and contains no
+      `<` or `>`.
+    - Last-chapter policy: plain-text input has no end times, so the end of the video is known only
+      if the user enters a duration. Without one, that single check is skipped with a visible note.
+  - II. Grounded in the Transcript: edited lines are still checked against the transcript and the
+    user's typed fields; words or numbers not found give an informational note only, and the line
+    stays in the copy. Approved, unedited lines are not re-checked (as before). "Usable" now
+    applies the grounding condition only to generated lines not yet edited or approved. New
+    bullet: an input that is already a chapter list (recognised by its shape only, never by whether
+    it passes the rules) is the creator's own text, used exactly as written and only validated; a
+    list that breaks a rule is reported, never regenerated.
+Constants changed: one added (Video title: at most 100 characters, no `<` or `>`).
+Added sections: none (Input & Output Handling gains one bullet: existing chapter lists)
 Removed sections: none
 
 Dependent templates: not modified (they read this file at runtime, per command scope).
-  - .specify/templates/plan-template.md — Constitution Check reads Principles I–VII ⚠ review at /speckit-plan
+  - .specify/templates/plan-template.md — Constitution Check reads Principles I–VII ⚠ the plan
+    for spec 001 must gate on copy-time validation, the edited-line note, the title rule and the
+    skipped last-chapter check
   - .specify/templates/spec-template.md — no change required
-  - .specify/templates/tasks-template.md — Principle V requires parser/validator test tasks first
+  - .specify/templates/tasks-template.md — no change required; task lists must add tests for the
+    new rules (Principle V)
+  - specs/001-description-chapters-generator/spec.md — ✅ updated in the same change: shape-only
+    chapter-list detection (FR-006c), format exemption for existing lists (FR-012, Story 1
+    scenario 3), duration for plain text (FR-013a), title characters (FR-016a), copy-blocking
+    table, Story 2 scenario 4, SC-002 split, and "Open questions for planning"
 
-Deferred TODOs:
+Deferred TODOs (carried over from 1.0.0, extended):
   - TODO(YOUTUBE_HELP_CHECK): the YouTube Help pages for chapters, hashtags and description
     could not be read on 2026-11-29 (requests were redirected to a Google block page). Their
     "checked" dates are left open. The project owner must read them by hand and fill in the date
-    before the first release. Only the YouTube Data API reference was read (2026-11-29).
-
-Judgment calls for review:
-  - Output timestamp format is chosen per timestamp: M:SS below 1:00:00, H:MM:SS from 1:00:00 on.
-  - Reference setup is an Apple M1 MacBook Air (8 GB RAM) with the current stable Chrome.
-  - Maximum input size is 5 MB (app policy).
-  - Hashtag words count as grounded when they appear in the cited segment, joined without spaces.
+    before the first release. Only the YouTube Data API reference was read (2026-11-29). The new
+    video-title row has not yet been checked against any source; the owner must confirm it in the
+    API reference (`snippet.title`) and fill in its date as well.
 -->
 
 # YouTube Description & Chapters Generator Constitution
@@ -44,7 +55,7 @@ Judgment calls for review:
 
 ### I. YouTube Rules Are Requirements (NON-NEGOTIABLE)
 
-YouTube's published rules for chapters, descriptions and hashtags are hard requirements. Output
+YouTube's published rules for chapters, descriptions, hashtags and titles are hard requirements. Output
 that breaks any of them MUST NOT be presented as ready to copy. Every rule below is marked either
 **YouTube rule** (published by YouTube) or **App policy** (this project's choice, stricter than
 YouTube or filling a gap YouTube leaves open).
@@ -57,7 +68,10 @@ YouTube or filling a gap YouTube leaves open).
 - **App policy:** the last chapter MUST start at least 10 seconds before the end of the video.
   YouTube does not publish this as a rule; it is how this app applies the 10-second minimum to
   the last chapter. The end is the video duration if the user gives one. Otherwise it is the end
-  time of the final transcript cue.
+  time of the final transcript cue. Plain-text input has no end times, so for plain text the
+  user MUST enter the duration for this check to run. Without a duration, this one check is
+  skipped, and the app MUST show a visible note saying it was skipped and how to enable it. A
+  skipped check does not block copying.
 - **YouTube rule:** the full description, chapters and hashtags included, MUST be 5,000 bytes or
   fewer when encoded as UTF-8. The app MUST count bytes, not characters. (A character outside
   ASCII takes 2 to 4 bytes.)
@@ -70,6 +84,14 @@ YouTube or filling a gap YouTube leaves open).
 - **YouTube rule:** a hashtag MUST NOT contain spaces.
 - **App policy:** the app MUST suggest at most 15 hashtags by default. The user MAY raise this, but
   never past the 60 total above.
+- **YouTube rule:** a video title MUST be at most 100 characters and MUST NOT contain `<` or `>`.
+  The app does not write the title, but it MUST check the title the user enters against this
+  rule.
+- Every rule above MUST be checked on the exact text that will be copied, built after flagged
+  lines (Principle II) are left out. Checking the on-screen draft alone is not enough. If any rule
+  fails on that text, the copy MUST be blocked, with a message that names the cause. When the
+  cause is a left-out flagged line (for example, leaving out a flagged chapter leaves fewer than 3
+  chapters), the message MUST name that line and say to edit or approve it.
 - Every rule MUST be a named, pure validator function in code. Each failure MUST return a
   plain-language message that says which rule failed, where (chapter number, byte count, or
   position), and how to fix it. That message MUST be shown to the user.
@@ -89,6 +111,7 @@ Sources for the constants:
 | Hashtags before all are ignored | more than 60, title included | YouTube Help, "Use hashtags for YouTube search", support.google.com/youtube/answer/6390658 | TODO(YOUTUBE_HELP_CHECK) |
 | No spaces in a hashtag | — | YouTube Help, hashtags page (as above) | TODO(YOUTUBE_HELP_CHECK) |
 | Default hashtag cap | 15 | App policy | n/a |
+| Video title | at most 100 characters, no `<` or `>` | YouTube Data API reference, "Videos" resource, `snippet.title` (as above) | TODO(YOUTUBE_HELP_CHECK) |
 
 Rationale: if YouTube silently drops the chapters or hashtags, the tool has failed the creator,
 however good the text is.
@@ -109,13 +132,25 @@ The transcript, plus any fields the user types in, is the only source of truth.
 - The rule-based generator is therefore **extractive**: it MUST build titles and summary lines only
   from words and numbers in the cited segment. It MUST NOT paraphrase with new words.
 - **Definition of usable:** output is usable only if it passes every YouTube-rule validator
-  (Principle I) and every line passes the grounding check.
+  (Principle I) and every generated line that has not been edited or approved passes the
+  grounding check.
 - Every chapter title MUST map to a timestamp in the transcript. Every summary line MUST keep a
   reference to the segment or segments it cites. That reference MUST be visible to the user (for
   example, by jumping to the source segment).
-- A line that fails the grounding check MUST be flagged with a visible label that says which
-  words or numbers were not found. It MUST be left out of every copied output until the creator
-  edits it or approves it. An edited or approved line counts as the creator's own text.
+- A generated line that fails the grounding check MUST be flagged with a visible label that says
+  which words or numbers were not found. It MUST be left out of every copied output until the
+  creator edits it or approves it. An edited or approved line counts as the creator's own text.
+- An edited line MUST still be checked against the transcript plus the fields the user typed,
+  again after every edit. Words or numbers that are not found MUST be named in an informational
+  note. The note MUST NOT leave the line out of copies and MUST NOT change whether the output is
+  ready to copy. An approved line that has not been edited is not checked again.
+- If the creator's input is already a chapter list, those lines are the creator's own text. They
+  MUST be used as the chapters exactly as written, with times and titles unchanged, and MUST NOT
+  be regenerated, reworded, re-timed or flagged. They are only validated against the rules in
+  Principle I. A chapter list MUST be recognised by its shape only (lines that start with a
+  timestamp followed by text), never by whether it passes those rules. A list that breaks a rule
+  is still the creator's list: the failures are reported and copying is blocked as for any
+  chapters, but the app MUST NOT regenerate or fix it.
 - If there is not enough material for a section, the app MUST leave it empty or ask the user. It
   MUST NOT fill the gap with made-up content.
 - Output from the optional AI step (Principle III) MUST pass the same grounding check under the
@@ -238,6 +273,10 @@ These behaviours are required. Values marked **App policy** are this project's c
   blocked state for chapters that explains this rule and the measured length, and MUST NOT offer
   chapters to copy. The same blocked state applies if there is not enough material for three
   valid chapters.
+- **Existing chapter lists:** when plain-text input has the shape of a chapter list (Principle
+  II), the app MUST tell the user it was read that way and use the lines exactly as written, even
+  if they break a rule; rule failures are reported, not fixed. The output timestamp format below
+  applies only to chapters the app generates; times in an existing list keep their written form.
 - **Output timestamp format:** timestamps below one hour MUST be written as `M:SS` (`0:00`,
   `9:05`, `59:59`). Timestamps of one hour or more MUST be written as `H:MM:SS` (`1:00:00`,
   `1:02:03`).
@@ -287,4 +326,4 @@ These behaviours are required. Values marked **App policy** are this project's c
   alignment with this constitution. `/speckit-analyze` findings that conflict with a principle
   are CRITICAL.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29
+**Version**: 1.1.0 | **Ratified**: 2026-11-29 | **Last Amended**: 2026-11-29

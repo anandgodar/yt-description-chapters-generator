@@ -46,16 +46,25 @@ words from its section of the transcript.
 2. **Given** a WebVTT transcript with styling tags, positioning settings and timestamps without
    hours, **When** it is loaded, **Then** the tags and settings are ignored, the text is read
    correctly, and the chapter times match the cue times.
-3. **Given** plain text with lines such as `0:00 Intro`, `4:15 Setup`, `1:02:03 Wrap up`,
-   **When** it is pasted, **Then** the app says it was read as an existing chapter list, the
-   chapters are exactly those lines with titles `Intro`, `Setup` and `Wrap up` as written, and
-   chapter times are written as `M:SS` below one hour and `H:MM:SS` from one hour on.
+3. **Given** plain text with the lines `00:00 Intro`, `04:15 Setup`, `1:02:03 Wrap up`, **When**
+   it is pasted, **Then** the app says it was read as an existing chapter list, and the chapters
+   are exactly those lines as written: times stay `00:00`, `04:15` and `1:02:03` (not rewritten to
+   `M:SS`), and titles stay `Intro`, `Setup` and `Wrap up`.
 4. **Given** a generated chapters list, **When** the creator presses the copy button (or its
    keyboard shortcut), **Then** the chapters are copied as plain text, one per line, and the app
    confirms the copy in text that a screen reader announces.
 5. **Given** a transcript shorter than 30 seconds, **When** it is loaded, **Then** the chapters
    area shows a blocked state that explains the 3 × 10-second rule and the measured length, and
    no chapters can be copied.
+6. **Given** pasted plain text with the lines `0:00 Intro`, `0:05 Setup`, `3:00 Demo`, **When** it
+   is read, **Then** the app says it was read as an existing chapter list, keeps all three lines
+   unchanged, reports that chapter 1 is shorter than 10 seconds, blocks copying the chapters and
+   the full description, and does not regenerate or adjust the list.
+7. **Given** a pasted plain-text transcript or chapter list and no video duration entered,
+   **When** the chapters are checked, **Then** the "last chapter at least 10 seconds before the
+   end" check is skipped, a visible note says it was skipped because plain text has no end time
+   and that entering the duration turns it on, and the skipped check does not block copying.
+   **When** the creator then enters a duration, **Then** the check runs.
 
 ---
 
@@ -86,9 +95,13 @@ hook and summary lines appears in the transcript section each one cites.
 3. **Given** a description that is under 5,000 characters but over 5,000 bytes because of
    non-ASCII text, **When** it is checked, **Then** the app reports the byte count, says the
    description is over the limit by a stated number of bytes, and does not mark it ready to copy.
-4. **Given** a title that already contains 59 hashtags, **When** the app adds 3 hashtags, **Then**
-   it reports the total of 62, explains that YouTube ignores all hashtags above 60, and blocks
-   copying until the total is 60 or fewer.
+4. **Given** a title with no hashtags and a hashtag line the creator has edited to hold 61
+   hashtags, **When** it is checked, **Then** the app reports the total of 61, explains that when a
+   video has more than 60 hashtags in total YouTube ignores all of them, and blocks copying the
+   hashtags and the full description until the total is 60 or fewer. The same happens for a title
+   with 5 hashtags plus 56 in the description (total 61), which shows that title hashtags are
+   counted. (A 100-character title can hold only about 33 hashtags, so the limit is tested with
+   hashtags in the description.)
 5. **Given** a transcript with no timestamps, **When** it is loaded, **Then** the app says
    chapters cannot be made without timestamps, makes no chapters, and still builds a hook, summary
    and hashtags that cite paragraphs or lines of the input.
@@ -126,7 +139,8 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 5. **Given** edited output, **When** the creator regenerates, **Then** the app warns that edits
    will be replaced and only regenerates after the creator confirms.
 6. **Given** a hashtag with a space in it typed by the creator, **When** it is checked, **Then**
-   the app reports that hashtags cannot contain spaces and blocks copying the hashtags.
+   the app reports that hashtags cannot contain spaces and blocks copying the hashtags and the
+   full description.
 7. **Given** a summary line, **When** the creator edits it to add the number `40` that is not in
    the transcript, **Then** the app shows an informational note naming `40`, the line stays
    included in the next copy, and the ready-to-copy status does not change.
@@ -140,8 +154,14 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 - **Video shorter than 30 seconds**, or too little material for 3 chapters of at least 10 seconds:
   chapters show a blocked state with the rule and the measured length.
 - **Video duration entered by the creator**: the end of the video is the entered duration;
-  otherwise it is the end time of the last transcript cue. The last chapter must start at least
+  otherwise it is the end time of the last SRT or WebVTT cue. The last chapter must start at least
   10 seconds before that end.
+- **Plain text with no duration entered**: plain text has no end times, so the end of the video is
+  unknown. The last-chapter check is skipped with a visible note; every other check still runs
+  (Story 1, scenario 7).
+- **Existing chapter list that breaks a rule** (for example, not starting at `0:00`, or two lines
+  less than 10 seconds apart): still read as a chapter list, kept as written, and the failures are
+  reported and copying is blocked; it is never regenerated (Story 1, scenario 6).
 - **Transcript over 5 MB**: rejected with a message giving the 5 MB limit and the actual size;
   nothing is partly read.
 - **Empty or malformed input** (for example, a file that is not a transcript): the app says it
@@ -161,8 +181,9 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 - **Leaving out a flagged chapter breaks the chapter rules** (for example, 3 chapters with one
   flagged): the copy is blocked, and the message names the flagged chapter and says to edit or
   approve it (FR-024a).
-- **Missing or long title**: with no title, or a title over 100 characters, every copy target
-  is blocked, with a message giving the rule and the current character count.
+- **Missing, long or invalid title**: with no title, a title over 100 characters, or a title
+  containing `<` or `>`, every copy target is blocked, with a message giving the rule and the
+  current character count or the position of the character.
 - **More than 60 hashtags** in title plus output: copying hashtags and the full description is
   blocked with the count shown.
 - **Creator raises the hashtag limit**: allowed up to the point where title plus output reaches
@@ -175,8 +196,9 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 **Input**
 
 - **FR-001**: Users MUST be able to paste a transcript or load one from a local file, and enter a
-  video title. The title is required and MUST be at most 100 characters. An optional video
-  duration field MUST be available.
+  video title. The title is required, MUST be at most 100 characters and MUST NOT contain `<` or
+  `>`. A video duration field MUST be available. It is optional, but for plain-text input it is
+  needed for the last-chapter check (FR-013a).
 - **FR-002**: The system MUST read SRT, WebVTT and plain text with timestamps, and detect which
   one it was given without the user choosing. It MUST accept the timestamp forms `00:01:02,500`
   (SRT), `00:01:02.500` and `01:02.500` (WebVTT), and `M:SS`, `MM:SS`, `H:MM:SS` (plain text).
@@ -198,11 +220,14 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
   chapter cap. The same input MUST always give the same chapters.
 - **FR-006b**: Each generated chapter title MUST be a run of 2 to 8 consecutive words copied
   exactly from the opening segments of its section, and MUST NOT start or end with a stopword.
-- **FR-006c**: When a plain-text input is already a chapter list (every non-empty line is a
-  timestamp followed by at most 10 words, the first timestamp is `0:00`, and consecutive
-  timestamps are at least 10 seconds apart), the system MUST use those lines as the chapters,
-  with times and titles exactly as written, apply no chapter cap, still run every check in
-  FR-013, and tell the user it was read as a chapter list.
+- **FR-006c**: The system MUST recognise a plain-text input as an existing chapter list by its
+  shape only: every non-empty line starts with a timestamp followed by text (at most 10 words).
+  It MUST NOT use whether the lines pass the chapter rules (start at `0:00`, ascending, 10 seconds
+  apart, at least 3 lines) to decide. When the input has this shape, the system MUST use those
+  lines as the chapters, with times and titles exactly as written, apply no chapter cap, tell the
+  user it was read as a chapter list, and run every check in FR-013. A list that fails a check
+  MUST be reported and blocked like any other chapters, and MUST NOT be regenerated, re-timed or
+  fixed.
 - **FR-007**: The system MUST generate a hook of at most 2 sentences, a summary of 2 to 5 lines,
   and hashtags (3 by default, at most 15 unless the user raises the limit).
 - **FR-007a**: Each generated hook sentence and summary line MUST be one whole sentence from its
@@ -220,8 +245,9 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
   empty and say why, rather than fill it.
 - **FR-011**: The system MUST assemble a full description in this order, separated by blank
   lines: hook, summary, chapters, hashtags.
-- **FR-012**: Timestamps in the output MUST be written as `M:SS` below one hour and `H:MM:SS` from
-  one hour on.
+- **FR-012**: Timestamps the system generates MUST be written as `M:SS` below one hour and
+  `H:MM:SS` from one hour on. Timestamps from an existing chapter list (FR-006c) are exempt: they
+  MUST be copied exactly as the creator wrote them (for example, `00:00` stays `00:00`).
 
 **Checking**
 
@@ -229,14 +255,19 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
   first chapter at `0:00`; at least 3 chapters; each chapter at least 10 seconds long; start times
   strictly ascending with no duplicates; last chapter starting at least 10 seconds before the end
   of the video.
+- **FR-013a**: The end of the video is the duration the user entered; otherwise, for SRT and
+  WebVTT, the end time of the last cue. Plain text has no end times: if no duration is entered,
+  the system MUST skip only the last-chapter check, show a visible note saying it was skipped and
+  that entering the duration turns it on, and MUST NOT treat the skipped check as a failure.
 - **FR-014**: The system MUST check that the full description is 5,000 bytes or fewer in UTF-8,
   and MUST show the current byte count.
 - **FR-015**: The system MUST report each `<` or `>` in the description with its position, MAY
   offer a one-click fix, and MUST NOT change the text without the user choosing that fix.
 - **FR-016**: The system MUST count hashtags in the output plus any in the title, block copying
   when the total is over 60, and reject hashtags that contain spaces.
-- **FR-016a**: The system MUST check that a title has been entered and is 100 characters or
-  fewer, show the current character count, and block every copy target until both hold.
+- **FR-016a**: The system MUST check that a title has been entered, is 100 characters or fewer,
+  and contains no `<` or `>`; show the current character count and the position of any `<` or
+  `>`; and block every copy target until all three hold.
 - **FR-017**: Every failure message MUST say which rule failed, where (chapter number, byte count
   or position), and how to fix it, in plain language.
 - **FR-018**: The system MUST check every generated line against its cited source and flag any
@@ -248,6 +279,27 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 - **FR-019**: Output that fails any rule in FR-013 to FR-016a MUST NOT be shown as ready to copy.
   The checks for "ready to copy" MUST run on the exact text each copy target would put on the
   clipboard, after flagged lines are left out, not on the on-screen draft.
+- **FR-019a**: Each check MUST block exactly the copy targets marked in this table, and no others.
+  "Blocks" means the target is not shown as ready to copy and the copy button copies nothing
+  (FR-024a).
+
+  | Check | Hook | Summary | Chapters | Hashtags | Full description |
+  |---|---|---|---|---|---|
+  | Title missing, over 100 characters, or contains `<`/`>` (FR-016a) | Blocks | Blocks | Blocks | Blocks | Blocks |
+  | Any chapter rule in FR-013 fails | — | — | Blocks | — | Blocks |
+  | Last-chapter check skipped, no duration (FR-013a) | — | — | — (note only) | — | — (note only) |
+  | Full description over 5,000 bytes (FR-014) | — | — | — | — | Blocks |
+  | `<` or `>` in the hook | Blocks | — | — | — | Blocks |
+  | `<` or `>` in a summary line | — | Blocks | — | — | Blocks |
+  | `<` or `>` in a chapter title | — | — | Blocks | — | Blocks |
+  | `<` or `>` in a hashtag | — | — | — | Blocks | Blocks |
+  | More than 60 hashtags, title included (FR-016) | — | — | — | Blocks | Blocks |
+  | A hashtag contains a space (FR-016) | — | — | — | Blocks | Blocks |
+  | Flagged line not found in its source (FR-018) | — | — | — | — | — (line left out; see FR-024a) |
+  | Edited line with words not found (FR-018a) | — | — | — | — | — (note only) |
+
+  A flagged line never blocks a copy by itself; it is left out. If leaving it out makes a check
+  in this table fail on the text to be copied, that check's row applies (FR-024a).
 
 **Editing and copying**
 
@@ -303,8 +355,13 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 
 - **SC-001**: A creator can go from pasting a transcript to copying a complete description in
   under 2 minutes when they accept the draft with no edits.
-- **SC-002**: 100% of chapters lists that the app marks ready to copy are accepted by YouTube as
-  chapters, tested against a set of at least 10 real transcripts of different formats and lengths.
+- **SC-002a** (automated): on a fixture set of at least 10 real transcripts of different formats
+  and lengths, 100% of chapters lists the app marks ready to copy pass every chapter validator
+  (FR-013) when run on the exact copied text, in the automated test suite.
+- **SC-002b** (manual, before each release): the project owner pastes the copied chapters for at
+  least 3 fixtures (covering SRT, WebVTT and plain text, one of them over an hour long) into the
+  description of a private or unlisted test video on YouTube, and confirms YouTube shows them as
+  chapters. The result and date are recorded with the release.
 - **SC-003**: 100% of lines in copied output either trace to their cited transcript section or
   were edited or approved by the creator.
 - **SC-004**: For a 60-minute transcript on the reference setup, the draft appears in under 1
@@ -335,11 +392,37 @@ confirm the block clears; type a `<` in the hook and confirm its position is rep
 - Generated chapter titles are 2 to 8 consecutive words copied from the start of the section
   (FR-006b), not full sentences; titles from an existing chapter list are kept as written.
 - If no video duration is entered, the end of the video is taken as the end time of the last
-  transcript cue.
+  SRT or WebVTT cue. For plain text there is no end time, so without a duration the last-chapter
+  check is skipped with a note (FR-013a).
 - The description template has no links, calls to action, or social handles; the creator adds
   those by editing.
 - Transcripts may be in any language; the generated text stays in the transcript's language.
 - YouTube's chapter, description and hashtag rules are as recorded in the project constitution;
   the YouTube Help pages must be re-checked by the owner before release (constitution TODO).
-  The 100-character title limit is a YouTube rule not yet in the constitution's constants table;
-  it must be added there with its source and check date.
+  The title rule (at most 100 characters, no `<` or `>`) is in the constitution's constants table;
+  its source still needs a check date (constitution TODO).
+
+## Open questions for planning
+
+These are deliberately left open by the spec. `/speckit-plan` must answer each one, with a
+reason, before tasks are written.
+
+1. **Topic-change algorithm (FR-006a)**: the exact method used to measure how much the words
+   change between neighbouring stretches of transcript; the size of each stretch (window) and
+   how far it moves; how text is split into words (tokenisation, including stopwords, case and
+   languages written without spaces); and the tie-break when two candidate points score the same.
+2. **Fallback unit without sentence punctuation**: what counts as a "sentence" for the hook and
+   summary (FR-007a) when captions have no sentence-ending punctuation, as is common in
+   auto-generated captions.
+3. **Run selection**: how the hook sentences, summary lines, hashtag words and chapter-title runs
+   (FR-006b) are chosen from the candidates, including ordering and tie-breaks, so that the same
+   input always gives the same output.
+4. **Character counting**: how "characters" are counted for the 100-character title limit and the
+   200-character line limit (for example, Unicode code points, grapheme clusters or UTF-16 code
+   units).
+5. **Hashtag token rule**: what text counts as one hashtag when counting toward 60 and when
+   checking for spaces (allowed characters, where a hashtag ends, and whether hashtags typed in
+   the hook or summary are counted).
+6. **Video length for plain text without a duration**: which length the "shorter than 30 seconds"
+   blocked state (Story 1, scenario 5) uses when the input is plain text and no duration is
+   entered.
