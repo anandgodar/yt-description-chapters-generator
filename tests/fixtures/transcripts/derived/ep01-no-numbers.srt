@@ -1,0 +1,1214 @@
+00:00:00,000 --> 00:00:06,066
+this is a tool i built for youtube
+creators you type a topic and you get 20
+title
+
+00:00:06,066 --> 00:00:06,440
+ideas
+
+00:00:06,440 --> 00:00:12,307
+each one scored on curiosity clarity
+length power words and keyword match and
+every
+
+00:00:12,307 --> 00:00:12,660
+score
+
+00:00:12,660 --> 00:00:21,488
+tells you exactly why it got that number
+it took 41 minutes 60 tasks 195 passing
+
+00:00:21,488 --> 00:00:22,040
+tests
+
+00:00:22,040 --> 00:00:26,889
+and i did not type a single line of the
+code but the most interesting part isn't
+the
+
+00:00:26,889 --> 00:00:27,120
+code
+
+00:00:27,120 --> 00:00:33,098
+about 14 minutes in before any code
+existed the tool i used got a bug that
+would
+
+00:00:33,098 --> 00:00:33,920
+have broken
+
+00:00:33,920 --> 00:00:39,301
+a whole feature stick around because that
+moment changed how i think about building
+
+00:00:39,301 --> 00:00:39,560
+with
+
+00:00:39,560 --> 00:00:48,535
+ai if you have built anything with an ai
+coding assistant you know the pattern you
+
+00:00:48,535 --> 00:00:49,630
+type a big
+
+00:00:49,630 --> 00:00:55,708
+prompt it writes a lot of code the first
+demo looks amazing and then you ask for
+one
+
+00:00:55,708 --> 00:00:56,070
+small
+
+00:00:56,070 --> 00:01:01,853
+change suddenly something else breaks you
+ask it to fix that and it quietly changes
+
+00:01:01,853 --> 00:01:02,550
+a decision
+
+00:01:02,550 --> 00:01:08,457
+you made an hour ago people call this vibe
+coding and it is fun for about 20 minutes
+
+00:01:08,457 --> 00:01:09,230
+the problem
+
+00:01:09,230 --> 00:01:14,465
+isn't that the ai is bad at code the
+problem is that nobody wrote down what we
+were
+
+00:01:14,465 --> 00:01:14,970
+actually
+
+00:01:14,970 --> 00:01:20,654
+building the requirements live in a chat
+history that keeps scrolling away there is
+
+00:01:20,654 --> 00:01:21,270
+no single
+
+00:01:21,270 --> 00:01:26,917
+place that says this is the goal these are
+the rules this is how we will know it
+
+00:01:26,917 --> 00:01:27,270
+works
+
+00:01:28,070 --> 00:01:32,979
+so in this series i am trying the opposite
+approach it's called spec driven
+
+00:01:32,979 --> 00:01:34,550
+development and the tool
+
+00:01:34,550 --> 00:01:41,160
+is GitHub Spec Kit the idea is simple
+before any code you write down the what
+and
+
+00:01:41,160 --> 00:01:42,710
+the why then a plan
+
+00:01:42,710 --> 00:01:48,027
+then a task list and only then does the ai
+write code against the document it has to
+
+00:01:48,027 --> 00:01:48,470
+respect
+
+00:01:51,880 --> 00:01:57,999
+Spec Kit is a free open source toolkit
+from GitHub you install a small command
+line
+
+00:01:57,999 --> 00:01:59,400
+tool called specify
+
+00:01:59,400 --> 00:02:05,466
+and it adds a set of commands to your ai
+coding agent each command is one stage of
+
+00:02:05,466 --> 00:02:06,280
+the process
+
+00:02:06,280 --> 00:02:10,830
+and each stage writes a markdown file into
+your project those files become the
+
+00:02:10,830 --> 00:02:11,880
+memory that the ai
+
+00:02:11,880 --> 00:02:18,168
+keeps coming back to here are the stages
+we will go through today any sets of the
+
+00:02:18,168 --> 00:02:19,720
+project constitution
+
+00:02:19,720 --> 00:02:25,593
+writes the ground rules specify describes
+the feature clarify asks me questions
+
+00:02:25,593 --> 00:02:27,080
+about anything vague
+
+00:02:27,080 --> 00:02:33,395
+plan picks the technology task breaks the
+plan into small steps analyze checks that
+
+00:02:33,395 --> 00:02:34,840
+all those documents
+
+00:02:34,840 --> 00:02:40,408
+agree with each other and implement
+finally writes the code there's also a
+newer
+
+00:02:40,408 --> 00:02:41,800
+step called converge
+
+00:02:41,800 --> 00:02:48,646
+which we will cover later in the series
+for the agent i'm using Claude Code Spec
+Kit
+
+00:02:48,646 --> 00:02:50,520
+also works with copilot
+
+00:02:50,520 --> 00:02:56,709
+gemini and many others but Claude Code is
+what i use every day i ran every stage in
+
+00:02:56,709 --> 00:02:58,200
+Claude Code recorded
+
+00:02:58,200 --> 00:03:03,354
+the terminal and committed the result
+after each stage so you can see exactly
+what
+
+00:03:03,354 --> 00:03:04,360
+changed and when
+
+00:03:05,080 --> 00:03:10,726
+what did it cost Spec Kit itself is free
+Claude Code reported about 15 dollars of
+
+00:03:10,726 --> 00:03:12,120
+usage across all the
+
+00:03:12,120 --> 00:03:18,143
+stages priced at api rates if you're on a
+cloud subscription that is covered by your
+
+00:03:18,143 --> 00:03:19,720
+plan and the ai worked
+
+00:03:19,720 --> 00:03:25,905
+for about 41 minutes in total more than
+half of that was the final implement stage
+
+00:03:25,905 --> 00:03:27,640
+and here is what we are
+
+00:03:27,640 --> 00:03:33,564
+building a youtube title idea finder you
+give it a topic and an optional keyword it
+
+00:03:33,564 --> 00:03:34,920
+gives you 20 titles
+
+00:03:34,920 --> 00:03:41,924
+across five proven patterns outcome plus
+constraint mistake plus fix number plus
+
+00:03:41,924 --> 00:03:44,200
+method versus and question
+
+00:03:44,200 --> 00:03:50,706
+it scores each one lets you sort and
+filter copy a title and export everything
+as a
+
+00:03:50,706 --> 00:03:51,960
+spreadsheet file
+
+00:03:51,960 --> 00:04:00,785
+it has to work completely offline with no
+account and no api key step one is in it
+
+00:04:00,785 --> 00:04:03,260
+one heads up if you are
+
+00:04:03,260 --> 00:04:09,538
+following an older tutorial the flag used
+to be dash dash ai in the current version
+
+00:04:09,538 --> 00:04:11,580
+it is dash dash integration
+
+00:04:12,140 --> 00:04:18,780
+so the command is specify in it the
+project name then integration cloud it
+finishes
+
+00:04:18,780 --> 00:04:20,060
+in a few seconds
+
+00:04:20,060 --> 00:04:26,077
+it creates a dot specify folder with
+templates and scripts and a dot cloud
+folder
+
+00:04:26,077 --> 00:04:27,340
+with the Spec Kit
+
+00:04:27,340 --> 00:04:34,242
+skills another change from older videos
+the commands now use a dash instead of a
+dot
+
+00:04:34,242 --> 00:04:36,460
+so it is slash spec it dash
+
+00:04:36,460 --> 00:04:42,435
+constitution not spec it dot constitution
+one small thing went wrong right away my
+
+00:04:42,435 --> 00:04:43,820
+project lives on an
+
+00:04:43,820 --> 00:04:49,242
+external drive and mac os sprinkled hidden
+dot underscore files next to every single
+
+00:04:49,242 --> 00:04:49,500
+file
+
+00:04:50,060 --> 00:04:55,607
+they would have ended up in the repository
+i added them to the git ignore file
+
+00:04:55,607 --> 00:04:57,100
+before the very first
+
+00:04:57,100 --> 00:05:06,219
+commit init also no longer creates a git
+repository for you so i did that by hand
+
+00:05:06,219 --> 00:05:08,020
+stage two is the
+
+00:05:08,020 --> 00:05:14,809
+constitution this is the set of rules that
+every later stage has to follow i gave it
+
+00:05:14,809 --> 00:05:15,940
+six principles
+
+00:05:15,940 --> 00:05:22,329
+keep it a simple one single page app and
+no server work offline with no api key
+
+00:05:22,329 --> 00:05:23,300
+never commit
+
+00:05:23,300 --> 00:05:28,519
+secrets make every score explainable test
+the scoring logic before polishing the
+
+00:05:28,519 --> 00:05:30,020
+user interface and keep
+
+00:05:30,020 --> 00:05:37,076
+it accessible and fast about a minute
+later claude wrote the constitution as
+version
+
+00:05:37,076 --> 00:05:38,420
+1.0 what i liked
+
+00:05:38,420 --> 00:05:44,836
+is that it turned my loose wishes into
+rules you can check same input same output
+
+00:05:44,836 --> 00:05:46,500
+test for titles of 59
+
+00:05:46,500 --> 00:05:53,060
+60 and 61 characters results on screen in
+under 200 milliseconds look at principle
+
+00:05:53,060 --> 00:05:54,340
+four every score
+
+00:05:54,340 --> 00:05:59,484
+must break down into its parts with the
+rule and the evidence and all the weights
+
+00:05:59,484 --> 00:06:00,500
+must live in one
+
+00:06:00,500 --> 00:06:06,662
+place in the code that one sentence ended
+up shaping the whole app later the plan
+
+00:06:06,662 --> 00:06:08,260
+the task and the code
+
+00:06:08,260 --> 00:06:16,315
+all point back to this principle stage
+three is specified this is where i
+describe
+
+00:06:16,315 --> 00:06:18,280
+the feature in plain
+
+00:06:18,280 --> 00:06:24,633
+english no technology just what the user
+does and what they get a creator types a
+
+00:06:24,633 --> 00:06:26,280
+topic clicks generate
+
+00:06:26,280 --> 00:06:34,024
+and gets 20 ideas it's labeled with a
+pattern scored from 0 to 100 with five
+visible
+
+00:06:34,024 --> 00:06:35,960
+subscores sort filter
+
+00:06:35,960 --> 00:06:42,345
+copy export to a spreadsheet file the same
+input always gives the same 20 ideas two
+
+00:06:42,345 --> 00:06:43,960
+minutes later i had a
+
+00:06:43,960 --> 00:06:50,152
+full specification five user stories
+ranked by priority 35 functional
+requirements
+
+00:06:50,152 --> 00:06:52,040
+nine success criteria you
+
+00:06:52,040 --> 00:06:57,311
+can measure and a list of assumptions
+which is the part most people skip and the
+
+00:06:57,311 --> 00:06:58,760
+part that matters most
+
+00:06:59,480 --> 00:07:05,766
+it also ran its own quality checklist 16
+items and passed all of them and it said
+
+00:07:05,766 --> 00:07:07,240
+something important
+
+00:07:07,240 --> 00:07:12,492
+where my description was vague it picked
+defaults and listed them for example
+
+00:07:12,492 --> 00:07:13,720
+exactly four ideas
+
+00:07:13,720 --> 00:07:20,889
+and a full length score for titles between
+30 and 59 characters defaults are fine
+
+00:07:20,889 --> 00:07:22,040
+but i want to
+
+00:07:22,040 --> 00:07:31,097
+decide those myself that's what the next
+stage is for stage four is clarify Spec
+Kit
+
+00:07:31,097 --> 00:07:33,900
+reads the spec and asks me
+
+00:07:33,900 --> 00:07:39,830
+up to five questions about anything that
+is still fuzzy i told it to focus on how
+
+00:07:39,830 --> 00:07:41,660
+the scores are calculated
+
+00:07:41,660 --> 00:07:47,389
+the export format and which ai provided
+the optional polish feature would use
+every
+
+00:07:47,389 --> 00:07:48,700
+question comes with
+
+00:07:48,700 --> 00:07:53,571
+options and a recommendation and it
+explains why the question matters question
+one
+
+00:07:53,571 --> 00:07:54,700
+how do we calculate
+
+00:07:54,700 --> 00:08:01,420
+curiosity it recommended five simple
+checks worth 20 points each a question or
+a why
+
+00:08:01,420 --> 00:08:03,100
+or how who a specific
+
+00:08:03,100 --> 00:08:08,924
+number a contrast a promised outcome and a
+curiosity gap phrase like secret or
+
+00:08:08,924 --> 00:08:10,940
+nobody tells you i said yes
+
+00:08:10,940 --> 00:08:16,721
+because a rule like that is easy to test
+and easy to explain question three was my
+
+00:08:16,721 --> 00:08:18,060
+favorite how should
+
+00:08:18,060 --> 00:08:23,141
+power words turn into a score the
+recommended answer simply rewarded more
+power
+
+00:08:23,141 --> 00:08:24,620
+words i picked option b
+
+00:08:24,620 --> 00:08:30,549
+instead a sweet spot two power words get
+full marks but three or more start losing
+
+00:08:30,549 --> 00:08:32,140
+points because a title
+
+00:08:32,140 --> 00:08:37,935
+stuffed with words like ultimate insane
+and secret doesn't read like a good title
+it
+
+00:08:37,935 --> 00:08:39,660
+reads like spam the other
+
+00:08:39,660 --> 00:08:45,298
+answers locked down the spreadsheet format
+down to the exact column headers and
+
+00:08:45,298 --> 00:08:46,940
+picked anthropics cloud
+
+00:08:46,940 --> 00:08:52,670
+as the only provider for the optional ai
+polish five questions about three and a
+
+00:08:52,670 --> 00:08:54,460
+half minutes every answer
+
+00:08:54,460 --> 00:08:59,368
+was written straight back into the spec as
+a testable rule with a dated
+
+00:08:59,368 --> 00:09:01,580
+clarification section at the top
+
+00:09:01,580 --> 00:09:10,702
+stage five is plan now finally we talk
+technology i asked for react with
+typescript
+
+00:09:10,702 --> 00:09:13,560
+no backend and the scoring
+
+00:09:13,560 --> 00:09:19,798
+logic kept in pure modules with no user
+interface code so it can be tested on its
+
+00:09:19,798 --> 00:09:21,800
+own titles come from fixed
+
+00:09:21,800 --> 00:09:27,529
+templates filled in using a seeded random
+number generator so the same topic always
+
+00:09:27,529 --> 00:09:28,840
+gives the same list
+
+00:09:29,560 --> 00:09:35,276
+the plan stage starts with something i
+love a constitution check it goes through
+all
+
+00:09:35,276 --> 00:09:35,480
+six
+
+00:09:35,480 --> 00:09:41,227
+principles and says pass or fail for each
+one before and after the design if the
+
+00:09:41,227 --> 00:09:42,520
+plan breaks a rule
+
+00:09:42,520 --> 00:09:48,424
+it has to justify it in writing this time
+everything passed in about four and a half
+
+00:09:48,424 --> 00:09:50,040
+minutes it produced six
+
+00:09:50,040 --> 00:09:55,587
+documents a plan a research file with 12
+decisions and the options it rejected a
+
+00:09:55,587 --> 00:09:56,280
+data model
+
+00:09:56,920 --> 00:10:02,347
+three contracts and a quick start with 16
+checks mapped to the requirements it even
+
+00:10:02,347 --> 00:10:03,720
+filled in the numbers
+
+00:10:03,720 --> 00:10:11,578
+the spec left open like the length curve
+59 characters scores 160 scores 85 61
+
+00:10:11,578 --> 00:10:14,600
+scores 80 it also made a smart
+
+00:10:14,600 --> 00:10:20,144
+security call because the app runs in the
+browser any api key you put in it ends up
+
+00:10:20,144 --> 00:10:21,480
+inside the published
+
+00:10:21,480 --> 00:10:27,818
+code so the plan says the ai polish
+feature is for local use only loads its
+code
+
+00:10:27,818 --> 00:10:29,640
+only when you switch it
+
+00:10:29,640 --> 00:10:38,134
+on and the build must never ship with a
+key stage six is tasks this one needs no
+
+00:10:38,134 --> 00:10:40,470
+prompt at all it reads
+
+00:10:40,470 --> 00:10:46,648
+the spec and the plan and turns them into
+a checklist 60 tasks across eight phases
+
+00:10:46,648 --> 00:10:48,230
+set up the foundation
+
+00:10:48,230 --> 00:10:54,834
+then one phase per user story and a final
+polish phase look at how each story is
+
+00:10:54,834 --> 00:10:55,990
+laid out tests
+
+00:10:55,990 --> 00:11:01,569
+first and they must fail before the code
+that fixes them is written that came
+
+00:11:01,569 --> 00:11:03,670
+straight from my constitution
+
+00:11:03,670 --> 00:11:10,609
+each task names the exact file it touches
+and 27 of them are marked as safe to do in
+
+00:11:10,609 --> 00:11:11,270
+parallel
+
+00:11:11,910 --> 00:11:17,805
+it even suggested a minimum viable product
+phases one two three just generating the
+
+00:11:17,805 --> 00:11:18,870
+20 scored ideas
+
+00:11:18,870 --> 00:11:23,834
+would already be useful on its own that's
+the kind of thinking that stops a project
+
+00:11:23,834 --> 00:11:25,030
+from growing forever
+
+00:11:25,030 --> 00:11:31,070
+before you ship anything here's a tip read
+the tasks file before you run implement
+
+00:11:31,070 --> 00:11:32,470
+it's the last cheap
+
+00:11:32,470 --> 00:11:38,458
+moment to change your mind every task is
+one small step with a file path so if
+
+00:11:38,458 --> 00:11:40,070
+something looks wrong
+
+00:11:40,070 --> 00:11:45,996
+like a feature you never asked for you
+delete one line here instead of 100 lines
+of
+
+00:11:45,996 --> 00:11:46,710
+code later
+
+00:11:47,270 --> 00:11:54,702
+i didn't change anything this time but i
+did read every phase now we get to the
+
+00:11:54,702 --> 00:11:57,430
+moment i promise at the start
+
+00:11:57,430 --> 00:12:04,004
+we are about 14 minutes of ai time into
+this build there is a constitution a spec
+a
+
+00:12:04,004 --> 00:12:05,350
+plan and 60 tasks
+
+00:12:05,350 --> 00:12:10,968
+and there is still not one single line of
+code stage 7 is analyze it reads every
+
+00:12:10,968 --> 00:12:14,550
+document and checks that they agree with
+each other
+
+00:12:14,550 --> 00:12:19,606
+it doesn't change anything it just writes
+a report with severity levels and the
+
+00:12:19,606 --> 00:12:21,910
+exact lines where each problem lives
+
+00:12:21,910 --> 00:12:26,890
+and it found a high severity bug in the ai
+polish design the reply from the model
+
+00:12:26,890 --> 00:12:29,350
+had to send back an id as a whole number
+
+00:12:29,350 --> 00:12:35,191
+as a whole number but in the data model
+the idea of a title idea is text and the
+
+00:12:35,191 --> 00:12:38,550
+task list said the reply must keep the
+same id
+
+00:12:38,550 --> 00:12:44,023
+built exactly as written every single ai
+polish request would have failed its own
+
+00:12:44,023 --> 00:12:45,510
+validation the feature
+
+00:12:45,510 --> 00:12:51,264
+would have been dead on arrival and
+probably very confusing to debug think
+about
+
+00:12:51,264 --> 00:12:52,630
+what that bug would
+
+00:12:52,630 --> 00:12:57,834
+cause in a normal vibe coding session you
+would build the feature test it see it
+
+00:12:57,834 --> 00:12:59,590
+fail and then spend an hour
+
+00:12:59,590 --> 00:13:05,348
+working out whether the problem is your
+key the network the model or your code
+here
+
+00:13:05,348 --> 00:13:08,470
+it was caught in a document in about a
+minute
+
+00:13:09,030 --> 00:13:15,073
+and a half before anything was built it
+found seven smaller issues too thinking
+
+00:13:15,073 --> 00:13:17,750
+tokens could use up the reply limit
+
+00:13:17,750 --> 00:13:23,811
+the spec side longer than 60 in one place
+and 60 or more in another and there was no
+
+00:13:23,811 --> 00:13:25,110
+test for a keyword
+
+00:13:25,110 --> 00:13:30,709
+that doesn't appear in the topic i asked
+cloud to fix them all before writing any
+
+00:13:30,709 --> 00:13:32,230
+code two minutes later
+
+00:13:32,230 --> 00:13:38,228
+the documents were fixed the id is now a
+simple index from 0 to 19 thinking is
+
+00:13:38,228 --> 00:13:40,150
+turned off for that short
+
+00:13:40,150 --> 00:13:45,355
+rewrite and the wording matches everywhere
+a new test checks that the app never
+
+00:13:45,355 --> 00:13:46,870
+makes a network request
+
+00:13:46,870 --> 00:13:56,567
+when there is no key it rejects itself
+zero critical issues zero high stage eight
+
+00:13:56,567 --> 00:13:59,320
+implement this is where
+
+00:13:59,320 --> 00:14:05,287
+the code gets written and it is the
+longest stage by far about 23 minutes of
+real
+
+00:14:05,287 --> 00:14:06,760
+time i told it to go
+
+00:14:06,760 --> 00:14:12,307
+through every phase in order tick off each
+task run the test and the build as it
+
+00:14:12,307 --> 00:14:14,040
+goes and never use a real
+
+00:14:14,040 --> 00:14:19,959
+api key you can watch it work through the
+list install the dependencies write the
+
+00:14:19,959 --> 00:14:21,640
+configuration write the
+
+00:14:21,640 --> 00:14:27,861
+failing test write the generator and the
+scorer until the tests pass then the
+
+00:14:27,861 --> 00:14:29,800
+interface story by story
+
+00:14:29,800 --> 00:14:36,068
+it ran the tests over and over and fixed
+what broke along the way remember
+principle
+
+00:14:36,068 --> 00:14:37,560
+four all the scoring
+
+00:14:37,560 --> 00:14:43,748
+rules in one place here it is one
+configuration file holds every template
+every word
+
+00:14:43,748 --> 00:14:45,000
+list every weight
+
+00:14:45,000 --> 00:14:50,903
+and every explanation if i want to tune
+the scoring later this is the only file i
+
+00:14:50,903 --> 00:14:52,360
+need to touch at the
+
+00:14:52,360 --> 00:14:59,798
+end all 60 tasks were ticked 195 unit
+tests passing lint clean the build working
+and
+
+00:14:59,798 --> 00:15:01,480
+a browser test that
+
+00:15:01,480 --> 00:15:07,024
+clicks through the whole app checks
+accessibility and confirms that no request
+ever
+
+00:15:07,024 --> 00:15:08,360
+leaves your computer
+
+00:15:09,080 --> 00:15:15,172
+and because i committed after every stage
+the git history tells the whole story one
+
+00:15:15,172 --> 00:15:16,200
+commit for the
+
+00:15:16,200 --> 00:15:23,120
+constitution one for the spec one for the
+clarifications then the plan the tasks the
+
+00:15:23,120 --> 00:15:24,520
+analyze fixes and
+
+00:15:24,520 --> 00:15:31,411
+finally the code if anyone asks why the
+app works a certain way the answer is in a
+
+00:15:31,411 --> 00:15:32,840
+markdown file not
+
+00:15:32,840 --> 00:15:39,392
+buried in a chat i can't find anymore and
+here it is running 20 ideas for home
+
+00:15:39,392 --> 00:15:41,240
+espresso for beginners
+
+00:15:41,240 --> 00:15:47,389
+every idea shows its pattern its character
+count and its five subscores click y this
+
+00:15:47,389 --> 00:15:49,000
+score and you see each
+
+00:15:49,000 --> 00:15:54,440
+check pass or fail with the exact evidence
+from that title and the formula that adds
+
+00:15:54,440 --> 00:16:02,199
+it all up filter by pattern sort by score
+copy a title with one click and export all
+
+00:16:02,199 --> 00:16:03,400
+20 ideas to a
+
+00:16:03,400 --> 00:16:09,598
+spreadsheet file the ai polish switch is
+grayed out with a short note explaining
+why
+
+00:16:09,598 --> 00:16:11,000
+because there is no
+
+00:16:11,000 --> 00:16:19,548
+key everything else works offline now this
+did not go perfectly i kept a log of
+
+00:16:19,548 --> 00:16:22,470
+every mistake and it has 19
+
+00:16:22,470 --> 00:16:28,311
+entries here are the ones worth learning
+from first the commands had changed the
+
+00:16:28,311 --> 00:16:29,990
+flag is integration now
+
+00:16:29,990 --> 00:16:36,470
+not ai and the commands use dashes instead
+of dots if a tutorial doesn't work for
+
+00:16:36,470 --> 00:16:36,710
+you
+
+00:16:36,710 --> 00:16:42,536
+check the version first Spec Kit moves
+fast second and this one surprised me when
+i
+
+00:16:42,536 --> 00:16:44,150
+reviewed the recordings
+
+00:16:44,150 --> 00:16:50,133
+my computer's username was showing up in
+five of them once in a file listing and a
+
+00:16:50,133 --> 00:16:50,790
+few times
+
+00:16:50,790 --> 00:16:55,542
+inside long file paths that claude printed
+while reading big outputs it was on a
+
+00:16:55,542 --> 00:16:56,790
+screen for a fraction
+
+00:16:56,790 --> 00:17:02,057
+of a second but it was there i masked it
+in the source recordings rendered those
+
+00:17:02,057 --> 00:17:03,110
+videos again and
+
+00:17:03,110 --> 00:17:09,137
+blurred it on the GitHub page lesson
+before you publish a screen recording
+search it
+
+00:17:09,137 --> 00:17:10,070
+for your name
+
+00:17:10,790 --> 00:17:15,736
+and then i over corrected my first blur
+pass on the GitHub screenshots also
+blurred
+
+00:17:15,736 --> 00:17:16,630
+the screenshots
+
+00:17:16,630 --> 00:17:23,021
+inside the redmi because their links
+contain my username too so the fix needed
+a fix
+
+00:17:23,021 --> 00:17:24,390
+that's normal just
+
+00:17:24,390 --> 00:17:30,491
+check the result with your own eyes fourth
+because i picked a specific ai provider
+
+00:17:30,491 --> 00:17:31,830
+during clarify the
+
+00:17:31,830 --> 00:17:37,668
+spec now named a vendor the quality
+checklist flags that as an implementation
+detail
+
+00:17:37,668 --> 00:17:38,710
+in a spec so it
+
+00:17:38,710 --> 00:17:45,177
+dropped from 16 out of 16 to 14. implement
+is supposed to stop and ask when that
+
+00:17:45,177 --> 00:17:46,390
+checklist isn't
+
+00:17:46,390 --> 00:17:52,950
+clean i told it to build every phase so it
+went ahead and explained why that was a
+
+00:17:52,950 --> 00:17:54,470
+fair trade-off here
+
+00:17:54,470 --> 00:18:01,400
+but it's good to know the gate exists
+fifth a small honesty point from claude
+itself
+
+00:18:01,400 --> 00:18:02,390
+in one story
+
+00:18:02,390 --> 00:18:08,181
+the explanation tests passed the very
+first time because it had already written
+that
+
+00:18:08,181 --> 00:18:08,870
+code while
+
+00:18:08,870 --> 00:18:14,672
+building the score so test first wasn't
+perfectly test first i like that it told
+me
+
+00:18:14,672 --> 00:18:16,070
+instead of hiding it
+
+00:18:16,390 --> 00:18:23,589
+and the last one is about the result
+itself the app works but look at the
+scores 58
+
+00:18:23,589 --> 00:18:24,630
+60 60. a lot
+
+00:18:24,630 --> 00:18:29,992
+of titles get zero for power words because
+the templates rarely use them the scoring
+
+00:18:29,992 --> 00:18:30,630
+is correct
+
+00:18:30,630 --> 00:18:35,505
+the templates are just boring which is
+exactly the kind of thing you only learn
+once
+
+00:18:35,505 --> 00:18:36,550
+you have a working
+
+00:18:36,550 --> 00:18:42,922
+version so if you try this yourself here
+are my three tips first spend real time on
+
+00:18:42,922 --> 00:18:44,150
+the constitution
+
+00:18:44,150 --> 00:18:50,436
+because every later stage copies its rules
+second don't skip clarify the defaults it
+
+00:18:50,436 --> 00:18:51,110
+picks are
+
+00:18:51,110 --> 00:18:56,395
+reasonable but they are not your decisions
+and third always run analyze before
+
+00:18:56,395 --> 00:18:57,750
+implement it costs a
+
+00:18:57,750 --> 00:19:03,853
+minute or two and in my case it saved a
+whole feature but the biggest lesson is
+the
+
+00:19:03,853 --> 00:19:05,030
+one from analyze
+
+00:19:05,030 --> 00:19:10,770
+the most expensive bug of the whole
+project was found in a markdown file and
+fixed
+
+00:19:10,770 --> 00:19:11,750
+in two minutes
+
+00:19:11,750 --> 00:19:20,166
+at zero lines of code that alone made the
+extra stages worth it for me so the final
+
+00:19:20,166 --> 00:19:22,600
+numbers about 41 minutes
+
+00:19:22,600 --> 00:19:31,390
+of ai time 60 out of 60 tasks 195 passing
+tests around 15 dollars of usage at api
+
+00:19:31,390 --> 00:19:33,560
+prices and a working
+
+00:19:33,560 --> 00:19:39,574
+tested accessible app where i wrote the
+requirements and claude wrote every line
+of
+
+00:19:39,574 --> 00:19:41,240
+code would i build this
+
+00:19:41,240 --> 00:19:46,589
+way again for anything bigger than a quick
+script yes the first 10 minutes feel slow
+
+00:19:46,589 --> 00:19:47,480
+because you're
+
+00:19:47,480 --> 00:19:53,007
+writing documents instead of code but
+those documents are what kept the ai
+honest
+
+00:19:53,007 --> 00:19:54,440
+every later stage had
+
+00:19:54,440 --> 00:20:00,617
+something to check itself against and it
+did who is this for if you already write
+
+00:20:00,617 --> 00:20:02,600
+code Spec Kit gives the ai
+
+00:20:02,600 --> 00:20:07,909
+what a good team lead gives a new
+developer clear requirements and a plan
+and if you
+
+00:20:07,909 --> 00:20:08,920
+don't write code
+
+00:20:08,920 --> 00:20:14,256
+it's even more useful because every
+document is in plain english you can read
+the
+
+00:20:14,256 --> 00:20:15,640
+spec disagree with it
+
+00:20:15,640 --> 00:20:21,331
+and change it without understanding a
+single line of typescript what would i
+improve
+
+00:20:21,331 --> 00:20:22,280
+next first the
+
+00:20:22,280 --> 00:20:28,152
+templates so titles score higher and sound
+less robotic second test the ai polish
+
+00:20:28,152 --> 00:20:29,240
+with a real key
+
+00:20:29,240 --> 00:20:34,333
+which i deliberately never did here and
+third try the newer converge step which
+
+00:20:34,333 --> 00:20:35,880
+checks the finished code
+
+00:20:35,880 --> 00:20:41,011
+against the spec and adds any missing work
+as a new task the full project is on
+
+00:20:41,011 --> 00:20:42,440
+GitHub including every
+
+00:20:42,440 --> 00:20:48,817
+spec plan and task file from this video so
+you can read exactly what claude read the
+
+00:20:48,817 --> 00:20:49,880
+link is in the
+
+00:20:49,880 --> 00:20:55,228
+description in the next episode we will
+take this app and do it properly a second
+
+00:20:55,228 --> 00:20:56,680
+time we'll write a new
+
+00:20:56,680 --> 00:21:03,092
+feature spec to fix those boring titles
+and use converts to see how Spec Kit
+handles
+
+00:21:03,092 --> 00:21:05,000
+changes to a project that
+
+00:21:05,000 --> 00:21:10,520
+already exists if you want to see that
+subscribe and i'll see you in episode 2

@@ -1,0 +1,132 @@
+{
+  "ep01-hourless.vtt": {
+    "source": "spec-kit-ep01.srt",
+    "transformation": "WebVTT with hourless MM:SS.mmm times and dot separator",
+    "cues": 330,
+    "first": {
+      "startMs": 0,
+      "endMs": 6066
+    },
+    "last": {
+      "startMs": 1265000,
+      "endMs": 1270520
+    }
+  },
+  "ep01-no-numbers.srt": {
+    "source": "spec-kit-ep01.srt",
+    "transformation": "cue number lines removed",
+    "cues": 330,
+    "first": {
+      "startMs": 0,
+      "endMs": 6066
+    },
+    "last": {
+      "startMs": 1265000,
+      "endMs": 1270520
+    }
+  },
+  "ep01-youtube-copy.txt": {
+    "source": "spec-kit-ep01.srt",
+    "transformation": "plain text in the YouTube \"Show transcript\" copy form: M:SS on its own line, cue text on the next line",
+    "cues": 330,
+    "first": {
+      "startMs": 0,
+      "endMs": 6000
+    },
+    "last": {
+      "startMs": 1265000,
+      "endMs": null
+    }
+  },
+  "ep03-bom-crlf.srt": {
+    "source": "spec-kit-ep03.srt",
+    "transformation": "UTF-8 byte-order mark and CRLF line endings",
+    "cues": 388,
+    "first": {
+      "startMs": 0,
+      "endMs": 6182
+    },
+    "last": {
+      "startMs": 1320530,
+      "endMs": 1322410
+    }
+  },
+  "ep03-inline.txt": {
+    "source": "spec-kit-ep03.srt",
+    "transformation": "plain text, one \"MM:SS text\" line per cue",
+    "cues": 388,
+    "first": {
+      "startMs": 0,
+      "endMs": 6000
+    },
+    "last": {
+      "startMs": 1320000,
+      "endMs": null
+    }
+  },
+  "ep03-overlap.srt": {
+    "source": "spec-kit-ep03.srt",
+    "transformation": "every 5th cue end extended by 1,500 ms so it overlaps the next cue; cues 11 and 12 written in swapped order",
+    "cues": 388,
+    "first": {
+      "startMs": 0,
+      "endMs": 6182
+    },
+    "last": {
+      "startMs": 1320530,
+      "endMs": 1322410
+    }
+  },
+  "ep03-styled.vtt": {
+    "source": "spec-kit-ep03.srt",
+    "transformation": "WebVTT with STYLE/REGION/NOTE blocks, cue ids, cue settings, <v>/<c>/<i>/timestamp tags, and entities (&amp; for \"and\" in cue 3, &nbsp; for one space in every 7th cue, &lrm;/&rlm; in cue 5, &lt;/&gt; in cue 9)",
+    "cues": 388,
+    "first": {
+      "startMs": 0,
+      "endMs": 6182
+    },
+    "last": {
+      "startMs": 1320530,
+      "endMs": 1322410
+    }
+  },
+  "ep03-untimed.txt": {
+    "source": "spec-kit-ep03.srt",
+    "transformation": "plain text without timestamps: cue texts joined into paragraphs of 12 cues, separated by blank lines",
+    "cues": 33,
+    "first": {
+      "startMs": null,
+      "endMs": null
+    },
+    "last": {
+      "startMs": null,
+      "endMs": null
+    }
+  },
+  "long-64min.srt": {
+    "source": "spec-kit-ep01.srt + spec-kit-ep03.srt",
+    "transformation": "ep01 + ep03 + ep01 concatenated; each part shifted to start at the previous part's last cue end; renumbered",
+    "cues": 1048,
+    "first": {
+      "startMs": 0,
+      "endMs": 6066
+    },
+    "last": {
+      "startMs": 3857930,
+      "endMs": 3863450
+    }
+  },
+  "rolling-ep01.vtt": {
+    "source": "spec-kit-ep01.srt",
+    "transformation": "rolling auto-captions: each cue repeats the previous cue's last text line as its first line",
+    "cues": 330,
+    "first": {
+      "startMs": 0,
+      "endMs": 6066
+    },
+    "last": {
+      "startMs": 1265000,
+      "endMs": 1270520
+    }
+  }
+}

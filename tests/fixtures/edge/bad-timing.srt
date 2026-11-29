@@ -1,0 +1,78 @@
+1
+00:00:00,000 --> 00:00:03,000
+Cue number 1 talks about the topic.
+
+2
+00:00:03,000 --> 00:00:06,000
+Cue number 2 talks about the topic.
+
+3
+00:00:06,000 --> 00:00:09,000
+Cue number 3 talks about the topic.
+
+4
+00:00:09,000 --> 00:00:12,000
+Cue number 4 talks about the topic.
+
+5
+00:00:12,000 --> 00:00:15,000
+Cue number 5 talks about the topic.
+
+6
+00:00:15,000 --> 00:00:18,000
+Cue number 6 talks about the topic.
+
+7
+00:00:18,000 --> 00:00:21,000
+Cue number 7 talks about the topic.
+
+8
+00:00:21,000 --> 00:00:24,000
+Cue number 8 talks about the topic.
+
+9
+00:00:24,000 --> 00:00:27,000
+Cue number 9 talks about the topic.
+
+10
+00:00:27,000 --> 00:00:30,000
+Cue number 10 talks about the topic.
+
+11
+00:00:30,000 --> 00:00:33,000
+Cue number 11 talks about the topic.
+
+12
+00:00:33,000 --> 00:00:36,000
+Cue number 12 talks about the topic.
+
+13
+00:00:36,000 --> 00:00:39,000
+Cue number 13 talks about the topic.
+
+14
+00:00:39,000 --> 00:00:42,000
+Cue number 14 talks about the topic.
+
+00:01:6,000 --> 00:01:09,000
+This cue has a broken time.
+
+16
+00:00:45,000 --> 00:00:48,000
+Cue number 16 talks about the topic.
+
+17
+00:00:48,000 --> 00:00:51,000
+Cue number 17 talks about the topic.
+
+18
+00:00:51,000 --> 00:00:54,000
+Cue number 18 talks about the topic.
+
+19
+00:00:54,000 --> 00:00:57,000
+Cue number 19 talks about the topic.
+
+20
+00:00:57,000 --> 00:00:60,000
+Cue number 20 talks about the topic.

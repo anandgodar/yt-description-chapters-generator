@@ -1,0 +1,388 @@
+00:00 I asked Spec Kit to spec the same YouTube description tool twice with the exact same
+00:06 feature request.
+00:07 Same words, same tool, same AI.
+00:10 Once spec decided that your video transcripts can be sent to an outside service,
+00:17 the other one promised they never leave your computer.
+00:20 The only difference between the two projects was the constitution.
+00:24 One sentence in the first seven principles in the second.
+00:27 Today, you'll see exactly what that one file changes and how to write one that
+00:33 actually works.
+00:35 And before I trusted either of them, I had a second independent AI model review,
+00:40 Every Step.
+00:41 It caught a factual mistake about YouTube's own limits, one that I wrote myself.
+00:46 That review is now a rule for this series.
+00:53 In episode one, the constitution took about a minute and I barely talked about it.
+00:57 In episode two, I amended it, but most people treat it as boilerplate.
+01:02 They type something like write clean code and move straight on to the spec.
+01:07 That's a mistake.
+01:09 Because every later stage reads it.
+01:11 The specifist step checks against it.
+01:14 The plan has a gate built from it.
+01:16 Tasks analyze and implement all point back to it.
+01:20 If the constitution says nothing, every one of those stages fills the gap with its
+01:25 own guesses.
+01:27 So this episode starts a brand new project from zero.
+01:30 A tool that turns a video transcript into a ready-to-paste YouTube description with
+01:35 chapters.
+01:36 We'll install Spec Kit fresh, tour every folder it creates, and then run an
+01:41 experiment.
+01:42 A weak constitution against a strong one.
+01:44 Here's the plan.
+01:49 A fresh install including the errors you're most likely to hit.
+01:53 A tour of every file that init creates.
+01:56 Then two copies of the same project, one with a one-line constitution and one with a
+02:01 real one.
+02:02 Same feature request into both.
+02:04 Then clarify and an amendment on the strong one.
+02:07 The reviewer for every step is Claude Fable, the newest model.
+02:12 It gets the actual files, never my summary of them.
+02:15 So it can't just agree with me.
+02:17 Every finding and what I changed is logged in a file in the episode folder.
+02:23 And the app is something I genuinely need for this channel.
+02:27 You paste a transcript in SRT, VTT, or plain text with timestamps, plus your video
+02:35 title.
+02:36 You get a hook, a short summary, a chapters list, and a few hashtags, all checked
+02:42 against YouTube's rules.
+02:44 We'll only get as far as the constitution and the spec today.
+02:49 Episode 4 builds it.
+02:54 Step 1.
+02:55 The install.
+02:56 You need Python, Git, and a tool called UV.
+02:59 Then one command installs the specify command line tool straight from GitHub's
+03:04 repository.
+03:05 That's the official way and it gives you the latest version.
+03:09 Then run specify check.
+03:11 It lists every AI coding agent Spec Kit knows about and marks which ones it found on
+03:16 your machine.
+03:17 There are dozens now.
+03:18 You only need one.
+03:20 For me, that's Claude code.
+03:22 Now the two errors I see people hit most.
+03:25 The first one, you follow an older tutorial and type specify init with dash dash AI.
+03:32 You get no such option.
+03:34 The flag is now dash dash integration.
+03:37 Nothing is broken.
+03:39 The tutorial is just old.
+03:41 The second one, you run init inside a folder that already has files init.
+03:46 In my run, Spec Kit refused and told me to use dash dash force if I really wanted to
+03:52 merge into it.
+03:53 That's a good default.
+03:54 Make sure you're in the right folder before you force anything.
+03:57 Step 2, init with the integration set to Claude creates two hidden folders.
+04:07 Let's walk through both.
+04:08 Because once you know what each file does, Spec Kit stops feeling like magic.
+04:14 The first folder is .claude slash skills.
+04:17 It holds nine skills, one per command, constitution, specify, clarify, plan, tasks,
+04:24 analyze, implement,
+04:26 converge and checklist.
+04:27 Each one is a markdown file of instructions that Claude follows when you type the
+04:33 slash command.
+04:34 Here's the top of the specify skill.
+04:38 It's just instructions in plain English with the scripts it should run and the order
+04:42 of the steps.
+04:43 You can read every one of them and you should at least once.
+04:47 Let me show you how to read one of these because it takes two minutes and it pays
+04:51 off.
+04:52 At the very top there's a small header, the name of the command, a one line
+04:56 description and the Spec Kit version it came from.
+05:00 Then a block called user input.
+05:03 That's where whatever you type after the slash command lands.
+05:07 Below that are the steps in order.
+05:09 Run this script, load this template.
+05:11 And about a third of the way down the specify skill.
+05:15 One line that matters a lot today.
+05:18 If a constitution exists, load it for project principles and governance constraints.
+05:23 That single line is the reason the constitution can change a spec.
+05:28 The specify skill is about 350 lines.
+05:32 All nine together are about 2400.
+05:35 It's a lot of instruction, but it's all plain text.
+05:39 The second folder is dot specify.
+05:42 Templates holds the skeleton for every document.
+05:45 The constitution, the spec, the plan, the task and a checklist.
+05:49 When a skill writes a spec, it starts from this template.
+05:53 Which is why every Spec Kit spec has the same sections.
+05:57 Scripts holds small shell scripts that do the mechanical work.
+06:02 Creating a numbered feature folder, finding the current feature and checking that
+06:06 the files a stage needs actually exist.
+06:09 The AI calls these instead of guessing paths.
+06:13 And then memory.
+06:14 With one file that matters, the constitution.
+06:17 Right now, it's a blank template with placeholders.
+06:21 This is the file that every other stage reads.
+06:24 Everything we do today is about what goes in here.
+06:27 There's also a workflow file that lists the stages in order.
+06:32 And a couple of small settings files that record which agent and which script type
+06:37 you chose.
+06:38 You rarely touch those.
+06:40 The two that matter are the skills and the memory folder.
+06:47 Step 3.
+06:47 I copied the freshly initialized project into a second folder.
+06:52 Two identical projects.
+06:53 In the first, the weak one, I ran the constitution command with one sentence.
+06:57 Make good, clean, fast software.
+07:00 That's roughly what I see most people type.
+07:03 And to be fair, Spec Kit did its best.
+07:06 In 37 seconds, it turned my three adjectives into three principles.
+07:11 Good became correct behavior with tests.
+07:14 Clean became readable.
+07:15 Code with a linter.
+07:17 Fast became a rule that every spec must state a performance number.
+07:21 Sensible but completely generic.
+07:23 Look closely at that third principle because it explains what happens later.
+07:29 The rule says every spec must state a measurable performance target with a number.
+07:35 It doesn't say which number.
+07:36 It can't.
+07:37 Because I never told it what I'm building.
+07:39 So the constitution hands the real decision to whatever stage comes next.
+07:45 Spec Kit even said so in its summary.
+07:47 And at the top of the file, it left a note that the project name was guessed from
+07:52 the folder name.
+07:52 A weak constitution isn't empty.
+07:56 It's full of rules that sound strict and decide nothing.
+08:00 In the strong project, I wrote seven principles that are specific to this product.
+08:04 And the way they're written matters more than how many there are.
+08:09 Principle one.
+08:10 YouTube's own rules are requirements, not suggestions.
+08:13 Chapters start at zero.
+08:15 There are at least three.
+08:17 Each at least 10 seconds in order.
+08:20 Principle two.
+08:21 Grounded in the transcript.
+08:23 Never invent facts, links, or numbers that aren't in what you actually said.
+08:28 Principle three.
+08:29 Local first and private.
+08:31 The transcript never leaves your machine unless you turn on an AI step with your own
+08:36 key.
+08:37 Here's what principle one looks like in full.
+08:40 After the review.
+08:42 Every rule carries a label.
+08:44 Either YouTube rule, meaning YouTube published it, or app policy, meaning it's my
+08:49 own choice.
+08:50 The first chapter starting at zero is a YouTube rule.
+08:55 Suggesting at most 15 hashtags is app policy.
+08:59 That label matters.
+09:01 Because six months from now, I need to know which numbers I'm allowed to change.
+09:06 Then every rule must be its own name.
+09:09 Check in the code.
+09:10 And when it fails, the message has to say which rule, where, and how to fix it.
+09:17 And at the bottom, there's a table, one row per number, the value, the page it came
+09:22 from, and the date it was last checked.
+09:25 That's the level of detail the later stages can actually use.
+09:29 The rest cover the creator staying in control.
+09:33 Tests for the parsers and validators.
+09:36 Before any polish, a speed target of under one second for a 60-minute transcript and
+09:42 accessibility.
+09:44 Notice the pattern.
+09:45 Each one names a number, a forbidden behavior, or a test.
+09:49 That's what makes a principle useful to the stages after it.
+09:52 Then the first independent review.
+09:58 I gave Fable the constitution file and asked it to check every YouTube rule.
+10:03 And to find anything vague, untestable, or contradictory.
+10:07 It found a real factual problem straight away.
+10:09 I had written that the description limit is 5,000 characters.
+10:14 YouTube's own developer documentation says 5,000 bytes.
+10:19 And it doesn't allow angle brackets at all.
+10:22 That sounds like a detail, but an emoji can take 4 bytes.
+10:26 A description full of emoji could look fine and still be too long.
+10:32 The hashtag rule was worded ambiguously too.
+10:35 It could be read as if YouTube only drops the extra hashtags.
+10:39 The real rule is harsher.
+10:41 If a video has more than 60, YouTube ignores every single one of them.
+10:46 And it found one critical contradiction.
+10:49 I asked for output that never invents anything.
+10:53 And also output that's always usable without an AI.
+10:57 Together those quietly forced the tool to only copy words from your transcript.
+11:02 And nobody had defined what usable means.
+11:06 Fable suggested defining grounded precisely.
+11:09 Every meaningful word and number in a generated line must appear in the transcript
+11:15 segment it cites.
+11:16 I passed all of that back to the constitution command as fixes.
+11:22 Two minutes later it was done.
+11:24 With one honest note.
+11:25 It couldn't open YouTube's help pages from my machine.
+11:29 So it marked those limits as to be checked before release instead of pretending it
+11:34 had verified them.
+11:38 Step 4 is the real test.
+11:40 The exact same feature request.
+11:43 Typed into both projects.
+11:44 A creator pastes a transcript and the title gets a description with a hook, a
+11:50 summary, chapters and hashtags.
+11:52 Can edit everything and copy it.
+11:54 That's all.
+11:56 The weak spec assumed the hook, summary and chapter titles come from an outside
+12:00 language service.
+12:02 And wrote in its assumptions that transcript text may be sent to it.
+12:07 Nobody asked for that.
+12:08 Nothing in its constitution said not to.
+12:10 So it made a reasonable sounding guess with real privacy consequences.
+12:16 And here's why this is so easy to miss.
+12:18 That sentence isn't in the requirements.
+12:20 It's in a section called assumptions.
+12:22 At the very bottom of the file.
+12:25 The requirements above it look careful.
+12:27 One of them even says the output must not state facts that aren't in the transcript.
+12:33 If you skim the user stories and the requirements which is what most of us do.
+12:38 You approve this spec.
+12:39 To be fair to spec it, its summary did flag it as an assumption to check before
+12:45 planning.
+12:46 But you have to read that summary to the end.
+12:49 So here's a habit worth building.
+12:51 In any spec, read the assumptions section first.
+12:54 That's where the AI puts the decisions nobody asked it to make.
+12:59 Then in review number two, I asked Fable to compare the two specs line by line.
+13:04 The weak one only warns when a chapter breaks YouTube's rules and still lets you
+13:10 copy it.
+13:11 It counts correctors instead of bytes.
+13:14 Has no rule for the 60 hashtag limit.
+13:17 Keeps your drafts.
+13:18 Has no accessibility requirements.
+13:21 And is happy with 15 seconds for a 60 minute transcript.
+13:24 The strong spec blocks copying anything YouTube would reject and names the rule.
+13:31 It traces every generated line back to a timestamp.
+13:35 It never sends the transcript anywhere because the optional AI step is left out of
+13:40 this first feature.
+13:41 And it targets under one second, 30 requirements instead of 21.
+13:47 And you can trace most of the extra ones back to a line in the constitution.
+13:51 To be fair, the weak spec had two good ideas.
+13:55 The strong one didn't.
+13:56 Regenerating one section at a time and a fallback when the clipboard fails.
+14:01 A constitution shapes priorities.
+14:04 It doesn't replace thinking.
+14:06 And Fable also found a critical bug in the strong spec.
+14:10 Leaving out a flagged chapter at copy time could leave you with only two chapters
+14:15 which YouTube would reject.
+14:20 Step 5.
+14:21 Clarify.
+14:22 This time I didn't pick the topics myself.
+14:26 I handed it the five open questions from Fable's review.
+14:29 And let Spec Kit turn each one into a proper multiple choice question.
+14:35 Question 1.
+14:36 How are chapter boundaries chosen?
+14:39 The recommendation was to start a chapter where the vocabulary changes most.
+14:44 For example, where I stop talking about installing and start talking about folders.
+14:50 And take the title word for word from that section.
+14:53 I picked a variant.
+14:55 If you paste text that's already a chapter list, the app uses your list exactly as
+14:59 written.
+15:00 And only checks it.
+15:02 It's worth looking at how each question is laid out.
+15:06 Because they all have the same shape.
+15:08 First the question.
+15:09 Then a short paragraph called Why It Matters.
+15:13 Here it's said that without a rule, the test can't predict which chapters a
+15:18 transcript should produce.
+15:19 Then a recommendation with a reason and a table of options.
+15:23 Option A.
+15:24 Cut where the words change most.
+15:27 Option B.
+15:28 Split the video into equal parts, which is simple but ignores topics.
+15:32 Option C.
+15:33 Start a chapter after the longest pauses, which works for scripted videos but not
+15:38 for continuous speech.
+15:40 And option D.
+15:41 Which I picked.
+15:42 You can answer with a letter.
+15:44 Say yes to take the recommendation or type a short answer of your own.
+15:48 Five letters and five decisions written into the spec.
+15:51 Question 2 was about honesty.
+15:54 Should the hook and summary be whole sentences copied from the transcript?
+15:59 I said yes with filler words like um and uh removed and nothing else changed.
+16:05 That makes the grounding rule easy to test and it means the app can't put words in
+16:09 my mouth.
+16:09 The other three edited lines are still checked against the transcript but they only
+16:15 get a note and are never left out.
+16:18 Every YouTube rule is checked on the exact text you're about to copy and the title
+16:24 is required at most 100 characters with five separate copy buttons.
+16:32 Some of those decisions change the rules.
+16:35 Not just the feature edited lines are still checked but only get a note.
+16:40 Checks run on the exact copied text.
+16:44 So the constitution itself needed an amendment and this is how you do it properly.
+16:50 I asked for an amendment not a rewrite.
+16:54 It bumped the version from 1.0 to 1.1.
+16:58 A minor bump because it adds rules without removing any and it updated the change
+17:03 report at the top of the file so the history stays readable.
+17:07 That change report has a name.
+17:11 It's called the sync impact report and it's a comment at the very top of the
+17:16 constitution.
+17:16 It lists the version, change, the reason for the bump, which principles were
+17:21 modified and which sections were added.
+17:24 Then it goes through the templates and the spec and says for each one whether it
+17:29 needs a follow-up.
+17:31 And at the end, the open to do's like the YouTube help pages I still have to check
+17:37 by hand.
+17:38 The size of the bump comes from rules in the constitution itself.
+17:42 Remove or redefine a principle that's major, add guidance or change a YouTube number
+17:48 that's minor.
+17:49 Fix wording that's a patch.
+17:51 But don't trust the report blindly.
+17:54 After my amendment, it said no constants had changed.
+17:57 When a new one, the title limit had come in from clarify.
+18:01 The reviewer caught that too.
+18:03 The review after the amendment found three more contradictions.
+18:07 My own chapter list would still be reformatted even though the constitution now says
+18:13 it's used exactly as written.
+18:15 A list with one mistake would be regenerated instead of reported.
+18:19 And plain text has no end time so one of the chapter checks couldn't even be
+18:24 calculated.
+18:26 All three were fixed.
+18:27 The algorithm questions like exactly how to detect a topic change went into a list
+18:32 of open questions at the end of the spec.
+18:35 That's where the plan in episode 4 will start.
+18:39 Here's what's on that list so you know what the plan has to answer.
+18:42 First, the exact method for finding a topic change.
+18:46 How big each window of text is and what happens when two points tie.
+18:51 Second, what counts as a sentence when auto captions have no full stops at all.
+18:57 Third, how the hook, the summary lines and the hashtags are picked.
+19:01 So the same transcript always gives the same result.
+19:04 Fourth, how to count characters for the 100 character title limit.
+19:09 Because an emoji can count as one or as several.
+19:12 And fifth, what exactly counts as one hashtag.
+19:16 None of these belong in a spec.
+19:18 They're how questions.
+19:19 And the plan is where how gets decided.
+19:25 Here's what went wrong this time.
+19:27 And what surprised me.
+19:29 First, the 5,000 characters.
+19:36 A second model reading the actual file caught it.
+19:40 Lesson, facts in a constitution need a source.
+19:43 And a reviewer that isn't you.
+19:46 Second, the help pages for chapters and hashtags couldn't be opened from my machine.
+19:51 Instead of guessing Spec Kit marked those limits as to be checked before release.
+19:57 That's the right behavior.
+19:58 But it means I still have a manual check to do before this ships.
+20:02 Third, I expected the weak constitution to produce a useless spec.
+20:07 It didn't.
+20:08 It produced a confident, reasonable looking spec with a privacy decision hidden in
+20:13 its assumptions.
+20:15 That's worse than useless because it's easy to approve without noticing.
+20:20 And fourth, the spec quality checklist ended at 16 out of 16 every time.
+20:26 The independent review still found a critical bug, three contradictions and an
+20:31 impossible test scenario.
+20:34 A checklist checks the shape of a document.
+20:36 A reviewer checks whether it makes sense.
+20:42 So, where are we?
+20:44 A seven-principle constitution at version 1.1.
+20:47 A spec that grew to 39 requirements.
+20:51 With five clarifications and a list of open questions.
+20:54 Three independent reviews with every critical and high finding fixed in the
+20:59 documents.
+21:00 Two things are still open.
+21:02 I need to approve the amendment.
+21:04 And the YouTube limits need a manual check against YouTube's help pages.
+21:09 And still zero lines of code.
+21:12 The Spec Kit runs took about 14 minutes of AI time and about $7 of usage at API
+21:18 prices.
+21:19 That's cheap next to building from the weak spec and finding the privacy problem
+21:25 after the code exists.
+21:27 If you take one thing from this video.
+21:29 Make every principle specific to your product.
+21:32 Give it a number.
+21:33 Say what's forbidden.
+21:35 Cite a source for any outside fact.
+21:37 And have something other than yourself review it before you build.
+21:42 In episode 4, we take this spec into plan, tasks, analyze and implement and answer
+21:47 those open questions.
+21:48 Starting with how to find where a topic changes in a transcript.
+21:54 The constitution and both specs from today's experiment are on GitHub.
+21:58 Link in the description.
+22:00 Subscribe and I'll see you there.

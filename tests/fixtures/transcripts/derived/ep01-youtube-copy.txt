@@ -1,0 +1,660 @@
+0:00
+this is a tool i built for youtube creators you type a topic and you get 20 title
+0:06
+ideas
+0:06
+each one scored on curiosity clarity length power words and keyword match and every
+0:12
+score
+0:12
+tells you exactly why it got that number it took 41 minutes 60 tasks 195 passing
+0:21
+tests
+0:22
+and i did not type a single line of the code but the most interesting part isn't the
+0:26
+code
+0:27
+about 14 minutes in before any code existed the tool i used got a bug that would
+0:33
+have broken
+0:33
+a whole feature stick around because that moment changed how i think about building
+0:39
+with
+0:39
+ai if you have built anything with an ai coding assistant you know the pattern you
+0:48
+type a big
+0:49
+prompt it writes a lot of code the first demo looks amazing and then you ask for one
+0:55
+small
+0:56
+change suddenly something else breaks you ask it to fix that and it quietly changes
+1:01
+a decision
+1:02
+you made an hour ago people call this vibe coding and it is fun for about 20 minutes
+1:08
+the problem
+1:09
+isn't that the ai is bad at code the problem is that nobody wrote down what we were
+1:14
+actually
+1:14
+building the requirements live in a chat history that keeps scrolling away there is
+1:20
+no single
+1:21
+place that says this is the goal these are the rules this is how we will know it
+1:26
+works
+1:28
+so in this series i am trying the opposite approach it's called spec driven
+1:32
+development and the tool
+1:34
+is GitHub Spec Kit the idea is simple before any code you write down the what and
+1:41
+the why then a plan
+1:42
+then a task list and only then does the ai write code against the document it has to
+1:48
+respect
+1:51
+Spec Kit is a free open source toolkit from GitHub you install a small command line
+1:57
+tool called specify
+1:59
+and it adds a set of commands to your ai coding agent each command is one stage of
+2:05
+the process
+2:06
+and each stage writes a markdown file into your project those files become the
+2:10
+memory that the ai
+2:11
+keeps coming back to here are the stages we will go through today any sets of the
+2:18
+project constitution
+2:19
+writes the ground rules specify describes the feature clarify asks me questions
+2:25
+about anything vague
+2:27
+plan picks the technology task breaks the plan into small steps analyze checks that
+2:33
+all those documents
+2:34
+agree with each other and implement finally writes the code there's also a newer
+2:40
+step called converge
+2:41
+which we will cover later in the series for the agent i'm using Claude Code Spec Kit
+2:48
+also works with copilot
+2:50
+gemini and many others but Claude Code is what i use every day i ran every stage in
+2:56
+Claude Code recorded
+2:58
+the terminal and committed the result after each stage so you can see exactly what
+3:03
+changed and when
+3:05
+what did it cost Spec Kit itself is free Claude Code reported about 15 dollars of
+3:10
+usage across all the
+3:12
+stages priced at api rates if you're on a cloud subscription that is covered by your
+3:18
+plan and the ai worked
+3:19
+for about 41 minutes in total more than half of that was the final implement stage
+3:25
+and here is what we are
+3:27
+building a youtube title idea finder you give it a topic and an optional keyword it
+3:33
+gives you 20 titles
+3:34
+across five proven patterns outcome plus constraint mistake plus fix number plus
+3:41
+method versus and question
+3:44
+it scores each one lets you sort and filter copy a title and export everything as a
+3:50
+spreadsheet file
+3:51
+it has to work completely offline with no account and no api key step one is in it
+4:00
+one heads up if you are
+4:03
+following an older tutorial the flag used to be dash dash ai in the current version
+4:09
+it is dash dash integration
+4:12
+so the command is specify in it the project name then integration cloud it finishes
+4:18
+in a few seconds
+4:20
+it creates a dot specify folder with templates and scripts and a dot cloud folder
+4:26
+with the Spec Kit
+4:27
+skills another change from older videos the commands now use a dash instead of a dot
+4:34
+so it is slash spec it dash
+4:36
+constitution not spec it dot constitution one small thing went wrong right away my
+4:42
+project lives on an
+4:43
+external drive and mac os sprinkled hidden dot underscore files next to every single
+4:49
+file
+4:50
+they would have ended up in the repository i added them to the git ignore file
+4:55
+before the very first
+4:57
+commit init also no longer creates a git repository for you so i did that by hand
+5:06
+stage two is the
+5:08
+constitution this is the set of rules that every later stage has to follow i gave it
+5:14
+six principles
+5:15
+keep it a simple one single page app and no server work offline with no api key
+5:22
+never commit
+5:23
+secrets make every score explainable test the scoring logic before polishing the
+5:28
+user interface and keep
+5:30
+it accessible and fast about a minute later claude wrote the constitution as version
+5:37
+1.0 what i liked
+5:38
+is that it turned my loose wishes into rules you can check same input same output
+5:44
+test for titles of 59
+5:46
+60 and 61 characters results on screen in under 200 milliseconds look at principle
+5:53
+four every score
+5:54
+must break down into its parts with the rule and the evidence and all the weights
+5:59
+must live in one
+6:00
+place in the code that one sentence ended up shaping the whole app later the plan
+6:06
+the task and the code
+6:08
+all point back to this principle stage three is specified this is where i describe
+6:16
+the feature in plain
+6:18
+english no technology just what the user does and what they get a creator types a
+6:24
+topic clicks generate
+6:26
+and gets 20 ideas it's labeled with a pattern scored from 0 to 100 with five visible
+6:34
+subscores sort filter
+6:35
+copy export to a spreadsheet file the same input always gives the same 20 ideas two
+6:42
+minutes later i had a
+6:43
+full specification five user stories ranked by priority 35 functional requirements
+6:50
+nine success criteria you
+6:52
+can measure and a list of assumptions which is the part most people skip and the
+6:57
+part that matters most
+6:59
+it also ran its own quality checklist 16 items and passed all of them and it said
+7:05
+something important
+7:07
+where my description was vague it picked defaults and listed them for example
+7:12
+exactly four ideas
+7:13
+and a full length score for titles between 30 and 59 characters defaults are fine
+7:20
+but i want to
+7:22
+decide those myself that's what the next stage is for stage four is clarify Spec Kit
+7:31
+reads the spec and asks me
+7:33
+up to five questions about anything that is still fuzzy i told it to focus on how
+7:39
+the scores are calculated
+7:41
+the export format and which ai provided the optional polish feature would use every
+7:47
+question comes with
+7:48
+options and a recommendation and it explains why the question matters question one
+7:53
+how do we calculate
+7:54
+curiosity it recommended five simple checks worth 20 points each a question or a why
+8:01
+or how who a specific
+8:03
+number a contrast a promised outcome and a curiosity gap phrase like secret or
+8:08
+nobody tells you i said yes
+8:10
+because a rule like that is easy to test and easy to explain question three was my
+8:16
+favorite how should
+8:18
+power words turn into a score the recommended answer simply rewarded more power
+8:23
+words i picked option b
+8:24
+instead a sweet spot two power words get full marks but three or more start losing
+8:30
+points because a title
+8:32
+stuffed with words like ultimate insane and secret doesn't read like a good title it
+8:37
+reads like spam the other
+8:39
+answers locked down the spreadsheet format down to the exact column headers and
+8:45
+picked anthropics cloud
+8:46
+as the only provider for the optional ai polish five questions about three and a
+8:52
+half minutes every answer
+8:54
+was written straight back into the spec as a testable rule with a dated
+8:59
+clarification section at the top
+9:01
+stage five is plan now finally we talk technology i asked for react with typescript
+9:10
+no backend and the scoring
+9:13
+logic kept in pure modules with no user interface code so it can be tested on its
+9:19
+own titles come from fixed
+9:21
+templates filled in using a seeded random number generator so the same topic always
+9:27
+gives the same list
+9:29
+the plan stage starts with something i love a constitution check it goes through all
+9:35
+six
+9:35
+principles and says pass or fail for each one before and after the design if the
+9:41
+plan breaks a rule
+9:42
+it has to justify it in writing this time everything passed in about four and a half
+9:48
+minutes it produced six
+9:50
+documents a plan a research file with 12 decisions and the options it rejected a
+9:55
+data model
+9:56
+three contracts and a quick start with 16 checks mapped to the requirements it even
+10:02
+filled in the numbers
+10:03
+the spec left open like the length curve 59 characters scores 160 scores 85 61
+10:11
+scores 80 it also made a smart
+10:14
+security call because the app runs in the browser any api key you put in it ends up
+10:20
+inside the published
+10:21
+code so the plan says the ai polish feature is for local use only loads its code
+10:27
+only when you switch it
+10:29
+on and the build must never ship with a key stage six is tasks this one needs no
+10:38
+prompt at all it reads
+10:40
+the spec and the plan and turns them into a checklist 60 tasks across eight phases
+10:46
+set up the foundation
+10:48
+then one phase per user story and a final polish phase look at how each story is
+10:54
+laid out tests
+10:55
+first and they must fail before the code that fixes them is written that came
+11:01
+straight from my constitution
+11:03
+each task names the exact file it touches and 27 of them are marked as safe to do in
+11:10
+parallel
+11:11
+it even suggested a minimum viable product phases one two three just generating the
+11:17
+20 scored ideas
+11:18
+would already be useful on its own that's the kind of thinking that stops a project
+11:23
+from growing forever
+11:25
+before you ship anything here's a tip read the tasks file before you run implement
+11:31
+it's the last cheap
+11:32
+moment to change your mind every task is one small step with a file path so if
+11:38
+something looks wrong
+11:40
+like a feature you never asked for you delete one line here instead of 100 lines of
+11:45
+code later
+11:47
+i didn't change anything this time but i did read every phase now we get to the
+11:54
+moment i promise at the start
+11:57
+we are about 14 minutes of ai time into this build there is a constitution a spec a
+12:04
+plan and 60 tasks
+12:05
+and there is still not one single line of code stage 7 is analyze it reads every
+12:10
+document and checks that they agree with each other
+12:14
+it doesn't change anything it just writes a report with severity levels and the
+12:19
+exact lines where each problem lives
+12:21
+and it found a high severity bug in the ai polish design the reply from the model
+12:26
+had to send back an id as a whole number
+12:29
+as a whole number but in the data model the idea of a title idea is text and the
+12:35
+task list said the reply must keep the same id
+12:38
+built exactly as written every single ai polish request would have failed its own
+12:44
+validation the feature
+12:45
+would have been dead on arrival and probably very confusing to debug think about
+12:51
+what that bug would
+12:52
+cause in a normal vibe coding session you would build the feature test it see it
+12:57
+fail and then spend an hour
+12:59
+working out whether the problem is your key the network the model or your code here
+13:05
+it was caught in a document in about a minute
+13:09
+and a half before anything was built it found seven smaller issues too thinking
+13:15
+tokens could use up the reply limit
+13:17
+the spec side longer than 60 in one place and 60 or more in another and there was no
+13:23
+test for a keyword
+13:25
+that doesn't appear in the topic i asked cloud to fix them all before writing any
+13:30
+code two minutes later
+13:32
+the documents were fixed the id is now a simple index from 0 to 19 thinking is
+13:38
+turned off for that short
+13:40
+rewrite and the wording matches everywhere a new test checks that the app never
+13:45
+makes a network request
+13:46
+when there is no key it rejects itself zero critical issues zero high stage eight
+13:56
+implement this is where
+13:59
+the code gets written and it is the longest stage by far about 23 minutes of real
+14:05
+time i told it to go
+14:06
+through every phase in order tick off each task run the test and the build as it
+14:12
+goes and never use a real
+14:14
+api key you can watch it work through the list install the dependencies write the
+14:19
+configuration write the
+14:21
+failing test write the generator and the scorer until the tests pass then the
+14:27
+interface story by story
+14:29
+it ran the tests over and over and fixed what broke along the way remember principle
+14:36
+four all the scoring
+14:37
+rules in one place here it is one configuration file holds every template every word
+14:43
+list every weight
+14:45
+and every explanation if i want to tune the scoring later this is the only file i
+14:50
+need to touch at the
+14:52
+end all 60 tasks were ticked 195 unit tests passing lint clean the build working and
+14:59
+a browser test that
+15:01
+clicks through the whole app checks accessibility and confirms that no request ever
+15:07
+leaves your computer
+15:09
+and because i committed after every stage the git history tells the whole story one
+15:15
+commit for the
+15:16
+constitution one for the spec one for the clarifications then the plan the tasks the
+15:23
+analyze fixes and
+15:24
+finally the code if anyone asks why the app works a certain way the answer is in a
+15:31
+markdown file not
+15:32
+buried in a chat i can't find anymore and here it is running 20 ideas for home
+15:39
+espresso for beginners
+15:41
+every idea shows its pattern its character count and its five subscores click y this
+15:47
+score and you see each
+15:49
+check pass or fail with the exact evidence from that title and the formula that adds
+15:54
+it all up filter by pattern sort by score copy a title with one click and export all
+16:02
+20 ideas to a
+16:03
+spreadsheet file the ai polish switch is grayed out with a short note explaining why
+16:09
+because there is no
+16:11
+key everything else works offline now this did not go perfectly i kept a log of
+16:19
+every mistake and it has 19
+16:22
+entries here are the ones worth learning from first the commands had changed the
+16:28
+flag is integration now
+16:29
+not ai and the commands use dashes instead of dots if a tutorial doesn't work for
+16:36
+you
+16:36
+check the version first Spec Kit moves fast second and this one surprised me when i
+16:42
+reviewed the recordings
+16:44
+my computer's username was showing up in five of them once in a file listing and a
+16:50
+few times
+16:50
+inside long file paths that claude printed while reading big outputs it was on a
+16:55
+screen for a fraction
+16:56
+of a second but it was there i masked it in the source recordings rendered those
+17:02
+videos again and
+17:03
+blurred it on the GitHub page lesson before you publish a screen recording search it
+17:09
+for your name
+17:10
+and then i over corrected my first blur pass on the GitHub screenshots also blurred
+17:15
+the screenshots
+17:16
+inside the redmi because their links contain my username too so the fix needed a fix
+17:23
+that's normal just
+17:24
+check the result with your own eyes fourth because i picked a specific ai provider
+17:30
+during clarify the
+17:31
+spec now named a vendor the quality checklist flags that as an implementation detail
+17:37
+in a spec so it
+17:38
+dropped from 16 out of 16 to 14. implement is supposed to stop and ask when that
+17:45
+checklist isn't
+17:46
+clean i told it to build every phase so it went ahead and explained why that was a
+17:52
+fair trade-off here
+17:54
+but it's good to know the gate exists fifth a small honesty point from claude itself
+18:01
+in one story
+18:02
+the explanation tests passed the very first time because it had already written that
+18:08
+code while
+18:08
+building the score so test first wasn't perfectly test first i like that it told me
+18:14
+instead of hiding it
+18:16
+and the last one is about the result itself the app works but look at the scores 58
+18:23
+60 60. a lot
+18:24
+of titles get zero for power words because the templates rarely use them the scoring
+18:29
+is correct
+18:30
+the templates are just boring which is exactly the kind of thing you only learn once
+18:35
+you have a working
+18:36
+version so if you try this yourself here are my three tips first spend real time on
+18:42
+the constitution
+18:44
+because every later stage copies its rules second don't skip clarify the defaults it
+18:50
+picks are
+18:51
+reasonable but they are not your decisions and third always run analyze before
+18:56
+implement it costs a
+18:57
+minute or two and in my case it saved a whole feature but the biggest lesson is the
+19:03
+one from analyze
+19:05
+the most expensive bug of the whole project was found in a markdown file and fixed
+19:10
+in two minutes
+19:11
+at zero lines of code that alone made the extra stages worth it for me so the final
+19:20
+numbers about 41 minutes
+19:22
+of ai time 60 out of 60 tasks 195 passing tests around 15 dollars of usage at api
+19:31
+prices and a working
+19:33
+tested accessible app where i wrote the requirements and claude wrote every line of
+19:39
+code would i build this
+19:41
+way again for anything bigger than a quick script yes the first 10 minutes feel slow
+19:46
+because you're
+19:47
+writing documents instead of code but those documents are what kept the ai honest
+19:53
+every later stage had
+19:54
+something to check itself against and it did who is this for if you already write
+20:00
+code Spec Kit gives the ai
+20:02
+what a good team lead gives a new developer clear requirements and a plan and if you
+20:07
+don't write code
+20:08
+it's even more useful because every document is in plain english you can read the
+20:14
+spec disagree with it
+20:15
+and change it without understanding a single line of typescript what would i improve
+20:21
+next first the
+20:22
+templates so titles score higher and sound less robotic second test the ai polish
+20:28
+with a real key
+20:29
+which i deliberately never did here and third try the newer converge step which
+20:34
+checks the finished code
+20:35
+against the spec and adds any missing work as a new task the full project is on
+20:41
+GitHub including every
+20:42
+spec plan and task file from this video so you can read exactly what claude read the
+20:48
+link is in the
+20:49
+description in the next episode we will take this app and do it properly a second
+20:55
+time we'll write a new
+20:56
+feature spec to fix those boring titles and use converts to see how Spec Kit handles
+21:03
+changes to a project that
+21:05
+already exists if you want to see that subscribe and i'll see you in episode 2

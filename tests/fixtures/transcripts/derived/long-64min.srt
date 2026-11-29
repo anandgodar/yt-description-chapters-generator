@@ -1,0 +1,4867 @@
+1
+00:00:00,000 --> 00:00:06,066
+this is a tool i built for youtube
+creators you type a topic and you get 20
+title
+
+2
+00:00:06,066 --> 00:00:06,440
+ideas
+
+3
+00:00:06,440 --> 00:00:12,307
+each one scored on curiosity clarity
+length power words and keyword match and
+every
+
+4
+00:00:12,307 --> 00:00:12,660
+score
+
+5
+00:00:12,660 --> 00:00:21,488
+tells you exactly why it got that number
+it took 41 minutes 60 tasks 195 passing
+
+6
+00:00:21,488 --> 00:00:22,040
+tests
+
+7
+00:00:22,040 --> 00:00:26,889
+and i did not type a single line of the
+code but the most interesting part isn't
+the
+
+8
+00:00:26,889 --> 00:00:27,120
+code
+
+9
+00:00:27,120 --> 00:00:33,098
+about 14 minutes in before any code
+existed the tool i used got a bug that
+would
+
+10
+00:00:33,098 --> 00:00:33,920
+have broken
+
+11
+00:00:33,920 --> 00:00:39,301
+a whole feature stick around because that
+moment changed how i think about building
+
+12
+00:00:39,301 --> 00:00:39,560
+with
+
+13
+00:00:39,560 --> 00:00:48,535
+ai if you have built anything with an ai
+coding assistant you know the pattern you
+
+14
+00:00:48,535 --> 00:00:49,630
+type a big
+
+15
+00:00:49,630 --> 00:00:55,708
+prompt it writes a lot of code the first
+demo looks amazing and then you ask for
+one
+
+16
+00:00:55,708 --> 00:00:56,070
+small
+
+17
+00:00:56,070 --> 00:01:01,853
+change suddenly something else breaks you
+ask it to fix that and it quietly changes
+
+18
+00:01:01,853 --> 00:01:02,550
+a decision
+
+19
+00:01:02,550 --> 00:01:08,457
+you made an hour ago people call this vibe
+coding and it is fun for about 20 minutes
+
+20
+00:01:08,457 --> 00:01:09,230
+the problem
+
+21
+00:01:09,230 --> 00:01:14,465
+isn't that the ai is bad at code the
+problem is that nobody wrote down what we
+were
+
+22
+00:01:14,465 --> 00:01:14,970
+actually
+
+23
+00:01:14,970 --> 00:01:20,654
+building the requirements live in a chat
+history that keeps scrolling away there is
+
+24
+00:01:20,654 --> 00:01:21,270
+no single
+
+25
+00:01:21,270 --> 00:01:26,917
+place that says this is the goal these are
+the rules this is how we will know it
+
+26
+00:01:26,917 --> 00:01:27,270
+works
+
+27
+00:01:28,070 --> 00:01:32,979
+so in this series i am trying the opposite
+approach it's called spec driven
+
+28
+00:01:32,979 --> 00:01:34,550
+development and the tool
+
+29
+00:01:34,550 --> 00:01:41,160
+is GitHub Spec Kit the idea is simple
+before any code you write down the what
+and
+
+30
+00:01:41,160 --> 00:01:42,710
+the why then a plan
+
+31
+00:01:42,710 --> 00:01:48,027
+then a task list and only then does the ai
+write code against the document it has to
+
+32
+00:01:48,027 --> 00:01:48,470
+respect
+
+33
+00:01:51,880 --> 00:01:57,999
+Spec Kit is a free open source toolkit
+from GitHub you install a small command
+line
+
+34
+00:01:57,999 --> 00:01:59,400
+tool called specify
+
+35
+00:01:59,400 --> 00:02:05,466
+and it adds a set of commands to your ai
+coding agent each command is one stage of
+
+36
+00:02:05,466 --> 00:02:06,280
+the process
+
+37
+00:02:06,280 --> 00:02:10,830
+and each stage writes a markdown file into
+your project those files become the
+
+38
+00:02:10,830 --> 00:02:11,880
+memory that the ai
+
+39
+00:02:11,880 --> 00:02:18,168
+keeps coming back to here are the stages
+we will go through today any sets of the
+
+40
+00:02:18,168 --> 00:02:19,720
+project constitution
+
+41
+00:02:19,720 --> 00:02:25,593
+writes the ground rules specify describes
+the feature clarify asks me questions
+
+42
+00:02:25,593 --> 00:02:27,080
+about anything vague
+
+43
+00:02:27,080 --> 00:02:33,395
+plan picks the technology task breaks the
+plan into small steps analyze checks that
+
+44
+00:02:33,395 --> 00:02:34,840
+all those documents
+
+45
+00:02:34,840 --> 00:02:40,408
+agree with each other and implement
+finally writes the code there's also a
+newer
+
+46
+00:02:40,408 --> 00:02:41,800
+step called converge
+
+47
+00:02:41,800 --> 00:02:48,646
+which we will cover later in the series
+for the agent i'm using Claude Code Spec
+Kit
+
+48
+00:02:48,646 --> 00:02:50,520
+also works with copilot
+
+49
+00:02:50,520 --> 00:02:56,709
+gemini and many others but Claude Code is
+what i use every day i ran every stage in
+
+50
+00:02:56,709 --> 00:02:58,200
+Claude Code recorded
+
+51
+00:02:58,200 --> 00:03:03,354
+the terminal and committed the result
+after each stage so you can see exactly
+what
+
+52
+00:03:03,354 --> 00:03:04,360
+changed and when
+
+53
+00:03:05,080 --> 00:03:10,726
+what did it cost Spec Kit itself is free
+Claude Code reported about 15 dollars of
+
+54
+00:03:10,726 --> 00:03:12,120
+usage across all the
+
+55
+00:03:12,120 --> 00:03:18,143
+stages priced at api rates if you're on a
+cloud subscription that is covered by your
+
+56
+00:03:18,143 --> 00:03:19,720
+plan and the ai worked
+
+57
+00:03:19,720 --> 00:03:25,905
+for about 41 minutes in total more than
+half of that was the final implement stage
+
+58
+00:03:25,905 --> 00:03:27,640
+and here is what we are
+
+59
+00:03:27,640 --> 00:03:33,564
+building a youtube title idea finder you
+give it a topic and an optional keyword it
+
+60
+00:03:33,564 --> 00:03:34,920
+gives you 20 titles
+
+61
+00:03:34,920 --> 00:03:41,924
+across five proven patterns outcome plus
+constraint mistake plus fix number plus
+
+62
+00:03:41,924 --> 00:03:44,200
+method versus and question
+
+63
+00:03:44,200 --> 00:03:50,706
+it scores each one lets you sort and
+filter copy a title and export everything
+as a
+
+64
+00:03:50,706 --> 00:03:51,960
+spreadsheet file
+
+65
+00:03:51,960 --> 00:04:00,785
+it has to work completely offline with no
+account and no api key step one is in it
+
+66
+00:04:00,785 --> 00:04:03,260
+one heads up if you are
+
+67
+00:04:03,260 --> 00:04:09,538
+following an older tutorial the flag used
+to be dash dash ai in the current version
+
+68
+00:04:09,538 --> 00:04:11,580
+it is dash dash integration
+
+69
+00:04:12,140 --> 00:04:18,780
+so the command is specify in it the
+project name then integration cloud it
+finishes
+
+70
+00:04:18,780 --> 00:04:20,060
+in a few seconds
+
+71
+00:04:20,060 --> 00:04:26,077
+it creates a dot specify folder with
+templates and scripts and a dot cloud
+folder
+
+72
+00:04:26,077 --> 00:04:27,340
+with the Spec Kit
+
+73
+00:04:27,340 --> 00:04:34,242
+skills another change from older videos
+the commands now use a dash instead of a
+dot
+
+74
+00:04:34,242 --> 00:04:36,460
+so it is slash spec it dash
+
+75
+00:04:36,460 --> 00:04:42,435
+constitution not spec it dot constitution
+one small thing went wrong right away my
+
+76
+00:04:42,435 --> 00:04:43,820
+project lives on an
+
+77
+00:04:43,820 --> 00:04:49,242
+external drive and mac os sprinkled hidden
+dot underscore files next to every single
+
+78
+00:04:49,242 --> 00:04:49,500
+file
+
+79
+00:04:50,060 --> 00:04:55,607
+they would have ended up in the repository
+i added them to the git ignore file
+
+80
+00:04:55,607 --> 00:04:57,100
+before the very first
+
+81
+00:04:57,100 --> 00:05:06,219
+commit init also no longer creates a git
+repository for you so i did that by hand
+
+82
+00:05:06,219 --> 00:05:08,020
+stage two is the
+
+83
+00:05:08,020 --> 00:05:14,809
+constitution this is the set of rules that
+every later stage has to follow i gave it
+
+84
+00:05:14,809 --> 00:05:15,940
+six principles
+
+85
+00:05:15,940 --> 00:05:22,329
+keep it a simple one single page app and
+no server work offline with no api key
+
+86
+00:05:22,329 --> 00:05:23,300
+never commit
+
+87
+00:05:23,300 --> 00:05:28,519
+secrets make every score explainable test
+the scoring logic before polishing the
+
+88
+00:05:28,519 --> 00:05:30,020
+user interface and keep
+
+89
+00:05:30,020 --> 00:05:37,076
+it accessible and fast about a minute
+later claude wrote the constitution as
+version
+
+90
+00:05:37,076 --> 00:05:38,420
+1.0 what i liked
+
+91
+00:05:38,420 --> 00:05:44,836
+is that it turned my loose wishes into
+rules you can check same input same output
+
+92
+00:05:44,836 --> 00:05:46,500
+test for titles of 59
+
+93
+00:05:46,500 --> 00:05:53,060
+60 and 61 characters results on screen in
+under 200 milliseconds look at principle
+
+94
+00:05:53,060 --> 00:05:54,340
+four every score
+
+95
+00:05:54,340 --> 00:05:59,484
+must break down into its parts with the
+rule and the evidence and all the weights
+
+96
+00:05:59,484 --> 00:06:00,500
+must live in one
+
+97
+00:06:00,500 --> 00:06:06,662
+place in the code that one sentence ended
+up shaping the whole app later the plan
+
+98
+00:06:06,662 --> 00:06:08,260
+the task and the code
+
+99
+00:06:08,260 --> 00:06:16,315
+all point back to this principle stage
+three is specified this is where i
+describe
+
+100
+00:06:16,315 --> 00:06:18,280
+the feature in plain
+
+101
+00:06:18,280 --> 00:06:24,633
+english no technology just what the user
+does and what they get a creator types a
+
+102
+00:06:24,633 --> 00:06:26,280
+topic clicks generate
+
+103
+00:06:26,280 --> 00:06:34,024
+and gets 20 ideas it's labeled with a
+pattern scored from 0 to 100 with five
+visible
+
+104
+00:06:34,024 --> 00:06:35,960
+subscores sort filter
+
+105
+00:06:35,960 --> 00:06:42,345
+copy export to a spreadsheet file the same
+input always gives the same 20 ideas two
+
+106
+00:06:42,345 --> 00:06:43,960
+minutes later i had a
+
+107
+00:06:43,960 --> 00:06:50,152
+full specification five user stories
+ranked by priority 35 functional
+requirements
+
+108
+00:06:50,152 --> 00:06:52,040
+nine success criteria you
+
+109
+00:06:52,040 --> 00:06:57,311
+can measure and a list of assumptions
+which is the part most people skip and the
+
+110
+00:06:57,311 --> 00:06:58,760
+part that matters most
+
+111
+00:06:59,480 --> 00:07:05,766
+it also ran its own quality checklist 16
+items and passed all of them and it said
+
+112
+00:07:05,766 --> 00:07:07,240
+something important
+
+113
+00:07:07,240 --> 00:07:12,492
+where my description was vague it picked
+defaults and listed them for example
+
+114
+00:07:12,492 --> 00:07:13,720
+exactly four ideas
+
+115
+00:07:13,720 --> 00:07:20,889
+and a full length score for titles between
+30 and 59 characters defaults are fine
+
+116
+00:07:20,889 --> 00:07:22,040
+but i want to
+
+117
+00:07:22,040 --> 00:07:31,097
+decide those myself that's what the next
+stage is for stage four is clarify Spec
+Kit
+
+118
+00:07:31,097 --> 00:07:33,900
+reads the spec and asks me
+
+119
+00:07:33,900 --> 00:07:39,830
+up to five questions about anything that
+is still fuzzy i told it to focus on how
+
+120
+00:07:39,830 --> 00:07:41,660
+the scores are calculated
+
+121
+00:07:41,660 --> 00:07:47,389
+the export format and which ai provided
+the optional polish feature would use
+every
+
+122
+00:07:47,389 --> 00:07:48,700
+question comes with
+
+123
+00:07:48,700 --> 00:07:53,571
+options and a recommendation and it
+explains why the question matters question
+one
+
+124
+00:07:53,571 --> 00:07:54,700
+how do we calculate
+
+125
+00:07:54,700 --> 00:08:01,420
+curiosity it recommended five simple
+checks worth 20 points each a question or
+a why
+
+126
+00:08:01,420 --> 00:08:03,100
+or how who a specific
+
+127
+00:08:03,100 --> 00:08:08,924
+number a contrast a promised outcome and a
+curiosity gap phrase like secret or
+
+128
+00:08:08,924 --> 00:08:10,940
+nobody tells you i said yes
+
+129
+00:08:10,940 --> 00:08:16,721
+because a rule like that is easy to test
+and easy to explain question three was my
+
+130
+00:08:16,721 --> 00:08:18,060
+favorite how should
+
+131
+00:08:18,060 --> 00:08:23,141
+power words turn into a score the
+recommended answer simply rewarded more
+power
+
+132
+00:08:23,141 --> 00:08:24,620
+words i picked option b
+
+133
+00:08:24,620 --> 00:08:30,549
+instead a sweet spot two power words get
+full marks but three or more start losing
+
+134
+00:08:30,549 --> 00:08:32,140
+points because a title
+
+135
+00:08:32,140 --> 00:08:37,935
+stuffed with words like ultimate insane
+and secret doesn't read like a good title
+it
+
+136
+00:08:37,935 --> 00:08:39,660
+reads like spam the other
+
+137
+00:08:39,660 --> 00:08:45,298
+answers locked down the spreadsheet format
+down to the exact column headers and
+
+138
+00:08:45,298 --> 00:08:46,940
+picked anthropics cloud
+
+139
+00:08:46,940 --> 00:08:52,670
+as the only provider for the optional ai
+polish five questions about three and a
+
+140
+00:08:52,670 --> 00:08:54,460
+half minutes every answer
+
+141
+00:08:54,460 --> 00:08:59,368
+was written straight back into the spec as
+a testable rule with a dated
+
+142
+00:08:59,368 --> 00:09:01,580
+clarification section at the top
+
+143
+00:09:01,580 --> 00:09:10,702
+stage five is plan now finally we talk
+technology i asked for react with
+typescript
+
+144
+00:09:10,702 --> 00:09:13,560
+no backend and the scoring
+
+145
+00:09:13,560 --> 00:09:19,798
+logic kept in pure modules with no user
+interface code so it can be tested on its
+
+146
+00:09:19,798 --> 00:09:21,800
+own titles come from fixed
+
+147
+00:09:21,800 --> 00:09:27,529
+templates filled in using a seeded random
+number generator so the same topic always
+
+148
+00:09:27,529 --> 00:09:28,840
+gives the same list
+
+149
+00:09:29,560 --> 00:09:35,276
+the plan stage starts with something i
+love a constitution check it goes through
+all
+
+150
+00:09:35,276 --> 00:09:35,480
+six
+
+151
+00:09:35,480 --> 00:09:41,227
+principles and says pass or fail for each
+one before and after the design if the
+
+152
+00:09:41,227 --> 00:09:42,520
+plan breaks a rule
+
+153
+00:09:42,520 --> 00:09:48,424
+it has to justify it in writing this time
+everything passed in about four and a half
+
+154
+00:09:48,424 --> 00:09:50,040
+minutes it produced six
+
+155
+00:09:50,040 --> 00:09:55,587
+documents a plan a research file with 12
+decisions and the options it rejected a
+
+156
+00:09:55,587 --> 00:09:56,280
+data model
+
+157
+00:09:56,920 --> 00:10:02,347
+three contracts and a quick start with 16
+checks mapped to the requirements it even
+
+158
+00:10:02,347 --> 00:10:03,720
+filled in the numbers
+
+159
+00:10:03,720 --> 00:10:11,578
+the spec left open like the length curve
+59 characters scores 160 scores 85 61
+
+160
+00:10:11,578 --> 00:10:14,600
+scores 80 it also made a smart
+
+161
+00:10:14,600 --> 00:10:20,144
+security call because the app runs in the
+browser any api key you put in it ends up
+
+162
+00:10:20,144 --> 00:10:21,480
+inside the published
+
+163
+00:10:21,480 --> 00:10:27,818
+code so the plan says the ai polish
+feature is for local use only loads its
+code
+
+164
+00:10:27,818 --> 00:10:29,640
+only when you switch it
+
+165
+00:10:29,640 --> 00:10:38,134
+on and the build must never ship with a
+key stage six is tasks this one needs no
+
+166
+00:10:38,134 --> 00:10:40,470
+prompt at all it reads
+
+167
+00:10:40,470 --> 00:10:46,648
+the spec and the plan and turns them into
+a checklist 60 tasks across eight phases
+
+168
+00:10:46,648 --> 00:10:48,230
+set up the foundation
+
+169
+00:10:48,230 --> 00:10:54,834
+then one phase per user story and a final
+polish phase look at how each story is
+
+170
+00:10:54,834 --> 00:10:55,990
+laid out tests
+
+171
+00:10:55,990 --> 00:11:01,569
+first and they must fail before the code
+that fixes them is written that came
+
+172
+00:11:01,569 --> 00:11:03,670
+straight from my constitution
+
+173
+00:11:03,670 --> 00:11:10,609
+each task names the exact file it touches
+and 27 of them are marked as safe to do in
+
+174
+00:11:10,609 --> 00:11:11,270
+parallel
+
+175
+00:11:11,910 --> 00:11:17,805
+it even suggested a minimum viable product
+phases one two three just generating the
+
+176
+00:11:17,805 --> 00:11:18,870
+20 scored ideas
+
+177
+00:11:18,870 --> 00:11:23,834
+would already be useful on its own that's
+the kind of thinking that stops a project
+
+178
+00:11:23,834 --> 00:11:25,030
+from growing forever
+
+179
+00:11:25,030 --> 00:11:31,070
+before you ship anything here's a tip read
+the tasks file before you run implement
+
+180
+00:11:31,070 --> 00:11:32,470
+it's the last cheap
+
+181
+00:11:32,470 --> 00:11:38,458
+moment to change your mind every task is
+one small step with a file path so if
+
+182
+00:11:38,458 --> 00:11:40,070
+something looks wrong
+
+183
+00:11:40,070 --> 00:11:45,996
+like a feature you never asked for you
+delete one line here instead of 100 lines
+of
+
+184
+00:11:45,996 --> 00:11:46,710
+code later
+
+185
+00:11:47,270 --> 00:11:54,702
+i didn't change anything this time but i
+did read every phase now we get to the
+
+186
+00:11:54,702 --> 00:11:57,430
+moment i promise at the start
+
+187
+00:11:57,430 --> 00:12:04,004
+we are about 14 minutes of ai time into
+this build there is a constitution a spec
+a
+
+188
+00:12:04,004 --> 00:12:05,350
+plan and 60 tasks
+
+189
+00:12:05,350 --> 00:12:10,968
+and there is still not one single line of
+code stage 7 is analyze it reads every
+
+190
+00:12:10,968 --> 00:12:14,550
+document and checks that they agree with
+each other
+
+191
+00:12:14,550 --> 00:12:19,606
+it doesn't change anything it just writes
+a report with severity levels and the
+
+192
+00:12:19,606 --> 00:12:21,910
+exact lines where each problem lives
+
+193
+00:12:21,910 --> 00:12:26,890
+and it found a high severity bug in the ai
+polish design the reply from the model
+
+194
+00:12:26,890 --> 00:12:29,350
+had to send back an id as a whole number
+
+195
+00:12:29,350 --> 00:12:35,191
+as a whole number but in the data model
+the idea of a title idea is text and the
+
+196
+00:12:35,191 --> 00:12:38,550
+task list said the reply must keep the
+same id
+
+197
+00:12:38,550 --> 00:12:44,023
+built exactly as written every single ai
+polish request would have failed its own
+
+198
+00:12:44,023 --> 00:12:45,510
+validation the feature
+
+199
+00:12:45,510 --> 00:12:51,264
+would have been dead on arrival and
+probably very confusing to debug think
+about
+
+200
+00:12:51,264 --> 00:12:52,630
+what that bug would
+
+201
+00:12:52,630 --> 00:12:57,834
+cause in a normal vibe coding session you
+would build the feature test it see it
+
+202
+00:12:57,834 --> 00:12:59,590
+fail and then spend an hour
+
+203
+00:12:59,590 --> 00:13:05,348
+working out whether the problem is your
+key the network the model or your code
+here
+
+204
+00:13:05,348 --> 00:13:08,470
+it was caught in a document in about a
+minute
+
+205
+00:13:09,030 --> 00:13:15,073
+and a half before anything was built it
+found seven smaller issues too thinking
+
+206
+00:13:15,073 --> 00:13:17,750
+tokens could use up the reply limit
+
+207
+00:13:17,750 --> 00:13:23,811
+the spec side longer than 60 in one place
+and 60 or more in another and there was no
+
+208
+00:13:23,811 --> 00:13:25,110
+test for a keyword
+
+209
+00:13:25,110 --> 00:13:30,709
+that doesn't appear in the topic i asked
+cloud to fix them all before writing any
+
+210
+00:13:30,709 --> 00:13:32,230
+code two minutes later
+
+211
+00:13:32,230 --> 00:13:38,228
+the documents were fixed the id is now a
+simple index from 0 to 19 thinking is
+
+212
+00:13:38,228 --> 00:13:40,150
+turned off for that short
+
+213
+00:13:40,150 --> 00:13:45,355
+rewrite and the wording matches everywhere
+a new test checks that the app never
+
+214
+00:13:45,355 --> 00:13:46,870
+makes a network request
+
+215
+00:13:46,870 --> 00:13:56,567
+when there is no key it rejects itself
+zero critical issues zero high stage eight
+
+216
+00:13:56,567 --> 00:13:59,320
+implement this is where
+
+217
+00:13:59,320 --> 00:14:05,287
+the code gets written and it is the
+longest stage by far about 23 minutes of
+real
+
+218
+00:14:05,287 --> 00:14:06,760
+time i told it to go
+
+219
+00:14:06,760 --> 00:14:12,307
+through every phase in order tick off each
+task run the test and the build as it
+
+220
+00:14:12,307 --> 00:14:14,040
+goes and never use a real
+
+221
+00:14:14,040 --> 00:14:19,959
+api key you can watch it work through the
+list install the dependencies write the
+
+222
+00:14:19,959 --> 00:14:21,640
+configuration write the
+
+223
+00:14:21,640 --> 00:14:27,861
+failing test write the generator and the
+scorer until the tests pass then the
+
+224
+00:14:27,861 --> 00:14:29,800
+interface story by story
+
+225
+00:14:29,800 --> 00:14:36,068
+it ran the tests over and over and fixed
+what broke along the way remember
+principle
+
+226
+00:14:36,068 --> 00:14:37,560
+four all the scoring
+
+227
+00:14:37,560 --> 00:14:43,748
+rules in one place here it is one
+configuration file holds every template
+every word
+
+228
+00:14:43,748 --> 00:14:45,000
+list every weight
+
+229
+00:14:45,000 --> 00:14:50,903
+and every explanation if i want to tune
+the scoring later this is the only file i
+
+230
+00:14:50,903 --> 00:14:52,360
+need to touch at the
+
+231
+00:14:52,360 --> 00:14:59,798
+end all 60 tasks were ticked 195 unit
+tests passing lint clean the build working
+and
+
+232
+00:14:59,798 --> 00:15:01,480
+a browser test that
+
+233
+00:15:01,480 --> 00:15:07,024
+clicks through the whole app checks
+accessibility and confirms that no request
+ever
+
+234
+00:15:07,024 --> 00:15:08,360
+leaves your computer
+
+235
+00:15:09,080 --> 00:15:15,172
+and because i committed after every stage
+the git history tells the whole story one
+
+236
+00:15:15,172 --> 00:15:16,200
+commit for the
+
+237
+00:15:16,200 --> 00:15:23,120
+constitution one for the spec one for the
+clarifications then the plan the tasks the
+
+238
+00:15:23,120 --> 00:15:24,520
+analyze fixes and
+
+239
+00:15:24,520 --> 00:15:31,411
+finally the code if anyone asks why the
+app works a certain way the answer is in a
+
+240
+00:15:31,411 --> 00:15:32,840
+markdown file not
+
+241
+00:15:32,840 --> 00:15:39,392
+buried in a chat i can't find anymore and
+here it is running 20 ideas for home
+
+242
+00:15:39,392 --> 00:15:41,240
+espresso for beginners
+
+243
+00:15:41,240 --> 00:15:47,389
+every idea shows its pattern its character
+count and its five subscores click y this
+
+244
+00:15:47,389 --> 00:15:49,000
+score and you see each
+
+245
+00:15:49,000 --> 00:15:54,440
+check pass or fail with the exact evidence
+from that title and the formula that adds
+
+246
+00:15:54,440 --> 00:16:02,199
+it all up filter by pattern sort by score
+copy a title with one click and export all
+
+247
+00:16:02,199 --> 00:16:03,400
+20 ideas to a
+
+248
+00:16:03,400 --> 00:16:09,598
+spreadsheet file the ai polish switch is
+grayed out with a short note explaining
+why
+
+249
+00:16:09,598 --> 00:16:11,000
+because there is no
+
+250
+00:16:11,000 --> 00:16:19,548
+key everything else works offline now this
+did not go perfectly i kept a log of
+
+251
+00:16:19,548 --> 00:16:22,470
+every mistake and it has 19
+
+252
+00:16:22,470 --> 00:16:28,311
+entries here are the ones worth learning
+from first the commands had changed the
+
+253
+00:16:28,311 --> 00:16:29,990
+flag is integration now
+
+254
+00:16:29,990 --> 00:16:36,470
+not ai and the commands use dashes instead
+of dots if a tutorial doesn't work for
+
+255
+00:16:36,470 --> 00:16:36,710
+you
+
+256
+00:16:36,710 --> 00:16:42,536
+check the version first Spec Kit moves
+fast second and this one surprised me when
+i
+
+257
+00:16:42,536 --> 00:16:44,150
+reviewed the recordings
+
+258
+00:16:44,150 --> 00:16:50,133
+my computer's username was showing up in
+five of them once in a file listing and a
+
+259
+00:16:50,133 --> 00:16:50,790
+few times
+
+260
+00:16:50,790 --> 00:16:55,542
+inside long file paths that claude printed
+while reading big outputs it was on a
+
+261
+00:16:55,542 --> 00:16:56,790
+screen for a fraction
+
+262
+00:16:56,790 --> 00:17:02,057
+of a second but it was there i masked it
+in the source recordings rendered those
+
+263
+00:17:02,057 --> 00:17:03,110
+videos again and
+
+264
+00:17:03,110 --> 00:17:09,137
+blurred it on the GitHub page lesson
+before you publish a screen recording
+search it
+
+265
+00:17:09,137 --> 00:17:10,070
+for your name
+
+266
+00:17:10,790 --> 00:17:15,736
+and then i over corrected my first blur
+pass on the GitHub screenshots also
+blurred
+
+267
+00:17:15,736 --> 00:17:16,630
+the screenshots
+
+268
+00:17:16,630 --> 00:17:23,021
+inside the redmi because their links
+contain my username too so the fix needed
+a fix
+
+269
+00:17:23,021 --> 00:17:24,390
+that's normal just
+
+270
+00:17:24,390 --> 00:17:30,491
+check the result with your own eyes fourth
+because i picked a specific ai provider
+
+271
+00:17:30,491 --> 00:17:31,830
+during clarify the
+
+272
+00:17:31,830 --> 00:17:37,668
+spec now named a vendor the quality
+checklist flags that as an implementation
+detail
+
+273
+00:17:37,668 --> 00:17:38,710
+in a spec so it
+
+274
+00:17:38,710 --> 00:17:45,177
+dropped from 16 out of 16 to 14. implement
+is supposed to stop and ask when that
+
+275
+00:17:45,177 --> 00:17:46,390
+checklist isn't
+
+276
+00:17:46,390 --> 00:17:52,950
+clean i told it to build every phase so it
+went ahead and explained why that was a
+
+277
+00:17:52,950 --> 00:17:54,470
+fair trade-off here
+
+278
+00:17:54,470 --> 00:18:01,400
+but it's good to know the gate exists
+fifth a small honesty point from claude
+itself
+
+279
+00:18:01,400 --> 00:18:02,390
+in one story
+
+280
+00:18:02,390 --> 00:18:08,181
+the explanation tests passed the very
+first time because it had already written
+that
+
+281
+00:18:08,181 --> 00:18:08,870
+code while
+
+282
+00:18:08,870 --> 00:18:14,672
+building the score so test first wasn't
+perfectly test first i like that it told
+me
+
+283
+00:18:14,672 --> 00:18:16,070
+instead of hiding it
+
+284
+00:18:16,390 --> 00:18:23,589
+and the last one is about the result
+itself the app works but look at the
+scores 58
+
+285
+00:18:23,589 --> 00:18:24,630
+60 60. a lot
+
+286
+00:18:24,630 --> 00:18:29,992
+of titles get zero for power words because
+the templates rarely use them the scoring
+
+287
+00:18:29,992 --> 00:18:30,630
+is correct
+
+288
+00:18:30,630 --> 00:18:35,505
+the templates are just boring which is
+exactly the kind of thing you only learn
+once
+
+289
+00:18:35,505 --> 00:18:36,550
+you have a working
+
+290
+00:18:36,550 --> 00:18:42,922
+version so if you try this yourself here
+are my three tips first spend real time on
+
+291
+00:18:42,922 --> 00:18:44,150
+the constitution
+
+292
+00:18:44,150 --> 00:18:50,436
+because every later stage copies its rules
+second don't skip clarify the defaults it
+
+293
+00:18:50,436 --> 00:18:51,110
+picks are
+
+294
+00:18:51,110 --> 00:18:56,395
+reasonable but they are not your decisions
+and third always run analyze before
+
+295
+00:18:56,395 --> 00:18:57,750
+implement it costs a
+
+296
+00:18:57,750 --> 00:19:03,853
+minute or two and in my case it saved a
+whole feature but the biggest lesson is
+the
+
+297
+00:19:03,853 --> 00:19:05,030
+one from analyze
+
+298
+00:19:05,030 --> 00:19:10,770
+the most expensive bug of the whole
+project was found in a markdown file and
+fixed
+
+299
+00:19:10,770 --> 00:19:11,750
+in two minutes
+
+300
+00:19:11,750 --> 00:19:20,166
+at zero lines of code that alone made the
+extra stages worth it for me so the final
+
+301
+00:19:20,166 --> 00:19:22,600
+numbers about 41 minutes
+
+302
+00:19:22,600 --> 00:19:31,390
+of ai time 60 out of 60 tasks 195 passing
+tests around 15 dollars of usage at api
+
+303
+00:19:31,390 --> 00:19:33,560
+prices and a working
+
+304
+00:19:33,560 --> 00:19:39,574
+tested accessible app where i wrote the
+requirements and claude wrote every line
+of
+
+305
+00:19:39,574 --> 00:19:41,240
+code would i build this
+
+306
+00:19:41,240 --> 00:19:46,589
+way again for anything bigger than a quick
+script yes the first 10 minutes feel slow
+
+307
+00:19:46,589 --> 00:19:47,480
+because you're
+
+308
+00:19:47,480 --> 00:19:53,007
+writing documents instead of code but
+those documents are what kept the ai
+honest
+
+309
+00:19:53,007 --> 00:19:54,440
+every later stage had
+
+310
+00:19:54,440 --> 00:20:00,617
+something to check itself against and it
+did who is this for if you already write
+
+311
+00:20:00,617 --> 00:20:02,600
+code Spec Kit gives the ai
+
+312
+00:20:02,600 --> 00:20:07,909
+what a good team lead gives a new
+developer clear requirements and a plan
+and if you
+
+313
+00:20:07,909 --> 00:20:08,920
+don't write code
+
+314
+00:20:08,920 --> 00:20:14,256
+it's even more useful because every
+document is in plain english you can read
+the
+
+315
+00:20:14,256 --> 00:20:15,640
+spec disagree with it
+
+316
+00:20:15,640 --> 00:20:21,331
+and change it without understanding a
+single line of typescript what would i
+improve
+
+317
+00:20:21,331 --> 00:20:22,280
+next first the
+
+318
+00:20:22,280 --> 00:20:28,152
+templates so titles score higher and sound
+less robotic second test the ai polish
+
+319
+00:20:28,152 --> 00:20:29,240
+with a real key
+
+320
+00:20:29,240 --> 00:20:34,333
+which i deliberately never did here and
+third try the newer converge step which
+
+321
+00:20:34,333 --> 00:20:35,880
+checks the finished code
+
+322
+00:20:35,880 --> 00:20:41,011
+against the spec and adds any missing work
+as a new task the full project is on
+
+323
+00:20:41,011 --> 00:20:42,440
+GitHub including every
+
+324
+00:20:42,440 --> 00:20:48,817
+spec plan and task file from this video so
+you can read exactly what claude read the
+
+325
+00:20:48,817 --> 00:20:49,880
+link is in the
+
+326
+00:20:49,880 --> 00:20:55,228
+description in the next episode we will
+take this app and do it properly a second
+
+327
+00:20:55,228 --> 00:20:56,680
+time we'll write a new
+
+328
+00:20:56,680 --> 00:21:03,092
+feature spec to fix those boring titles
+and use converts to see how Spec Kit
+handles
+
+329
+00:21:03,092 --> 00:21:05,000
+changes to a project that
+
+330
+00:21:05,000 --> 00:21:10,520
+already exists if you want to see that
+subscribe and i'll see you in episode 2
+
+331
+00:21:10,520 --> 00:21:16,702
+I asked Spec Kit to spec the same YouTube
+description tool twice with the exact same
+
+332
+00:21:16,702 --> 00:21:17,880
+feature request.
+
+333
+00:21:18,160 --> 00:21:20,660
+Same words, same tool, same AI.
+
+334
+00:21:21,080 --> 00:21:27,300
+Once spec decided that your video
+transcripts can be sent to an outside
+service,
+
+335
+00:21:27,700 --> 00:21:30,400
+the other one promised they never leave
+your computer.
+
+336
+00:21:31,180 --> 00:21:34,240
+The only difference between the two
+projects was the constitution.
+
+337
+00:21:34,660 --> 00:21:38,060
+One sentence in the first seven principles
+in the second.
+
+338
+00:21:38,060 --> 00:21:43,830
+Today, you'll see exactly what that one
+file changes and how to write one that
+
+339
+00:21:43,830 --> 00:21:44,940
+actually works.
+
+340
+00:21:45,680 --> 00:21:50,902
+And before I trusted either of them, I had
+a second independent AI model review,
+
+341
+00:21:50,902 --> 00:21:51,620
+Every Step.
+
+342
+00:21:51,920 --> 00:21:56,800
+It caught a factual mistake about
+YouTube's own limits, one that I wrote
+myself.
+
+343
+00:21:57,200 --> 00:22:00,040
+That review is now a rule for this series.
+
+344
+00:22:03,600 --> 00:22:08,180
+In episode one, the constitution took
+about a minute and I barely talked about
+it.
+
+345
+00:22:08,180 --> 00:22:13,020
+In episode two, I amended it, but most
+people treat it as boilerplate.
+
+346
+00:22:13,460 --> 00:22:17,740
+They type something like write clean code
+and move straight on to the spec.
+
+347
+00:22:18,380 --> 00:22:19,300
+That's a mistake.
+
+348
+00:22:19,720 --> 00:22:21,680
+Because every later stage reads it.
+
+349
+00:22:22,060 --> 00:22:24,420
+The specifist step checks against it.
+
+350
+00:22:24,920 --> 00:22:26,820
+The plan has a gate built from it.
+
+351
+00:22:26,960 --> 00:22:30,860
+Tasks analyze and implement all point back
+to it.
+
+352
+00:22:30,860 --> 00:22:36,024
+If the constitution says nothing, every
+one of those stages fills the gap with its
+
+353
+00:22:36,024 --> 00:22:36,780
+own guesses.
+
+354
+00:22:37,640 --> 00:22:40,740
+So this episode starts a brand new project
+from zero.
+
+355
+00:22:41,220 --> 00:22:46,344
+A tool that turns a video transcript into
+a ready-to-paste YouTube description with
+
+356
+00:22:46,344 --> 00:22:46,900
+chapters.
+
+357
+00:22:47,280 --> 00:22:52,181
+We'll install Spec Kit fresh, tour every
+folder it creates, and then run an
+
+358
+00:22:52,181 --> 00:22:52,900
+experiment.
+
+359
+00:22:53,320 --> 00:22:55,400
+A weak constitution against a strong one.
+
+360
+00:22:55,400 --> 00:22:59,590
+Here's the plan.
+
+361
+00:22:59,910 --> 00:23:03,310
+A fresh install including the errors
+you're most likely to hit.
+
+362
+00:23:03,710 --> 00:23:06,410
+A tour of every file that init creates.
+
+363
+00:23:06,770 --> 00:23:12,244
+Then two copies of the same project, one
+with a one-line constitution and one with
+a
+
+364
+00:23:12,244 --> 00:23:12,830
+real one.
+
+365
+00:23:13,290 --> 00:23:15,090
+Same feature request into both.
+
+366
+00:23:15,350 --> 00:23:18,410
+Then clarify and an amendment on the
+strong one.
+
+367
+00:23:18,410 --> 00:23:22,610
+The reviewer for every step is Claude
+Fable, the newest model.
+
+368
+00:23:23,130 --> 00:23:25,770
+It gets the actual files, never my summary
+of them.
+
+369
+00:23:26,110 --> 00:23:27,770
+So it can't just agree with me.
+
+370
+00:23:28,170 --> 00:23:33,110
+Every finding and what I changed is logged
+in a file in the episode folder.
+
+371
+00:23:33,910 --> 00:23:37,490
+And the app is something I genuinely need
+for this channel.
+
+372
+00:23:38,010 --> 00:23:46,080
+You paste a transcript in SRT, VTT, or
+plain text with timestamps, plus your
+video
+
+373
+00:23:46,080 --> 00:23:46,670
+title.
+
+374
+00:23:46,670 --> 00:23:53,119
+You get a hook, a short summary, a
+chapters list, and a few hashtags, all
+checked
+
+375
+00:23:53,119 --> 00:23:55,030
+against YouTube's rules.
+
+376
+00:23:55,330 --> 00:23:59,470
+We'll only get as far as the constitution
+and the spec today.
+
+377
+00:23:59,930 --> 00:24:01,650
+Episode 4 builds it.
+
+378
+00:24:05,130 --> 00:24:05,670
+Step 1.
+
+379
+00:24:05,770 --> 00:24:06,350
+The install.
+
+380
+00:24:06,890 --> 00:24:09,870
+You need Python, Git, and a tool called
+UV.
+
+381
+00:24:10,430 --> 00:24:15,092
+Then one command installs the specify
+command line tool straight from GitHub's
+
+382
+00:24:15,092 --> 00:24:15,750
+repository.
+
+383
+00:24:15,750 --> 00:24:19,590
+That's the official way and it gives you
+the latest version.
+
+384
+00:24:20,430 --> 00:24:21,910
+Then run specify check.
+
+385
+00:24:22,110 --> 00:24:26,786
+It lists every AI coding agent Spec Kit
+knows about and marks which ones it found
+on
+
+386
+00:24:26,786 --> 00:24:27,510
+your machine.
+
+387
+00:24:27,990 --> 00:24:28,990
+There are dozens now.
+
+388
+00:24:29,370 --> 00:24:30,390
+You only need one.
+
+389
+00:24:30,830 --> 00:24:32,330
+For me, that's Claude code.
+
+390
+00:24:32,710 --> 00:24:36,250
+Now the two errors I see people hit most.
+
+391
+00:24:36,350 --> 00:24:42,910
+The first one, you follow an older
+tutorial and type specify init with dash
+dash AI.
+
+392
+00:24:42,910 --> 00:24:44,910
+You get no such option.
+
+393
+00:24:45,330 --> 00:24:47,650
+The flag is now dash dash integration.
+
+394
+00:24:48,290 --> 00:24:49,250
+Nothing is broken.
+
+395
+00:24:49,530 --> 00:24:51,190
+The tutorial is just old.
+
+396
+00:24:51,970 --> 00:24:56,370
+The second one, you run init inside a
+folder that already has files init.
+
+397
+00:24:56,850 --> 00:25:02,610
+In my run, Spec Kit refused and told me to
+use dash dash force if I really wanted to
+
+398
+00:25:02,610 --> 00:25:03,570
+merge into it.
+
+399
+00:25:03,810 --> 00:25:05,030
+That's a good default.
+
+400
+00:25:05,410 --> 00:25:08,290
+Make sure you're in the right folder
+before you force anything.
+
+401
+00:25:08,290 --> 00:25:17,570
+Step 2, init with the integration set to
+Claude creates two hidden folders.
+
+402
+00:25:17,850 --> 00:25:18,970
+Let's walk through both.
+
+403
+00:25:19,390 --> 00:25:24,370
+Because once you know what each file does,
+Spec Kit stops feeling like magic.
+
+404
+00:25:25,150 --> 00:25:28,090
+The first folder is .claude slash skills.
+
+405
+00:25:28,510 --> 00:25:35,101
+It holds nine skills, one per command,
+constitution, specify, clarify, plan,
+tasks,
+
+406
+00:25:35,101 --> 00:25:36,610
+analyze, implement,
+
+407
+00:25:36,990 --> 00:25:38,310
+converge and checklist.
+
+408
+00:25:38,310 --> 00:25:44,006
+Each one is a markdown file of
+instructions that Claude follows when you
+type the
+
+409
+00:25:44,006 --> 00:25:44,990
+slash command.
+
+410
+00:25:45,490 --> 00:25:48,110
+Here's the top of the specify skill.
+
+411
+00:25:48,770 --> 00:25:53,169
+It's just instructions in plain English
+with the scripts it should run and the
+order
+
+412
+00:25:53,169 --> 00:25:53,850
+of the steps.
+
+413
+00:25:54,250 --> 00:25:57,810
+You can read every one of them and you
+should at least once.
+
+414
+00:25:58,510 --> 00:26:02,436
+Let me show you how to read one of these
+because it takes two minutes and it pays
+
+415
+00:26:02,436 --> 00:26:02,630
+off.
+
+416
+00:26:02,630 --> 00:26:07,466
+At the very top there's a small header,
+the name of the command, a one line
+
+417
+00:26:07,466 --> 00:26:10,690
+description and the Spec Kit version it
+came from.
+
+418
+00:26:10,970 --> 00:26:13,210
+Then a block called user input.
+
+419
+00:26:13,630 --> 00:26:17,010
+That's where whatever you type after the
+slash command lands.
+
+420
+00:26:17,590 --> 00:26:19,630
+Below that are the steps in order.
+
+421
+00:26:20,050 --> 00:26:21,810
+Run this script, load this template.
+
+422
+00:26:21,810 --> 00:26:25,630
+And about a third of the way down the
+specify skill.
+
+423
+00:26:26,090 --> 00:26:27,890
+One line that matters a lot today.
+
+424
+00:26:28,550 --> 00:26:33,630
+If a constitution exists, load it for
+project principles and governance
+constraints.
+
+425
+00:26:34,290 --> 00:26:38,190
+That single line is the reason the
+constitution can change a spec.
+
+426
+00:26:38,710 --> 00:26:42,590
+The specify skill is about 350 lines.
+
+427
+00:26:42,990 --> 00:26:46,090
+All nine together are about 2400.
+
+428
+00:26:46,090 --> 00:26:49,510
+It's a lot of instruction, but it's all
+plain text.
+
+429
+00:26:50,270 --> 00:26:52,230
+The second folder is dot specify.
+
+430
+00:26:52,610 --> 00:26:55,670
+Templates holds the skeleton for every
+document.
+
+431
+00:26:55,850 --> 00:26:59,970
+The constitution, the spec, the plan, the
+task and a checklist.
+
+432
+00:27:00,490 --> 00:27:03,610
+When a skill writes a spec, it starts from
+this template.
+
+433
+00:27:03,970 --> 00:27:07,530
+Which is why every Spec Kit spec has the
+same sections.
+
+434
+00:27:08,370 --> 00:27:12,590
+Scripts holds small shell scripts that do
+the mechanical work.
+
+435
+00:27:12,590 --> 00:27:17,248
+Creating a numbered feature folder,
+finding the current feature and checking
+that
+
+436
+00:27:17,248 --> 00:27:19,490
+the files a stage needs actually exist.
+
+437
+00:27:19,990 --> 00:27:22,930
+The AI calls these instead of guessing
+paths.
+
+438
+00:27:23,590 --> 00:27:24,950
+And then memory.
+
+439
+00:27:25,290 --> 00:27:27,830
+With one file that matters, the
+constitution.
+
+440
+00:27:28,390 --> 00:27:31,150
+Right now, it's a blank template with
+placeholders.
+
+441
+00:27:31,730 --> 00:27:34,150
+This is the file that every other stage
+reads.
+
+442
+00:27:34,810 --> 00:27:38,290
+Everything we do today is about what goes
+in here.
+
+443
+00:27:38,290 --> 00:27:42,770
+There's also a workflow file that lists
+the stages in order.
+
+444
+00:27:43,310 --> 00:27:48,337
+And a couple of small settings files that
+record which agent and which script type
+
+445
+00:27:48,337 --> 00:27:48,950
+you chose.
+
+446
+00:27:49,390 --> 00:27:50,490
+You rarely touch those.
+
+447
+00:27:50,850 --> 00:27:54,210
+The two that matter are the skills and the
+memory folder.
+
+448
+00:27:57,770 --> 00:27:58,310
+Step 3.
+
+449
+00:27:58,450 --> 00:28:02,170
+I copied the freshly initialized project
+into a second folder.
+
+450
+00:28:02,590 --> 00:28:03,730
+Two identical projects.
+
+451
+00:28:03,910 --> 00:28:08,070
+In the first, the weak one, I ran the
+constitution command with one sentence.
+
+452
+00:28:08,070 --> 00:28:10,830
+Make good, clean, fast software.
+
+453
+00:28:11,370 --> 00:28:13,610
+That's roughly what I see most people
+type.
+
+454
+00:28:14,330 --> 00:28:16,270
+And to be fair, Spec Kit did its best.
+
+455
+00:28:16,630 --> 00:28:21,070
+In 37 seconds, it turned my three
+adjectives into three principles.
+
+456
+00:28:21,770 --> 00:28:24,530
+Good became correct behavior with tests.
+
+457
+00:28:25,030 --> 00:28:26,090
+Clean became readable.
+
+458
+00:28:26,410 --> 00:28:27,710
+Code with a linter.
+
+459
+00:28:28,230 --> 00:28:32,070
+Fast became a rule that every spec must
+state a performance number.
+
+460
+00:28:32,330 --> 00:28:34,270
+Sensible but completely generic.
+
+461
+00:28:34,270 --> 00:28:39,470
+Look closely at that third principle
+because it explains what happens later.
+
+462
+00:28:39,790 --> 00:28:45,310
+The rule says every spec must state a
+measurable performance target with a
+number.
+
+463
+00:28:45,790 --> 00:28:46,990
+It doesn't say which number.
+
+464
+00:28:47,350 --> 00:28:48,010
+It can't.
+
+465
+00:28:48,310 --> 00:28:50,170
+Because I never told it what I'm building.
+
+466
+00:28:50,450 --> 00:28:55,090
+So the constitution hands the real
+decision to whatever stage comes next.
+
+467
+00:28:55,590 --> 00:28:57,770
+Spec Kit even said so in its summary.
+
+468
+00:28:58,290 --> 00:29:02,549
+And at the top of the file, it left a note
+that the project name was guessed from
+
+469
+00:29:02,549 --> 00:29:03,390
+the folder name.
+
+470
+00:29:03,390 --> 00:29:06,010
+A weak constitution isn't empty.
+
+471
+00:29:06,570 --> 00:29:09,970
+It's full of rules that sound strict and
+decide nothing.
+
+472
+00:29:10,790 --> 00:29:15,190
+In the strong project, I wrote seven
+principles that are specific to this
+product.
+
+473
+00:29:15,370 --> 00:29:19,390
+And the way they're written matters more
+than how many there are.
+
+474
+00:29:20,110 --> 00:29:20,790
+Principle one.
+
+475
+00:29:21,070 --> 00:29:23,910
+YouTube's own rules are requirements, not
+suggestions.
+
+476
+00:29:24,490 --> 00:29:25,770
+Chapters start at zero.
+
+477
+00:29:26,250 --> 00:29:27,610
+There are at least three.
+
+478
+00:29:28,130 --> 00:29:30,910
+Each at least 10 seconds in order.
+
+479
+00:29:30,910 --> 00:29:31,910
+Principle two.
+
+480
+00:29:32,390 --> 00:29:33,590
+Grounded in the transcript.
+
+481
+00:29:34,370 --> 00:29:38,830
+Never invent facts, links, or numbers that
+aren't in what you actually said.
+
+482
+00:29:39,310 --> 00:29:40,130
+Principle three.
+
+483
+00:29:40,350 --> 00:29:41,870
+Local first and private.
+
+484
+00:29:42,490 --> 00:29:47,129
+The transcript never leaves your machine
+unless you turn on an AI step with your
+own
+
+485
+00:29:47,129 --> 00:29:47,350
+key.
+
+486
+00:29:48,050 --> 00:29:51,150
+Here's what principle one looks like in
+full.
+
+487
+00:29:51,410 --> 00:29:52,210
+After the review.
+
+488
+00:29:52,650 --> 00:29:54,170
+Every rule carries a label.
+
+489
+00:29:54,630 --> 00:29:59,754
+Either YouTube rule, meaning YouTube
+published it, or app policy, meaning it's
+my
+
+490
+00:29:59,754 --> 00:30:00,450
+own choice.
+
+491
+00:30:00,910 --> 00:30:05,070
+The first chapter starting at zero is a
+YouTube rule.
+
+492
+00:30:05,690 --> 00:30:09,450
+Suggesting at most 15 hashtags is app
+policy.
+
+493
+00:30:09,890 --> 00:30:11,410
+That label matters.
+
+494
+00:30:11,570 --> 00:30:16,130
+Because six months from now, I need to
+know which numbers I'm allowed to change.
+
+495
+00:30:16,550 --> 00:30:19,570
+Then every rule must be its own name.
+
+496
+00:30:20,130 --> 00:30:21,270
+Check in the code.
+
+497
+00:30:21,270 --> 00:30:27,390
+And when it fails, the message has to say
+which rule, where, and how to fix it.
+
+498
+00:30:27,750 --> 00:30:33,220
+And at the bottom, there's a table, one
+row per number, the value, the page it
+came
+
+499
+00:30:33,220 --> 00:30:35,790
+from, and the date it was last checked.
+
+500
+00:30:36,250 --> 00:30:40,190
+That's the level of detail the later
+stages can actually use.
+
+501
+00:30:40,190 --> 00:30:43,830
+The rest cover the creator staying in
+control.
+
+502
+00:30:44,270 --> 00:30:46,490
+Tests for the parsers and validators.
+
+503
+00:30:46,990 --> 00:30:52,990
+Before any polish, a speed target of under
+one second for a 60-minute transcript and
+
+504
+00:30:52,990 --> 00:30:53,990
+accessibility.
+
+505
+00:30:54,810 --> 00:30:55,690
+Notice the pattern.
+
+506
+00:30:55,970 --> 00:30:59,810
+Each one names a number, a forbidden
+behavior, or a test.
+
+507
+00:31:00,010 --> 00:31:03,090
+That's what makes a principle useful to
+the stages after it.
+
+508
+00:31:03,090 --> 00:31:08,850
+Then the first independent review.
+
+509
+00:31:09,270 --> 00:31:13,530
+I gave Fable the constitution file and
+asked it to check every YouTube rule.
+
+510
+00:31:14,010 --> 00:31:17,050
+And to find anything vague, untestable, or
+contradictory.
+
+511
+00:31:17,690 --> 00:31:20,470
+It found a real factual problem straight
+away.
+
+512
+00:31:20,470 --> 00:31:24,690
+I had written that the description limit
+is 5,000 characters.
+
+513
+00:31:25,130 --> 00:31:29,270
+YouTube's own developer documentation says
+5,000 bytes.
+
+514
+00:31:29,750 --> 00:31:32,710
+And it doesn't allow angle brackets at
+all.
+
+515
+00:31:32,710 --> 00:31:36,890
+That sounds like a detail, but an emoji
+can take 4 bytes.
+
+516
+00:31:37,090 --> 00:31:41,550
+A description full of emoji could look
+fine and still be too long.
+
+517
+00:31:42,690 --> 00:31:45,430
+The hashtag rule was worded ambiguously
+too.
+
+518
+00:31:45,850 --> 00:31:49,810
+It could be read as if YouTube only drops
+the extra hashtags.
+
+519
+00:31:50,210 --> 00:31:51,650
+The real rule is harsher.
+
+520
+00:31:52,050 --> 00:31:56,710
+If a video has more than 60, YouTube
+ignores every single one of them.
+
+521
+00:31:57,390 --> 00:31:59,910
+And it found one critical contradiction.
+
+522
+00:31:59,910 --> 00:32:03,390
+I asked for output that never invents
+anything.
+
+523
+00:32:03,670 --> 00:32:07,170
+And also output that's always usable
+without an AI.
+
+524
+00:32:07,690 --> 00:32:12,710
+Together those quietly forced the tool to
+only copy words from your transcript.
+
+525
+00:32:13,290 --> 00:32:16,390
+And nobody had defined what usable means.
+
+526
+00:32:16,850 --> 00:32:19,350
+Fable suggested defining grounded
+precisely.
+
+527
+00:32:19,950 --> 00:32:25,814
+Every meaningful word and number in a
+generated line must appear in the
+transcript
+
+528
+00:32:25,814 --> 00:32:27,030
+segment it cites.
+
+529
+00:32:27,030 --> 00:32:32,190
+I passed all of that back to the
+constitution command as fixes.
+
+530
+00:32:32,750 --> 00:32:34,490
+Two minutes later it was done.
+
+531
+00:32:34,810 --> 00:32:35,910
+With one honest note.
+
+532
+00:32:36,290 --> 00:32:39,310
+It couldn't open YouTube's help pages from
+my machine.
+
+533
+00:32:39,790 --> 00:32:44,612
+So it marked those limits as to be checked
+before release instead of pretending it
+
+534
+00:32:44,612 --> 00:32:45,670
+had verified them.
+
+535
+00:32:49,160 --> 00:32:51,040
+Step 4 is the real test.
+
+536
+00:32:51,500 --> 00:32:53,340
+The exact same feature request.
+
+537
+00:32:53,780 --> 00:32:55,260
+Typed into both projects.
+
+538
+00:32:55,260 --> 00:33:00,778
+A creator pastes a transcript and the
+title gets a description with a hook, a
+
+539
+00:33:00,778 --> 00:33:03,000
+summary, chapters and hashtags.
+
+540
+00:33:03,480 --> 00:33:05,260
+Can edit everything and copy it.
+
+541
+00:33:05,480 --> 00:33:05,900
+That's all.
+
+542
+00:33:06,640 --> 00:33:11,314
+The weak spec assumed the hook, summary
+and chapter titles come from an outside
+
+543
+00:33:11,314 --> 00:33:12,320
+language service.
+
+544
+00:33:12,740 --> 00:33:17,240
+And wrote in its assumptions that
+transcript text may be sent to it.
+
+545
+00:33:17,600 --> 00:33:18,840
+Nobody asked for that.
+
+546
+00:33:19,180 --> 00:33:21,380
+Nothing in its constitution said not to.
+
+547
+00:33:21,380 --> 00:33:25,760
+So it made a reasonable sounding guess
+with real privacy consequences.
+
+548
+00:33:26,680 --> 00:33:28,800
+And here's why this is so easy to miss.
+
+549
+00:33:29,300 --> 00:33:30,940
+That sentence isn't in the requirements.
+
+550
+00:33:31,280 --> 00:33:33,000
+It's in a section called assumptions.
+
+551
+00:33:33,380 --> 00:33:35,280
+At the very bottom of the file.
+
+552
+00:33:35,720 --> 00:33:37,660
+The requirements above it look careful.
+
+553
+00:33:38,220 --> 00:33:43,500
+One of them even says the output must not
+state facts that aren't in the transcript.
+
+554
+00:33:44,020 --> 00:33:48,400
+If you skim the user stories and the
+requirements which is what most of us do.
+
+555
+00:33:48,860 --> 00:33:50,180
+You approve this spec.
+
+556
+00:33:50,180 --> 00:33:55,746
+To be fair to spec it, its summary did
+flag it as an assumption to check before
+
+557
+00:33:55,746 --> 00:33:56,380
+planning.
+
+558
+00:33:56,900 --> 00:33:59,420
+But you have to read that summary to the
+end.
+
+559
+00:33:59,980 --> 00:34:01,460
+So here's a habit worth building.
+
+560
+00:34:02,060 --> 00:34:04,800
+In any spec, read the assumptions section
+first.
+
+561
+00:34:05,400 --> 00:34:09,120
+That's where the AI puts the decisions
+nobody asked it to make.
+
+562
+00:34:09,720 --> 00:34:15,000
+Then in review number two, I asked Fable
+to compare the two specs line by line.
+
+563
+00:34:15,000 --> 00:34:21,145
+The weak one only warns when a chapter
+breaks YouTube's rules and still lets you
+
+564
+00:34:21,145 --> 00:34:21,760
+copy it.
+
+565
+00:34:21,760 --> 00:34:24,720
+It counts correctors instead of bytes.
+
+566
+00:34:24,920 --> 00:34:27,680
+Has no rule for the 60 hashtag limit.
+
+567
+00:34:28,120 --> 00:34:29,000
+Keeps your drafts.
+
+568
+00:34:29,100 --> 00:34:31,360
+Has no accessibility requirements.
+
+569
+00:34:31,880 --> 00:34:35,460
+And is happy with 15 seconds for a 60
+minute transcript.
+
+570
+00:34:35,460 --> 00:34:41,700
+The strong spec blocks copying anything
+YouTube would reject and names the rule.
+
+571
+00:34:41,700 --> 00:34:45,580
+It traces every generated line back to a
+timestamp.
+
+572
+00:34:45,580 --> 00:34:50,987
+It never sends the transcript anywhere
+because the optional AI step is left out
+of
+
+573
+00:34:50,987 --> 00:34:52,240
+this first feature.
+
+574
+00:34:52,240 --> 00:34:57,220
+And it targets under one second, 30
+requirements instead of 21.
+
+575
+00:34:57,700 --> 00:35:01,560
+And you can trace most of the extra ones
+back to a line in the constitution.
+
+576
+00:35:02,380 --> 00:35:05,620
+To be fair, the weak spec had two good
+ideas.
+
+577
+00:35:05,760 --> 00:35:06,740
+The strong one didn't.
+
+578
+00:35:07,280 --> 00:35:11,580
+Regenerating one section at a time and a
+fallback when the clipboard fails.
+
+579
+00:35:12,100 --> 00:35:14,440
+A constitution shapes priorities.
+
+580
+00:35:15,240 --> 00:35:16,840
+It doesn't replace thinking.
+
+581
+00:35:16,840 --> 00:35:20,640
+And Fable also found a critical bug in the
+strong spec.
+
+582
+00:35:21,120 --> 00:35:26,175
+Leaving out a flagged chapter at copy time
+could leave you with only two chapters
+
+583
+00:35:26,175 --> 00:35:27,860
+which YouTube would reject.
+
+584
+00:35:31,500 --> 00:35:32,120
+Step 5.
+
+585
+00:35:32,360 --> 00:35:32,980
+Clarify.
+
+586
+00:35:33,400 --> 00:35:36,040
+This time I didn't pick the topics myself.
+
+587
+00:35:36,580 --> 00:35:39,880
+I handed it the five open questions from
+Fable's review.
+
+588
+00:35:40,420 --> 00:35:45,140
+And let Spec Kit turn each one into a
+proper multiple choice question.
+
+589
+00:35:45,940 --> 00:35:46,960
+Question 1.
+
+590
+00:35:46,960 --> 00:35:49,460
+How are chapter boundaries chosen?
+
+591
+00:35:49,880 --> 00:35:54,780
+The recommendation was to start a chapter
+where the vocabulary changes most.
+
+592
+00:35:54,960 --> 00:36:00,260
+For example, where I stop talking about
+installing and start talking about
+folders.
+
+593
+00:36:00,800 --> 00:36:04,020
+And take the title word for word from that
+section.
+
+594
+00:36:04,500 --> 00:36:05,740
+I picked a variant.
+
+595
+00:36:05,980 --> 00:36:10,517
+If you paste text that's already a chapter
+list, the app uses your list exactly as
+
+596
+00:36:10,517 --> 00:36:10,960
+written.
+
+597
+00:36:11,440 --> 00:36:12,540
+And only checks it.
+
+598
+00:36:13,180 --> 00:36:16,280
+It's worth looking at how each question is
+laid out.
+
+599
+00:36:16,600 --> 00:36:18,720
+Because they all have the same shape.
+
+600
+00:36:18,720 --> 00:36:19,900
+First the question.
+
+601
+00:36:20,380 --> 00:36:23,900
+Then a short paragraph called Why It
+Matters.
+
+602
+00:36:24,220 --> 00:36:28,601
+Here it's said that without a rule, the
+test can't predict which chapters a
+
+603
+00:36:28,601 --> 00:36:30,120
+transcript should produce.
+
+604
+00:36:30,440 --> 00:36:34,260
+Then a recommendation with a reason and a
+table of options.
+
+605
+00:36:34,420 --> 00:36:35,100
+Option A.
+
+606
+00:36:35,460 --> 00:36:37,200
+Cut where the words change most.
+
+607
+00:36:37,620 --> 00:36:38,240
+Option B.
+
+608
+00:36:38,700 --> 00:36:43,240
+Split the video into equal parts, which is
+simple but ignores topics.
+
+609
+00:36:43,240 --> 00:36:44,140
+Option C.
+
+610
+00:36:44,140 --> 00:36:49,330
+Start a chapter after the longest pauses,
+which works for scripted videos but not
+
+611
+00:36:49,330 --> 00:36:50,740
+for continuous speech.
+
+612
+00:36:51,200 --> 00:36:51,900
+And option D.
+
+613
+00:36:52,000 --> 00:36:52,680
+Which I picked.
+
+614
+00:36:53,140 --> 00:36:54,520
+You can answer with a letter.
+
+615
+00:36:54,840 --> 00:36:58,900
+Say yes to take the recommendation or type
+a short answer of your own.
+
+616
+00:36:59,280 --> 00:37:02,200
+Five letters and five decisions written
+into the spec.
+
+617
+00:37:02,200 --> 00:37:04,740
+Question 2 was about honesty.
+
+618
+00:37:05,120 --> 00:37:09,440
+Should the hook and summary be whole
+sentences copied from the transcript?
+
+619
+00:37:10,140 --> 00:37:15,320
+I said yes with filler words like um and
+uh removed and nothing else changed.
+
+620
+00:37:15,520 --> 00:37:19,953
+That makes the grounding rule easy to test
+and it means the app can't put words in
+
+621
+00:37:19,953 --> 00:37:20,440
+my mouth.
+
+622
+00:37:20,440 --> 00:37:26,385
+The other three edited lines are still
+checked against the transcript but they
+only
+
+623
+00:37:26,385 --> 00:37:28,820
+get a note and are never left out.
+
+624
+00:37:29,240 --> 00:37:35,052
+Every YouTube rule is checked on the exact
+text you're about to copy and the title
+
+625
+00:37:35,052 --> 00:37:39,800
+is required at most 100 characters with
+five separate copy buttons.
+
+626
+00:37:43,360 --> 00:37:45,500
+Some of those decisions change the rules.
+
+627
+00:37:46,040 --> 00:37:50,740
+Not just the feature edited lines are
+still checked but only get a note.
+
+628
+00:37:50,740 --> 00:37:54,140
+Checks run on the exact copied text.
+
+629
+00:37:54,660 --> 00:38:00,020
+So the constitution itself needed an
+amendment and this is how you do it
+properly.
+
+630
+00:38:00,800 --> 00:38:04,160
+I asked for an amendment not a rewrite.
+
+631
+00:38:04,600 --> 00:38:08,480
+It bumped the version from 1.0 to 1.1.
+
+632
+00:38:08,860 --> 00:38:13,984
+A minor bump because it adds rules without
+removing any and it updated the change
+
+633
+00:38:13,984 --> 00:38:17,780
+report at the top of the file so the
+history stays readable.
+
+634
+00:38:17,780 --> 00:38:21,080
+That change report has a name.
+
+635
+00:38:21,600 --> 00:38:26,570
+It's called the sync impact report and
+it's a comment at the very top of the
+
+636
+00:38:26,570 --> 00:38:27,420
+constitution.
+
+637
+00:38:27,480 --> 00:38:32,489
+It lists the version, change, the reason
+for the bump, which principles were
+
+638
+00:38:32,489 --> 00:38:35,060
+modified and which sections were added.
+
+639
+00:38:35,060 --> 00:38:40,382
+Then it goes through the templates and the
+spec and says for each one whether it
+
+640
+00:38:40,382 --> 00:38:41,580
+needs a follow-up.
+
+641
+00:38:41,860 --> 00:38:47,636
+And at the end, the open to do's like the
+YouTube help pages I still have to check
+
+642
+00:38:47,636 --> 00:38:48,200
+by hand.
+
+643
+00:38:48,660 --> 00:38:52,500
+The size of the bump comes from rules in
+the constitution itself.
+
+644
+00:38:52,980 --> 00:38:58,799
+Remove or redefine a principle that's
+major, add guidance or change a YouTube
+number
+
+645
+00:38:58,799 --> 00:38:59,700
+that's minor.
+
+646
+00:39:00,120 --> 00:39:01,940
+Fix wording that's a patch.
+
+647
+00:39:01,940 --> 00:39:04,200
+But don't trust the report blindly.
+
+648
+00:39:04,680 --> 00:39:07,680
+After my amendment, it said no constants
+had changed.
+
+649
+00:39:08,180 --> 00:39:11,760
+When a new one, the title limit had come
+in from clarify.
+
+650
+00:39:12,100 --> 00:39:13,640
+The reviewer caught that too.
+
+651
+00:39:14,380 --> 00:39:17,700
+The review after the amendment found three
+more contradictions.
+
+652
+00:39:18,180 --> 00:39:23,755
+My own chapter list would still be
+reformatted even though the constitution
+now says
+
+653
+00:39:23,755 --> 00:39:25,680
+it's used exactly as written.
+
+654
+00:39:26,220 --> 00:39:30,180
+A list with one mistake would be
+regenerated instead of reported.
+
+655
+00:39:30,180 --> 00:39:35,264
+And plain text has no end time so one of
+the chapter checks couldn't even be
+
+656
+00:39:35,264 --> 00:39:36,000
+calculated.
+
+657
+00:39:36,740 --> 00:39:37,940
+All three were fixed.
+
+658
+00:39:38,440 --> 00:39:43,427
+The algorithm questions like exactly how
+to detect a topic change went into a list
+
+659
+00:39:43,427 --> 00:39:45,920
+of open questions at the end of the spec.
+
+660
+00:39:46,460 --> 00:39:49,060
+That's where the plan in episode 4 will
+start.
+
+661
+00:39:49,960 --> 00:39:53,380
+Here's what's on that list so you know
+what the plan has to answer.
+
+662
+00:39:53,380 --> 00:39:56,620
+First, the exact method for finding a
+topic change.
+
+663
+00:39:57,040 --> 00:40:01,920
+How big each window of text is and what
+happens when two points tie.
+
+664
+00:40:02,400 --> 00:40:07,100
+Second, what counts as a sentence when
+auto captions have no full stops at all.
+
+665
+00:40:07,640 --> 00:40:11,640
+Third, how the hook, the summary lines and
+the hashtags are picked.
+
+666
+00:40:12,020 --> 00:40:14,700
+So the same transcript always gives the
+same result.
+
+667
+00:40:14,700 --> 00:40:19,400
+Fourth, how to count characters for the
+100 character title limit.
+
+668
+00:40:19,840 --> 00:40:22,920
+Because an emoji can count as one or as
+several.
+
+669
+00:40:23,440 --> 00:40:25,940
+And fifth, what exactly counts as one
+hashtag.
+
+670
+00:40:26,540 --> 00:40:28,340
+None of these belong in a spec.
+
+671
+00:40:28,700 --> 00:40:29,880
+They're how questions.
+
+672
+00:40:30,300 --> 00:40:32,700
+And the plan is where how gets decided.
+
+673
+00:40:36,260 --> 00:40:38,320
+Here's what went wrong this time.
+
+674
+00:40:38,500 --> 00:40:39,680
+And what surprised me.
+
+675
+00:40:40,340 --> 00:40:42,460
+First, the 5,000 characters.
+
+676
+00:40:47,360 --> 00:40:50,500
+A second model reading the actual file
+caught it.
+
+677
+00:40:50,840 --> 00:40:53,680
+Lesson, facts in a constitution need a
+source.
+
+678
+00:40:54,100 --> 00:40:55,760
+And a reviewer that isn't you.
+
+679
+00:40:56,720 --> 00:41:01,900
+Second, the help pages for chapters and
+hashtags couldn't be opened from my
+machine.
+
+680
+00:41:02,280 --> 00:41:07,180
+Instead of guessing Spec Kit marked those
+limits as to be checked before release.
+
+681
+00:41:07,520 --> 00:41:08,940
+That's the right behavior.
+
+682
+00:41:09,340 --> 00:41:13,020
+But it means I still have a manual check
+to do before this ships.
+
+683
+00:41:13,020 --> 00:41:18,020
+Third, I expected the weak constitution to
+produce a useless spec.
+
+684
+00:41:18,460 --> 00:41:19,020
+It didn't.
+
+685
+00:41:19,220 --> 00:41:24,441
+It produced a confident, reasonable
+looking spec with a privacy decision
+hidden in
+
+686
+00:41:24,441 --> 00:41:25,460
+its assumptions.
+
+687
+00:41:25,960 --> 00:41:30,080
+That's worse than useless because it's
+easy to approve without noticing.
+
+688
+00:41:31,480 --> 00:41:36,760
+And fourth, the spec quality checklist
+ended at 16 out of 16 every time.
+
+689
+00:41:36,760 --> 00:41:42,500
+The independent review still found a
+critical bug, three contradictions and an
+
+690
+00:41:42,500 --> 00:41:44,340
+impossible test scenario.
+
+691
+00:41:44,940 --> 00:41:47,060
+A checklist checks the shape of a
+document.
+
+692
+00:41:47,460 --> 00:41:49,480
+A reviewer checks whether it makes sense.
+
+693
+00:41:53,010 --> 00:41:54,230
+So, where are we?
+
+694
+00:41:54,690 --> 00:41:57,790
+A seven-principle constitution at version
+1.1.
+
+695
+00:41:58,170 --> 00:42:01,070
+A spec that grew to 39 requirements.
+
+696
+00:42:01,610 --> 00:42:05,110
+With five clarifications and a list of
+open questions.
+
+697
+00:42:05,110 --> 00:42:10,298
+Three independent reviews with every
+critical and high finding fixed in the
+
+698
+00:42:10,298 --> 00:42:10,990
+documents.
+
+699
+00:42:11,470 --> 00:42:12,870
+Two things are still open.
+
+700
+00:42:13,270 --> 00:42:14,670
+I need to approve the amendment.
+
+701
+00:42:15,230 --> 00:42:19,910
+And the YouTube limits need a manual check
+against YouTube's help pages.
+
+702
+00:42:20,350 --> 00:42:22,270
+And still zero lines of code.
+
+703
+00:42:23,050 --> 00:42:29,499
+The Spec Kit runs took about 14 minutes of
+AI time and about $7 of usage at API
+
+704
+00:42:29,499 --> 00:42:30,070
+prices.
+
+705
+00:42:30,070 --> 00:42:35,607
+That's cheap next to building from the
+weak spec and finding the privacy problem
+
+706
+00:42:35,607 --> 00:42:37,130
+after the code exists.
+
+707
+00:42:37,890 --> 00:42:39,910
+If you take one thing from this video.
+
+708
+00:42:40,390 --> 00:42:43,050
+Make every principle specific to your
+product.
+
+709
+00:42:43,350 --> 00:42:44,050
+Give it a number.
+
+710
+00:42:44,470 --> 00:42:45,430
+Say what's forbidden.
+
+711
+00:42:45,890 --> 00:42:47,870
+Cite a source for any outside fact.
+
+712
+00:42:48,030 --> 00:42:51,970
+And have something other than yourself
+review it before you build.
+
+713
+00:42:52,750 --> 00:42:57,973
+In episode 4, we take this spec into plan,
+tasks, analyze and implement and answer
+
+714
+00:42:57,973 --> 00:42:59,310
+those open questions.
+
+715
+00:42:59,310 --> 00:43:03,950
+Starting with how to find where a topic
+changes in a transcript.
+
+716
+00:43:04,570 --> 00:43:09,130
+The constitution and both specs from
+today's experiment are on GitHub.
+
+717
+00:43:09,410 --> 00:43:10,530
+Link in the description.
+
+718
+00:43:11,050 --> 00:43:12,930
+Subscribe and I'll see you there.
+
+719
+00:43:12,930 --> 00:43:18,996
+this is a tool i built for youtube
+creators you type a topic and you get 20
+title
+
+720
+00:43:18,996 --> 00:43:19,370
+ideas
+
+721
+00:43:19,370 --> 00:43:25,237
+each one scored on curiosity clarity
+length power words and keyword match and
+every
+
+722
+00:43:25,237 --> 00:43:25,590
+score
+
+723
+00:43:25,590 --> 00:43:34,418
+tells you exactly why it got that number
+it took 41 minutes 60 tasks 195 passing
+
+724
+00:43:34,418 --> 00:43:34,970
+tests
+
+725
+00:43:34,970 --> 00:43:39,819
+and i did not type a single line of the
+code but the most interesting part isn't
+the
+
+726
+00:43:39,819 --> 00:43:40,050
+code
+
+727
+00:43:40,050 --> 00:43:46,028
+about 14 minutes in before any code
+existed the tool i used got a bug that
+would
+
+728
+00:43:46,028 --> 00:43:46,850
+have broken
+
+729
+00:43:46,850 --> 00:43:52,231
+a whole feature stick around because that
+moment changed how i think about building
+
+730
+00:43:52,231 --> 00:43:52,490
+with
+
+731
+00:43:52,490 --> 00:44:01,465
+ai if you have built anything with an ai
+coding assistant you know the pattern you
+
+732
+00:44:01,465 --> 00:44:02,560
+type a big
+
+733
+00:44:02,560 --> 00:44:08,638
+prompt it writes a lot of code the first
+demo looks amazing and then you ask for
+one
+
+734
+00:44:08,638 --> 00:44:09,000
+small
+
+735
+00:44:09,000 --> 00:44:14,783
+change suddenly something else breaks you
+ask it to fix that and it quietly changes
+
+736
+00:44:14,783 --> 00:44:15,480
+a decision
+
+737
+00:44:15,480 --> 00:44:21,387
+you made an hour ago people call this vibe
+coding and it is fun for about 20 minutes
+
+738
+00:44:21,387 --> 00:44:22,160
+the problem
+
+739
+00:44:22,160 --> 00:44:27,395
+isn't that the ai is bad at code the
+problem is that nobody wrote down what we
+were
+
+740
+00:44:27,395 --> 00:44:27,900
+actually
+
+741
+00:44:27,900 --> 00:44:33,584
+building the requirements live in a chat
+history that keeps scrolling away there is
+
+742
+00:44:33,584 --> 00:44:34,200
+no single
+
+743
+00:44:34,200 --> 00:44:39,847
+place that says this is the goal these are
+the rules this is how we will know it
+
+744
+00:44:39,847 --> 00:44:40,200
+works
+
+745
+00:44:41,000 --> 00:44:45,909
+so in this series i am trying the opposite
+approach it's called spec driven
+
+746
+00:44:45,909 --> 00:44:47,480
+development and the tool
+
+747
+00:44:47,480 --> 00:44:54,090
+is GitHub Spec Kit the idea is simple
+before any code you write down the what
+and
+
+748
+00:44:54,090 --> 00:44:55,640
+the why then a plan
+
+749
+00:44:55,640 --> 00:45:00,957
+then a task list and only then does the ai
+write code against the document it has to
+
+750
+00:45:00,957 --> 00:45:01,400
+respect
+
+751
+00:45:04,810 --> 00:45:10,929
+Spec Kit is a free open source toolkit
+from GitHub you install a small command
+line
+
+752
+00:45:10,929 --> 00:45:12,330
+tool called specify
+
+753
+00:45:12,330 --> 00:45:18,396
+and it adds a set of commands to your ai
+coding agent each command is one stage of
+
+754
+00:45:18,396 --> 00:45:19,210
+the process
+
+755
+00:45:19,210 --> 00:45:23,760
+and each stage writes a markdown file into
+your project those files become the
+
+756
+00:45:23,760 --> 00:45:24,810
+memory that the ai
+
+757
+00:45:24,810 --> 00:45:31,098
+keeps coming back to here are the stages
+we will go through today any sets of the
+
+758
+00:45:31,098 --> 00:45:32,650
+project constitution
+
+759
+00:45:32,650 --> 00:45:38,523
+writes the ground rules specify describes
+the feature clarify asks me questions
+
+760
+00:45:38,523 --> 00:45:40,010
+about anything vague
+
+761
+00:45:40,010 --> 00:45:46,325
+plan picks the technology task breaks the
+plan into small steps analyze checks that
+
+762
+00:45:46,325 --> 00:45:47,770
+all those documents
+
+763
+00:45:47,770 --> 00:45:53,338
+agree with each other and implement
+finally writes the code there's also a
+newer
+
+764
+00:45:53,338 --> 00:45:54,730
+step called converge
+
+765
+00:45:54,730 --> 00:46:01,576
+which we will cover later in the series
+for the agent i'm using Claude Code Spec
+Kit
+
+766
+00:46:01,576 --> 00:46:03,450
+also works with copilot
+
+767
+00:46:03,450 --> 00:46:09,639
+gemini and many others but Claude Code is
+what i use every day i ran every stage in
+
+768
+00:46:09,639 --> 00:46:11,130
+Claude Code recorded
+
+769
+00:46:11,130 --> 00:46:16,284
+the terminal and committed the result
+after each stage so you can see exactly
+what
+
+770
+00:46:16,284 --> 00:46:17,290
+changed and when
+
+771
+00:46:18,010 --> 00:46:23,656
+what did it cost Spec Kit itself is free
+Claude Code reported about 15 dollars of
+
+772
+00:46:23,656 --> 00:46:25,050
+usage across all the
+
+773
+00:46:25,050 --> 00:46:31,073
+stages priced at api rates if you're on a
+cloud subscription that is covered by your
+
+774
+00:46:31,073 --> 00:46:32,650
+plan and the ai worked
+
+775
+00:46:32,650 --> 00:46:38,835
+for about 41 minutes in total more than
+half of that was the final implement stage
+
+776
+00:46:38,835 --> 00:46:40,570
+and here is what we are
+
+777
+00:46:40,570 --> 00:46:46,494
+building a youtube title idea finder you
+give it a topic and an optional keyword it
+
+778
+00:46:46,494 --> 00:46:47,850
+gives you 20 titles
+
+779
+00:46:47,850 --> 00:46:54,854
+across five proven patterns outcome plus
+constraint mistake plus fix number plus
+
+780
+00:46:54,854 --> 00:46:57,130
+method versus and question
+
+781
+00:46:57,130 --> 00:47:03,636
+it scores each one lets you sort and
+filter copy a title and export everything
+as a
+
+782
+00:47:03,636 --> 00:47:04,890
+spreadsheet file
+
+783
+00:47:04,890 --> 00:47:13,715
+it has to work completely offline with no
+account and no api key step one is in it
+
+784
+00:47:13,715 --> 00:47:16,190
+one heads up if you are
+
+785
+00:47:16,190 --> 00:47:22,468
+following an older tutorial the flag used
+to be dash dash ai in the current version
+
+786
+00:47:22,468 --> 00:47:24,510
+it is dash dash integration
+
+787
+00:47:25,070 --> 00:47:31,710
+so the command is specify in it the
+project name then integration cloud it
+finishes
+
+788
+00:47:31,710 --> 00:47:32,990
+in a few seconds
+
+789
+00:47:32,990 --> 00:47:39,007
+it creates a dot specify folder with
+templates and scripts and a dot cloud
+folder
+
+790
+00:47:39,007 --> 00:47:40,270
+with the Spec Kit
+
+791
+00:47:40,270 --> 00:47:47,172
+skills another change from older videos
+the commands now use a dash instead of a
+dot
+
+792
+00:47:47,172 --> 00:47:49,390
+so it is slash spec it dash
+
+793
+00:47:49,390 --> 00:47:55,365
+constitution not spec it dot constitution
+one small thing went wrong right away my
+
+794
+00:47:55,365 --> 00:47:56,750
+project lives on an
+
+795
+00:47:56,750 --> 00:48:02,172
+external drive and mac os sprinkled hidden
+dot underscore files next to every single
+
+796
+00:48:02,172 --> 00:48:02,430
+file
+
+797
+00:48:02,990 --> 00:48:08,537
+they would have ended up in the repository
+i added them to the git ignore file
+
+798
+00:48:08,537 --> 00:48:10,030
+before the very first
+
+799
+00:48:10,030 --> 00:48:19,149
+commit init also no longer creates a git
+repository for you so i did that by hand
+
+800
+00:48:19,149 --> 00:48:20,950
+stage two is the
+
+801
+00:48:20,950 --> 00:48:27,739
+constitution this is the set of rules that
+every later stage has to follow i gave it
+
+802
+00:48:27,739 --> 00:48:28,870
+six principles
+
+803
+00:48:28,870 --> 00:48:35,259
+keep it a simple one single page app and
+no server work offline with no api key
+
+804
+00:48:35,259 --> 00:48:36,230
+never commit
+
+805
+00:48:36,230 --> 00:48:41,449
+secrets make every score explainable test
+the scoring logic before polishing the
+
+806
+00:48:41,449 --> 00:48:42,950
+user interface and keep
+
+807
+00:48:42,950 --> 00:48:50,006
+it accessible and fast about a minute
+later claude wrote the constitution as
+version
+
+808
+00:48:50,006 --> 00:48:51,350
+1.0 what i liked
+
+809
+00:48:51,350 --> 00:48:57,766
+is that it turned my loose wishes into
+rules you can check same input same output
+
+810
+00:48:57,766 --> 00:48:59,430
+test for titles of 59
+
+811
+00:48:59,430 --> 00:49:05,990
+60 and 61 characters results on screen in
+under 200 milliseconds look at principle
+
+812
+00:49:05,990 --> 00:49:07,270
+four every score
+
+813
+00:49:07,270 --> 00:49:12,414
+must break down into its parts with the
+rule and the evidence and all the weights
+
+814
+00:49:12,414 --> 00:49:13,430
+must live in one
+
+815
+00:49:13,430 --> 00:49:19,592
+place in the code that one sentence ended
+up shaping the whole app later the plan
+
+816
+00:49:19,592 --> 00:49:21,190
+the task and the code
+
+817
+00:49:21,190 --> 00:49:29,245
+all point back to this principle stage
+three is specified this is where i
+describe
+
+818
+00:49:29,245 --> 00:49:31,210
+the feature in plain
+
+819
+00:49:31,210 --> 00:49:37,563
+english no technology just what the user
+does and what they get a creator types a
+
+820
+00:49:37,563 --> 00:49:39,210
+topic clicks generate
+
+821
+00:49:39,210 --> 00:49:46,954
+and gets 20 ideas it's labeled with a
+pattern scored from 0 to 100 with five
+visible
+
+822
+00:49:46,954 --> 00:49:48,890
+subscores sort filter
+
+823
+00:49:48,890 --> 00:49:55,275
+copy export to a spreadsheet file the same
+input always gives the same 20 ideas two
+
+824
+00:49:55,275 --> 00:49:56,890
+minutes later i had a
+
+825
+00:49:56,890 --> 00:50:03,082
+full specification five user stories
+ranked by priority 35 functional
+requirements
+
+826
+00:50:03,082 --> 00:50:04,970
+nine success criteria you
+
+827
+00:50:04,970 --> 00:50:10,241
+can measure and a list of assumptions
+which is the part most people skip and the
+
+828
+00:50:10,241 --> 00:50:11,690
+part that matters most
+
+829
+00:50:12,410 --> 00:50:18,696
+it also ran its own quality checklist 16
+items and passed all of them and it said
+
+830
+00:50:18,696 --> 00:50:20,170
+something important
+
+831
+00:50:20,170 --> 00:50:25,422
+where my description was vague it picked
+defaults and listed them for example
+
+832
+00:50:25,422 --> 00:50:26,650
+exactly four ideas
+
+833
+00:50:26,650 --> 00:50:33,819
+and a full length score for titles between
+30 and 59 characters defaults are fine
+
+834
+00:50:33,819 --> 00:50:34,970
+but i want to
+
+835
+00:50:34,970 --> 00:50:44,027
+decide those myself that's what the next
+stage is for stage four is clarify Spec
+Kit
+
+836
+00:50:44,027 --> 00:50:46,830
+reads the spec and asks me
+
+837
+00:50:46,830 --> 00:50:52,760
+up to five questions about anything that
+is still fuzzy i told it to focus on how
+
+838
+00:50:52,760 --> 00:50:54,590
+the scores are calculated
+
+839
+00:50:54,590 --> 00:51:00,319
+the export format and which ai provided
+the optional polish feature would use
+every
+
+840
+00:51:00,319 --> 00:51:01,630
+question comes with
+
+841
+00:51:01,630 --> 00:51:06,501
+options and a recommendation and it
+explains why the question matters question
+one
+
+842
+00:51:06,501 --> 00:51:07,630
+how do we calculate
+
+843
+00:51:07,630 --> 00:51:14,350
+curiosity it recommended five simple
+checks worth 20 points each a question or
+a why
+
+844
+00:51:14,350 --> 00:51:16,030
+or how who a specific
+
+845
+00:51:16,030 --> 00:51:21,854
+number a contrast a promised outcome and a
+curiosity gap phrase like secret or
+
+846
+00:51:21,854 --> 00:51:23,870
+nobody tells you i said yes
+
+847
+00:51:23,870 --> 00:51:29,651
+because a rule like that is easy to test
+and easy to explain question three was my
+
+848
+00:51:29,651 --> 00:51:30,990
+favorite how should
+
+849
+00:51:30,990 --> 00:51:36,071
+power words turn into a score the
+recommended answer simply rewarded more
+power
+
+850
+00:51:36,071 --> 00:51:37,550
+words i picked option b
+
+851
+00:51:37,550 --> 00:51:43,479
+instead a sweet spot two power words get
+full marks but three or more start losing
+
+852
+00:51:43,479 --> 00:51:45,070
+points because a title
+
+853
+00:51:45,070 --> 00:51:50,865
+stuffed with words like ultimate insane
+and secret doesn't read like a good title
+it
+
+854
+00:51:50,865 --> 00:51:52,590
+reads like spam the other
+
+855
+00:51:52,590 --> 00:51:58,228
+answers locked down the spreadsheet format
+down to the exact column headers and
+
+856
+00:51:58,228 --> 00:51:59,870
+picked anthropics cloud
+
+857
+00:51:59,870 --> 00:52:05,600
+as the only provider for the optional ai
+polish five questions about three and a
+
+858
+00:52:05,600 --> 00:52:07,390
+half minutes every answer
+
+859
+00:52:07,390 --> 00:52:12,298
+was written straight back into the spec as
+a testable rule with a dated
+
+860
+00:52:12,298 --> 00:52:14,510
+clarification section at the top
+
+861
+00:52:14,510 --> 00:52:23,632
+stage five is plan now finally we talk
+technology i asked for react with
+typescript
+
+862
+00:52:23,632 --> 00:52:26,490
+no backend and the scoring
+
+863
+00:52:26,490 --> 00:52:32,728
+logic kept in pure modules with no user
+interface code so it can be tested on its
+
+864
+00:52:32,728 --> 00:52:34,730
+own titles come from fixed
+
+865
+00:52:34,730 --> 00:52:40,459
+templates filled in using a seeded random
+number generator so the same topic always
+
+866
+00:52:40,459 --> 00:52:41,770
+gives the same list
+
+867
+00:52:42,490 --> 00:52:48,206
+the plan stage starts with something i
+love a constitution check it goes through
+all
+
+868
+00:52:48,206 --> 00:52:48,410
+six
+
+869
+00:52:48,410 --> 00:52:54,157
+principles and says pass or fail for each
+one before and after the design if the
+
+870
+00:52:54,157 --> 00:52:55,450
+plan breaks a rule
+
+871
+00:52:55,450 --> 00:53:01,354
+it has to justify it in writing this time
+everything passed in about four and a half
+
+872
+00:53:01,354 --> 00:53:02,970
+minutes it produced six
+
+873
+00:53:02,970 --> 00:53:08,517
+documents a plan a research file with 12
+decisions and the options it rejected a
+
+874
+00:53:08,517 --> 00:53:09,210
+data model
+
+875
+00:53:09,850 --> 00:53:15,277
+three contracts and a quick start with 16
+checks mapped to the requirements it even
+
+876
+00:53:15,277 --> 00:53:16,650
+filled in the numbers
+
+877
+00:53:16,650 --> 00:53:24,508
+the spec left open like the length curve
+59 characters scores 160 scores 85 61
+
+878
+00:53:24,508 --> 00:53:27,530
+scores 80 it also made a smart
+
+879
+00:53:27,530 --> 00:53:33,074
+security call because the app runs in the
+browser any api key you put in it ends up
+
+880
+00:53:33,074 --> 00:53:34,410
+inside the published
+
+881
+00:53:34,410 --> 00:53:40,748
+code so the plan says the ai polish
+feature is for local use only loads its
+code
+
+882
+00:53:40,748 --> 00:53:42,570
+only when you switch it
+
+883
+00:53:42,570 --> 00:53:51,064
+on and the build must never ship with a
+key stage six is tasks this one needs no
+
+884
+00:53:51,064 --> 00:53:53,400
+prompt at all it reads
+
+885
+00:53:53,400 --> 00:53:59,578
+the spec and the plan and turns them into
+a checklist 60 tasks across eight phases
+
+886
+00:53:59,578 --> 00:54:01,160
+set up the foundation
+
+887
+00:54:01,160 --> 00:54:07,764
+then one phase per user story and a final
+polish phase look at how each story is
+
+888
+00:54:07,764 --> 00:54:08,920
+laid out tests
+
+889
+00:54:08,920 --> 00:54:14,499
+first and they must fail before the code
+that fixes them is written that came
+
+890
+00:54:14,499 --> 00:54:16,600
+straight from my constitution
+
+891
+00:54:16,600 --> 00:54:23,539
+each task names the exact file it touches
+and 27 of them are marked as safe to do in
+
+892
+00:54:23,539 --> 00:54:24,200
+parallel
+
+893
+00:54:24,840 --> 00:54:30,735
+it even suggested a minimum viable product
+phases one two three just generating the
+
+894
+00:54:30,735 --> 00:54:31,800
+20 scored ideas
+
+895
+00:54:31,800 --> 00:54:36,764
+would already be useful on its own that's
+the kind of thinking that stops a project
+
+896
+00:54:36,764 --> 00:54:37,960
+from growing forever
+
+897
+00:54:37,960 --> 00:54:44,000
+before you ship anything here's a tip read
+the tasks file before you run implement
+
+898
+00:54:44,000 --> 00:54:45,400
+it's the last cheap
+
+899
+00:54:45,400 --> 00:54:51,388
+moment to change your mind every task is
+one small step with a file path so if
+
+900
+00:54:51,388 --> 00:54:53,000
+something looks wrong
+
+901
+00:54:53,000 --> 00:54:58,926
+like a feature you never asked for you
+delete one line here instead of 100 lines
+of
+
+902
+00:54:58,926 --> 00:54:59,640
+code later
+
+903
+00:55:00,200 --> 00:55:07,632
+i didn't change anything this time but i
+did read every phase now we get to the
+
+904
+00:55:07,632 --> 00:55:10,360
+moment i promise at the start
+
+905
+00:55:10,360 --> 00:55:16,934
+we are about 14 minutes of ai time into
+this build there is a constitution a spec
+a
+
+906
+00:55:16,934 --> 00:55:18,280
+plan and 60 tasks
+
+907
+00:55:18,280 --> 00:55:23,898
+and there is still not one single line of
+code stage 7 is analyze it reads every
+
+908
+00:55:23,898 --> 00:55:27,480
+document and checks that they agree with
+each other
+
+909
+00:55:27,480 --> 00:55:32,536
+it doesn't change anything it just writes
+a report with severity levels and the
+
+910
+00:55:32,536 --> 00:55:34,840
+exact lines where each problem lives
+
+911
+00:55:34,840 --> 00:55:39,820
+and it found a high severity bug in the ai
+polish design the reply from the model
+
+912
+00:55:39,820 --> 00:55:42,280
+had to send back an id as a whole number
+
+913
+00:55:42,280 --> 00:55:48,121
+as a whole number but in the data model
+the idea of a title idea is text and the
+
+914
+00:55:48,121 --> 00:55:51,480
+task list said the reply must keep the
+same id
+
+915
+00:55:51,480 --> 00:55:56,953
+built exactly as written every single ai
+polish request would have failed its own
+
+916
+00:55:56,953 --> 00:55:58,440
+validation the feature
+
+917
+00:55:58,440 --> 00:56:04,194
+would have been dead on arrival and
+probably very confusing to debug think
+about
+
+918
+00:56:04,194 --> 00:56:05,560
+what that bug would
+
+919
+00:56:05,560 --> 00:56:10,764
+cause in a normal vibe coding session you
+would build the feature test it see it
+
+920
+00:56:10,764 --> 00:56:12,520
+fail and then spend an hour
+
+921
+00:56:12,520 --> 00:56:18,278
+working out whether the problem is your
+key the network the model or your code
+here
+
+922
+00:56:18,278 --> 00:56:21,400
+it was caught in a document in about a
+minute
+
+923
+00:56:21,960 --> 00:56:28,003
+and a half before anything was built it
+found seven smaller issues too thinking
+
+924
+00:56:28,003 --> 00:56:30,680
+tokens could use up the reply limit
+
+925
+00:56:30,680 --> 00:56:36,741
+the spec side longer than 60 in one place
+and 60 or more in another and there was no
+
+926
+00:56:36,741 --> 00:56:38,040
+test for a keyword
+
+927
+00:56:38,040 --> 00:56:43,639
+that doesn't appear in the topic i asked
+cloud to fix them all before writing any
+
+928
+00:56:43,639 --> 00:56:45,160
+code two minutes later
+
+929
+00:56:45,160 --> 00:56:51,158
+the documents were fixed the id is now a
+simple index from 0 to 19 thinking is
+
+930
+00:56:51,158 --> 00:56:53,080
+turned off for that short
+
+931
+00:56:53,080 --> 00:56:58,285
+rewrite and the wording matches everywhere
+a new test checks that the app never
+
+932
+00:56:58,285 --> 00:56:59,800
+makes a network request
+
+933
+00:56:59,800 --> 00:57:09,497
+when there is no key it rejects itself
+zero critical issues zero high stage eight
+
+934
+00:57:09,497 --> 00:57:12,250
+implement this is where
+
+935
+00:57:12,250 --> 00:57:18,217
+the code gets written and it is the
+longest stage by far about 23 minutes of
+real
+
+936
+00:57:18,217 --> 00:57:19,690
+time i told it to go
+
+937
+00:57:19,690 --> 00:57:25,237
+through every phase in order tick off each
+task run the test and the build as it
+
+938
+00:57:25,237 --> 00:57:26,970
+goes and never use a real
+
+939
+00:57:26,970 --> 00:57:32,889
+api key you can watch it work through the
+list install the dependencies write the
+
+940
+00:57:32,889 --> 00:57:34,570
+configuration write the
+
+941
+00:57:34,570 --> 00:57:40,791
+failing test write the generator and the
+scorer until the tests pass then the
+
+942
+00:57:40,791 --> 00:57:42,730
+interface story by story
+
+943
+00:57:42,730 --> 00:57:48,998
+it ran the tests over and over and fixed
+what broke along the way remember
+principle
+
+944
+00:57:48,998 --> 00:57:50,490
+four all the scoring
+
+945
+00:57:50,490 --> 00:57:56,678
+rules in one place here it is one
+configuration file holds every template
+every word
+
+946
+00:57:56,678 --> 00:57:57,930
+list every weight
+
+947
+00:57:57,930 --> 00:58:03,833
+and every explanation if i want to tune
+the scoring later this is the only file i
+
+948
+00:58:03,833 --> 00:58:05,290
+need to touch at the
+
+949
+00:58:05,290 --> 00:58:12,728
+end all 60 tasks were ticked 195 unit
+tests passing lint clean the build working
+and
+
+950
+00:58:12,728 --> 00:58:14,410
+a browser test that
+
+951
+00:58:14,410 --> 00:58:19,954
+clicks through the whole app checks
+accessibility and confirms that no request
+ever
+
+952
+00:58:19,954 --> 00:58:21,290
+leaves your computer
+
+953
+00:58:22,010 --> 00:58:28,102
+and because i committed after every stage
+the git history tells the whole story one
+
+954
+00:58:28,102 --> 00:58:29,130
+commit for the
+
+955
+00:58:29,130 --> 00:58:36,050
+constitution one for the spec one for the
+clarifications then the plan the tasks the
+
+956
+00:58:36,050 --> 00:58:37,450
+analyze fixes and
+
+957
+00:58:37,450 --> 00:58:44,341
+finally the code if anyone asks why the
+app works a certain way the answer is in a
+
+958
+00:58:44,341 --> 00:58:45,770
+markdown file not
+
+959
+00:58:45,770 --> 00:58:52,322
+buried in a chat i can't find anymore and
+here it is running 20 ideas for home
+
+960
+00:58:52,322 --> 00:58:54,170
+espresso for beginners
+
+961
+00:58:54,170 --> 00:59:00,319
+every idea shows its pattern its character
+count and its five subscores click y this
+
+962
+00:59:00,319 --> 00:59:01,930
+score and you see each
+
+963
+00:59:01,930 --> 00:59:07,370
+check pass or fail with the exact evidence
+from that title and the formula that adds
+
+964
+00:59:07,370 --> 00:59:15,129
+it all up filter by pattern sort by score
+copy a title with one click and export all
+
+965
+00:59:15,129 --> 00:59:16,330
+20 ideas to a
+
+966
+00:59:16,330 --> 00:59:22,528
+spreadsheet file the ai polish switch is
+grayed out with a short note explaining
+why
+
+967
+00:59:22,528 --> 00:59:23,930
+because there is no
+
+968
+00:59:23,930 --> 00:59:32,478
+key everything else works offline now this
+did not go perfectly i kept a log of
+
+969
+00:59:32,478 --> 00:59:35,400
+every mistake and it has 19
+
+970
+00:59:35,400 --> 00:59:41,241
+entries here are the ones worth learning
+from first the commands had changed the
+
+971
+00:59:41,241 --> 00:59:42,920
+flag is integration now
+
+972
+00:59:42,920 --> 00:59:49,400
+not ai and the commands use dashes instead
+of dots if a tutorial doesn't work for
+
+973
+00:59:49,400 --> 00:59:49,640
+you
+
+974
+00:59:49,640 --> 00:59:55,466
+check the version first Spec Kit moves
+fast second and this one surprised me when
+i
+
+975
+00:59:55,466 --> 00:59:57,080
+reviewed the recordings
+
+976
+00:59:57,080 --> 01:00:03,063
+my computer's username was showing up in
+five of them once in a file listing and a
+
+977
+01:00:03,063 --> 01:00:03,720
+few times
+
+978
+01:00:03,720 --> 01:00:08,472
+inside long file paths that claude printed
+while reading big outputs it was on a
+
+979
+01:00:08,472 --> 01:00:09,720
+screen for a fraction
+
+980
+01:00:09,720 --> 01:00:14,987
+of a second but it was there i masked it
+in the source recordings rendered those
+
+981
+01:00:14,987 --> 01:00:16,040
+videos again and
+
+982
+01:00:16,040 --> 01:00:22,067
+blurred it on the GitHub page lesson
+before you publish a screen recording
+search it
+
+983
+01:00:22,067 --> 01:00:23,000
+for your name
+
+984
+01:00:23,720 --> 01:00:28,666
+and then i over corrected my first blur
+pass on the GitHub screenshots also
+blurred
+
+985
+01:00:28,666 --> 01:00:29,560
+the screenshots
+
+986
+01:00:29,560 --> 01:00:35,951
+inside the redmi because their links
+contain my username too so the fix needed
+a fix
+
+987
+01:00:35,951 --> 01:00:37,320
+that's normal just
+
+988
+01:00:37,320 --> 01:00:43,421
+check the result with your own eyes fourth
+because i picked a specific ai provider
+
+989
+01:00:43,421 --> 01:00:44,760
+during clarify the
+
+990
+01:00:44,760 --> 01:00:50,598
+spec now named a vendor the quality
+checklist flags that as an implementation
+detail
+
+991
+01:00:50,598 --> 01:00:51,640
+in a spec so it
+
+992
+01:00:51,640 --> 01:00:58,107
+dropped from 16 out of 16 to 14. implement
+is supposed to stop and ask when that
+
+993
+01:00:58,107 --> 01:00:59,320
+checklist isn't
+
+994
+01:00:59,320 --> 01:01:05,880
+clean i told it to build every phase so it
+went ahead and explained why that was a
+
+995
+01:01:05,880 --> 01:01:07,400
+fair trade-off here
+
+996
+01:01:07,400 --> 01:01:14,330
+but it's good to know the gate exists
+fifth a small honesty point from claude
+itself
+
+997
+01:01:14,330 --> 01:01:15,320
+in one story
+
+998
+01:01:15,320 --> 01:01:21,111
+the explanation tests passed the very
+first time because it had already written
+that
+
+999
+01:01:21,111 --> 01:01:21,800
+code while
+
+1000
+01:01:21,800 --> 01:01:27,602
+building the score so test first wasn't
+perfectly test first i like that it told
+me
+
+1001
+01:01:27,602 --> 01:01:29,000
+instead of hiding it
+
+1002
+01:01:29,320 --> 01:01:36,519
+and the last one is about the result
+itself the app works but look at the
+scores 58
+
+1003
+01:01:36,519 --> 01:01:37,560
+60 60. a lot
+
+1004
+01:01:37,560 --> 01:01:42,922
+of titles get zero for power words because
+the templates rarely use them the scoring
+
+1005
+01:01:42,922 --> 01:01:43,560
+is correct
+
+1006
+01:01:43,560 --> 01:01:48,435
+the templates are just boring which is
+exactly the kind of thing you only learn
+once
+
+1007
+01:01:48,435 --> 01:01:49,480
+you have a working
+
+1008
+01:01:49,480 --> 01:01:55,852
+version so if you try this yourself here
+are my three tips first spend real time on
+
+1009
+01:01:55,852 --> 01:01:57,080
+the constitution
+
+1010
+01:01:57,080 --> 01:02:03,366
+because every later stage copies its rules
+second don't skip clarify the defaults it
+
+1011
+01:02:03,366 --> 01:02:04,040
+picks are
+
+1012
+01:02:04,040 --> 01:02:09,325
+reasonable but they are not your decisions
+and third always run analyze before
+
+1013
+01:02:09,325 --> 01:02:10,680
+implement it costs a
+
+1014
+01:02:10,680 --> 01:02:16,783
+minute or two and in my case it saved a
+whole feature but the biggest lesson is
+the
+
+1015
+01:02:16,783 --> 01:02:17,960
+one from analyze
+
+1016
+01:02:17,960 --> 01:02:23,700
+the most expensive bug of the whole
+project was found in a markdown file and
+fixed
+
+1017
+01:02:23,700 --> 01:02:24,680
+in two minutes
+
+1018
+01:02:24,680 --> 01:02:33,096
+at zero lines of code that alone made the
+extra stages worth it for me so the final
+
+1019
+01:02:33,096 --> 01:02:35,530
+numbers about 41 minutes
+
+1020
+01:02:35,530 --> 01:02:44,320
+of ai time 60 out of 60 tasks 195 passing
+tests around 15 dollars of usage at api
+
+1021
+01:02:44,320 --> 01:02:46,490
+prices and a working
+
+1022
+01:02:46,490 --> 01:02:52,504
+tested accessible app where i wrote the
+requirements and claude wrote every line
+of
+
+1023
+01:02:52,504 --> 01:02:54,170
+code would i build this
+
+1024
+01:02:54,170 --> 01:02:59,519
+way again for anything bigger than a quick
+script yes the first 10 minutes feel slow
+
+1025
+01:02:59,519 --> 01:03:00,410
+because you're
+
+1026
+01:03:00,410 --> 01:03:05,937
+writing documents instead of code but
+those documents are what kept the ai
+honest
+
+1027
+01:03:05,937 --> 01:03:07,370
+every later stage had
+
+1028
+01:03:07,370 --> 01:03:13,547
+something to check itself against and it
+did who is this for if you already write
+
+1029
+01:03:13,547 --> 01:03:15,530
+code Spec Kit gives the ai
+
+1030
+01:03:15,530 --> 01:03:20,839
+what a good team lead gives a new
+developer clear requirements and a plan
+and if you
+
+1031
+01:03:20,839 --> 01:03:21,850
+don't write code
+
+1032
+01:03:21,850 --> 01:03:27,186
+it's even more useful because every
+document is in plain english you can read
+the
+
+1033
+01:03:27,186 --> 01:03:28,570
+spec disagree with it
+
+1034
+01:03:28,570 --> 01:03:34,261
+and change it without understanding a
+single line of typescript what would i
+improve
+
+1035
+01:03:34,261 --> 01:03:35,210
+next first the
+
+1036
+01:03:35,210 --> 01:03:41,082
+templates so titles score higher and sound
+less robotic second test the ai polish
+
+1037
+01:03:41,082 --> 01:03:42,170
+with a real key
+
+1038
+01:03:42,170 --> 01:03:47,263
+which i deliberately never did here and
+third try the newer converge step which
+
+1039
+01:03:47,263 --> 01:03:48,810
+checks the finished code
+
+1040
+01:03:48,810 --> 01:03:53,941
+against the spec and adds any missing work
+as a new task the full project is on
+
+1041
+01:03:53,941 --> 01:03:55,370
+GitHub including every
+
+1042
+01:03:55,370 --> 01:04:01,747
+spec plan and task file from this video so
+you can read exactly what claude read the
+
+1043
+01:04:01,747 --> 01:04:02,810
+link is in the
+
+1044
+01:04:02,810 --> 01:04:08,158
+description in the next episode we will
+take this app and do it properly a second
+
+1045
+01:04:08,158 --> 01:04:09,610
+time we'll write a new
+
+1046
+01:04:09,610 --> 01:04:16,022
+feature spec to fix those boring titles
+and use converts to see how Spec Kit
+handles
+
+1047
+01:04:16,022 --> 01:04:17,930
+changes to a project that
+
+1048
+01:04:17,930 --> 01:04:23,450
+already exists if you want to see that
+subscribe and i'll see you in episode 2

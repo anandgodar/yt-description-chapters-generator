@@ -15,5 +15,6 @@
     "noUncheckedIndexedAccess": false,
     "types": ["node"]
   },
+  "exclude": ["node_modules", "dist", "**/._*"],
   "include": ["src", "tests", "scripts", "vite.config.ts", "playwright.config.ts"]
 }

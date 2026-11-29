@@ -1,0 +1,84 @@
+{
+  "method": "Generated once with Intl.Segmenter('ja', { granularity: 'word' }) keeping isWordLike segments, on Node v25.2.1 (ICU 78.1). Not checked by hand: this proves the app's tokenizer agrees with Intl.Segmenter, not that the splits are linguistically right.",
+  "ownerSpotCheck": "pending",
+  "cues": [
+    {
+      "cue": 1,
+      "text": "synthetic fixture, written for tests",
+      "tokens": [
+        "synthetic",
+        "fixture",
+        "written",
+        "for",
+        "tests"
+      ]
+    },
+    {
+      "cue": 2,
+      "text": "こんにちは。今日は動画の撮影について話します。",
+      "tokens": [
+        "こんにちは",
+        "今日",
+        "は",
+        "動画",
+        "の",
+        "撮影",
+        "について",
+        "話",
+        "し",
+        "ます"
+      ]
+    },
+    {
+      "cue": 3,
+      "text": "まずカメラの位置を決めます。",
+      "tokens": [
+        "まず",
+        "カメラ",
+        "の",
+        "位置",
+        "を",
+        "決め",
+        "ます"
+      ]
+    },
+    {
+      "cue": 4,
+      "text": "カメラは目の高さに置くのが基本です。",
+      "tokens": [
+        "カメラ",
+        "は",
+        "目",
+        "の",
+        "高",
+        "さ",
+        "に",
+        "置く",
+        "の",
+        "が",
+        "基本",
+        "です"
+      ]
+    },
+    {
+      "cue": 5,
+      "text": "照明も大切です。窓の光を使うと自然に見えます。",
+      "tokens": [
+        "照明",
+        "も",
+        "大切",
+        "です",
+        "窓",
+        "の",
+        "光",
+        "を",
+        "使う",
+        "と",
+        "自然",
+        "に",
+        "見え",
+        "ます"
+      ]
+    }
+  ]
+}

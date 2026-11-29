@@ -1,0 +1,6 @@
+0:00 Welcome to the channel and thanks for joining me today for this long walkthrough
+0:15 First we set up the project and install every dependency we need for the build
+0:15 Then we look at the configuration file and what each option in it really does
+0:40 Next we write the parser and test it against the real caption files from the show
+1:10 After that we build the generator and check every chapter against the rules
+1:40 Finally we copy the description and paste it into the video details page online

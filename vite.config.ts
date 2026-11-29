@@ -10,9 +10,9 @@ export default defineConfig({
   build: { target: 'es2022' },
   test: {
     projects: [
-      { test: { name: 'unit', include: ['tests/unit/**/*.test.ts'], environment: 'node' } },
-      { test: { name: 'fixtures', include: ['tests/fixtures-suite/**/*.test.ts'], environment: 'node' } },
-      { test: { name: 'bench', include: ['tests/bench/**/*.bench.ts'], environment: 'node' } },
+      { test: { name: 'unit', include: ['tests/unit/**/*.test.ts'], environment: 'node', exclude: ['**/node_modules/**', '**/._*'] } },
+      { test: { name: 'fixtures', include: ['tests/fixtures-suite/**/*.test.ts'], environment: 'node', exclude: ['**/node_modules/**', '**/._*'] } },
+      { test: { name: 'bench', include: ['tests/bench/**/*.bench.ts'], environment: 'node', exclude: ['**/node_modules/**', '**/._*'] } },
     ],
     passWithNoTests: true,
   },
