@@ -55,7 +55,10 @@ export function editedNotes(draft: Draft, ctx: CheckContext): CheckResult[] {
   };
   const userText = (s: LineItem['status']) => s === 'edited' || s === 'user';
   for (const h of [...draft.hook, ...draft.summary] as LineItem[]) if (userText(h.status)) check(h.id, h.text);
-  for (const c of draft.chapters as ChapterItem[]) if (userText(c.status) && c.raw === null) check(c.id, c.title);
+  for (const c of draft.chapters as ChapterItem[]) {
+    const existing = draft.origin === 'existing-list' && !c.id.startsWith('ch-u');
+    if (userText(c.status) && !existing && c.title.trim() !== '') check(c.id, c.title);
+  }
   for (const t of draft.hashtags as HashtagItem[]) if (userText(t.status)) check(t.id, t.text.replace(/^#/, ''));
   return out;
 }

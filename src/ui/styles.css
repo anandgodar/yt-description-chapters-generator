@@ -94,3 +94,12 @@ button.link { background: none; border: none; padding: 0; color: var(--accent); 
 .segment.cited { border-color: var(--accent); }
 .seg-label { font-family: var(--mono); font-size: 0.85em; color: var(--muted); }
 .cited-label { color: var(--text); }
+.row-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
+button.small { padding: 0.2rem 0.6rem; font-size: 0.9rem; }
+button.add { margin-top: 0.6rem; }
+.cap-row { margin-top: 0.75rem; display: flex; flex-direction: column; gap: 0.25rem; }
+.cap-row input { max-width: 7rem; }
+dialog { background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 8px; max-width: min(32rem, calc(100vw - 2rem)); }
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+.dialog-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: flex-end; }
+.status-list .status button { margin-left: 0.5rem; }

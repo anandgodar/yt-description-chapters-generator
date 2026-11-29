@@ -18,3 +18,4 @@ export { normalizeInput } from './text/normalize';
 export { removeFillers } from './generate/fillers';
 export { validateDescriptionBytes, validateBannedChars } from './validate/description';
 export { validateHashtagTotal, validateHashtagItems, countHashtags } from './validate/hashtags';
+export { editItem, approveItem, addItem, removeItem, setHashtagCap, applyFix } from './edit/reducers';
