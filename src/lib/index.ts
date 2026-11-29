@@ -15,3 +15,6 @@ export { validateChapters } from './validate/chapters';
 export { copyConfirmation } from './validate/messages';
 export { detectFormat } from './parse/detect';
 export { normalizeInput } from './text/normalize';
+export { removeFillers } from './generate/fillers';
+export { validateDescriptionBytes, validateBannedChars } from './validate/description';
+export { validateHashtagTotal, validateHashtagItems, countHashtags } from './validate/hashtags';

@@ -223,6 +223,8 @@ export interface ItemSpan {
   readonly end: number;
   /** Offset inside the copy text where the item's editable text begins. */
   readonly textStart: number;
+  /** Human name of the item, e.g. "hook sentence 1", "chapter 2 title". */
+  readonly label?: string;
 }
 
 /** R-2 unit (sentence or caption phrase). */

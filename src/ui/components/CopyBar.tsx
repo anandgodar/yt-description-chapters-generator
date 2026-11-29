@@ -1,5 +1,6 @@
 import type { CopyEvaluation, CopyTarget } from '../../lib/index';
 import { ARIA_SHORTCUTS } from '../platform/shortcuts';
+import { StatusList } from './StatusList';
 
 const LABELS: Record<CopyTarget, string> = {
   hook: 'Copy hook', summary: 'Copy summary', chapters: 'Copy chapters', hashtags: 'Copy hashtags', description: 'Copy full description',
@@ -30,6 +31,7 @@ export function CopyBar({ targets, evaluations, onCopy }: {
               <span id={`copy-${t}-reason`} data-testid={`copy-${t}-state`} className={`state state-${e.state}`}>
                 <span aria-hidden="true">{e.state === 'ready' ? '✓ ' : e.state === 'blocked' ? '✕ ' : '– '}</span>{reason}
               </span>
+              <StatusList rows={[...e.blocking, ...e.notes].map((r, i) => ({ id: `copy-${t}-check-${i}`, result: r }))} label={`${LABELS[t].replace('Copy ', '')} checks`} />
             </li>
           );
         })}

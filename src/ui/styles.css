@@ -86,3 +86,11 @@ kbd { font-family: var(--mono); font-size: 0.8em; margin-left: 0.35rem; opacity:
 .live { max-width: 1400px; margin: 0 auto; padding: 0 1rem 1rem; }
 .live [role="status"]:not(:empty), .live [role="alert"]:not(:empty) { padding: 0.5rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; margin-top: 0.5rem; background: var(--surface); }
 .live [role="alert"]:not(:empty) { color: var(--bad); }
+.items { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.6rem; }
+.item-row { display: flex; flex-direction: column; gap: 0.25rem; }
+button.link { background: none; border: none; padding: 0; color: var(--accent); text-decoration: underline; align-self: flex-start; }
+.source-viewer .segments { list-style: none; padding: 0; margin: 0; max-height: 28rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.25rem; }
+.segment { padding: 0.2rem 0.4rem; border: 2px solid transparent; border-radius: 4px; overflow-wrap: anywhere; }
+.segment.cited { border-color: var(--accent); }
+.seg-label { font-family: var(--mono); font-size: 0.85em; color: var(--muted); }
+.cited-label { color: var(--text); }

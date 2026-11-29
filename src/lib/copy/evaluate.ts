@@ -1,10 +1,17 @@
-// evaluateCopyTargets (R-13): build each target's exact clipboard text and check that text.
-import type { CheckContext, CheckResult, CopyEvaluation, CopyTarget, Draft } from '../types';
+// evaluateCopyTargets (R-13): build each target's exact clipboard text, check that text, and
+// assign every result to targets through the FR-019a matrix (blockingMatrix.ts).
+import type { CheckContext, CheckResult, CopyEvaluation, CopyTarget, Draft, HashtagItem, LineItem, ChapterItem } from '../types';
 import { utf8ByteLength, charCount } from '../text/count';
+import { formatTimestamp } from '../parse/timestamp';
 import { validateTitle } from '../validate/title';
 import { validateChapters } from '../validate/chapters';
-import { assembleChapters } from './assemble';
-import { flaggedChapterAttribution } from '../validate/messages';
+import { validateBannedChars, validateDescriptionBytes } from '../validate/description';
+import { validateHashtagItems, validateHashtagTotal } from '../validate/hashtags';
+import { assembleAll, assembleChapters, isIncluded } from './assemble';
+import { targetsFor } from './blockingMatrix';
+import { durationShort, flaggedChapterAttribution, groundingEditedNote } from '../validate/messages';
+import { checkGrounding } from '../ground/grounding';
+import { wordTokens } from '../text/tokenize';
 
 export const TARGETS: readonly CopyTarget[] = ['hook', 'summary', 'chapters', 'hashtags', 'description'];
 
@@ -29,22 +36,60 @@ export function chapterChecks(draft: Draft, ctx: CheckContext, text: string): Ch
   });
 }
 
-function evaluation(target: CopyTarget, text: string, blocking: CheckResult[], notes: CheckResult[], omitted: number, items: number, empty: boolean): CopyEvaluation {
-  return {
-    target, text, state: empty ? 'empty' : blocking.length ? 'blocked' : 'ready',
-    blocking, notes, omittedFlagged: omitted, bytes: utf8ByteLength(text), chars: charCount(text), items,
+/** Source keys for edited lines (FR-018a): whole transcript + title + duration, never other edits. */
+export function typedSourceKeys(ctx: CheckContext): Set<string> {
+  const keys = new Set(ctx.index.transcriptKeys);
+  for (const t of wordTokens(`${ctx.details.title} ${ctx.details.durationText}`)) keys.add(t.key);
+  return keys;
+}
+
+/** FR-018a notes for edited and user-added lines (existing-list chapters get none). */
+export function editedNotes(draft: Draft, ctx: CheckContext): CheckResult[] {
+  const keys = typedSourceKeys(ctx);
+  const lang = ctx.transcript.language;
+  const out: CheckResult[] = [];
+  const check = (id: string, text: string) => {
+    const g = checkGrounding(text, keys, lang, 'transcript+typed');
+    if (!g.ok) out.push({ ruleId: 'grounding.edited-note', status: 'fail', severity: 'note', location: { target: 'description', itemId: id },
+      message: groundingEditedNote(g.missing), fix: null, causedBy: [] });
   };
+  const userText = (s: LineItem['status']) => s === 'edited' || s === 'user';
+  for (const h of [...draft.hook, ...draft.summary] as LineItem[]) if (userText(h.status)) check(h.id, h.text);
+  for (const c of draft.chapters as ChapterItem[]) if (userText(c.status) && c.raw === null) check(c.id, c.title);
+  for (const t of draft.hashtags as HashtagItem[]) if (userText(t.status)) check(t.id, t.text.replace(/^#/, ''));
+  return out;
 }
 
 export function evaluateCopyTargets(draft: Draft, ctx: CheckContext): Record<CopyTarget, CopyEvaluation> {
-  const titleFails = validateTitle(ctx.details.title);
-  const out = {} as Record<CopyTarget, CopyEvaluation>;
-  for (const t of TARGETS) out[t] = evaluation(t, '', titleFails, [], 0, 0, true);
+  const a = assembleAll(draft);
+  const all: { r: CheckResult; only?: CopyTarget }[] = [];
+  const push = (rs: readonly CheckResult[], only?: CopyTarget) => rs.forEach((r) => all.push({ r, ...(only ? { only } : {}) }));
 
-  const ch = assembleChapters(draft);
-  const checks = draft.chapters.length ? chapterChecks(draft, ctx, ch.text) : [];
-  out.chapters = evaluation('chapters', ch.text,
-    [...titleFails, ...checks.filter((r) => r.status === 'fail' && r.severity === 'blocking')],
-    checks.filter((r) => r.severity === 'note'), ch.omitted, ch.items, draft.chapters.length === 0);
+  push(validateTitle(ctx.details.title));
+  // Text-level checks run on the exact text of the target they belong to.
+  for (const t of TARGETS) push(validateBannedChars(a[t].text, t, a[t].spans), t);
+  if (draft.chapters.length) push(chapterChecks(draft, ctx, a.chapters.text));
+  push(validateDescriptionBytes(a.description.text));
+  push(validateHashtagTotal(ctx.details.title, a.description.text));
+  push(validateHashtagItems(draft.hashtags.filter((h) => isIncluded(h.status))));
+  push(editedNotes(draft, ctx));
+  const end = ctx.transcript.endMs;
+  if (ctx.details.durationMs !== null && end !== null && ctx.details.durationMs < end) {
+    push([{ ruleId: 'duration.short', status: 'fail', severity: 'note', location: { target: 'duration' },
+      message: durationShort(formatTimestamp(ctx.details.durationMs), formatTimestamp(end)), fix: null, causedBy: [] }]);
+  }
+
+  const out = {} as Record<CopyTarget, CopyEvaluation>;
+  for (const t of TARGETS) {
+    const mine = all.filter((x) => x.only === undefined || x.only === t).map((x) => x.r);
+    const blocking = mine.filter((r) => targetsFor(r).blocks.includes(t));
+    const notes = mine.filter((r) => targetsFor(r).notes.includes(t) || (t === 'hashtags' && r.ruleId === 'hashtags.shape'));
+    const asm = a[t];
+    const empty = t === 'chapters' ? draft.chapters.length === 0 : asm.text === '' && asm.omitted === 0;
+    out[t] = {
+      target: t, text: asm.text, state: empty ? 'empty' : blocking.length ? 'blocked' : 'ready',
+      blocking, notes, omittedFlagged: asm.omitted, bytes: utf8ByteLength(asm.text), chars: charCount(asm.text), items: asm.items,
+    };
+  }
   return out;
 }
