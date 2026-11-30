@@ -1,8 +1,7 @@
 <!--
 Sync Impact Report (v1.2.0)
 ===========================
-STATUS: PENDING OWNER APPROVAL. Governance requires the project owner to approve this amendment
-before it is committed. Not committed.
+STATUS: APPROVED by the project owner on 2026-11-29 and committed by the owner (d695dbe).
 
 Version change: 1.1.0 → 1.2.0
 Bump rationale: MINOR. Principle V gains one bullet that expands guidance on fixtures in a
