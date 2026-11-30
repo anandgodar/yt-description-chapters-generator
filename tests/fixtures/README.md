@@ -52,21 +52,20 @@ satisfy FX-1.
 
 The > 5 MB input is generated inside `tests/unit/parse/input.test.ts` at run time and never committed.
 
-## FX-1 synthetic fixtures (`transcripts/synthetic-*`) — pending the v1.2.0 amendment
+## FX-1 synthetic fixtures (`transcripts/synthetic-*`)
 
-These are **synthetic** — written for tests, not real transcripts. The approved constitution v1.1.0
-(Principle V) asks for *real* fixtures including non-English and right-to-left text; the repository
-has only English real transcripts. These files are a stop-gap that is acceptable only under the
-proposed constitution v1.2.0 amendment, which is **pending owner approval**. Each entry below is
-therefore **pending the v1.2.0 amendment**. Replace them with real transcripts when the owner
-supplies them.
+These are **synthetic** — written for tests, not real transcripts. Constitution v1.2.0 (Principle V,
+approved by the owner 2026-11-29, commit d695dbe) keeps real transcripts required for the creator's
+language (English) and allows labelled synthetic fixtures for languages and scripts the creator does
+not publish in, such as these non-English and right-to-left files. Replace them with real
+transcripts when the owner supplies them.
 
-Labelling (proposed v1.2.0 three-place rule): `synthetic` in the filename, the first cue / first line
+Labelling (v1.2.0 three-place rule): `synthetic` in the filename, the first cue / first line
 says "synthetic fixture, written for tests", and an entry in this table.
 
 | File | Author / method | Content | Status |
 |---|---|---|---|
-| `synthetic-ja-01.srt` | **synthetic**. Written by Claude (AI assistant) for tests; regenerate with `scripts/fx1/write-fx1.py` | Japanese (no spaces between words), 45 cues × 3 s (2:14.8), punctuated with `。`; first cue is the synthetic label | pending the v1.2.0 amendment |
-| `synthetic-ja-01.tokens.json` | **synthetic** expectation. Generated with `Intl.Segmenter('ja', { granularity: 'word' })` (`isWordLike`) by `scripts/fx1/ja-tokens.mjs` on Node v25.2.1 / ICU 78.1 (the implementing machine; Node 24 LTS was not installed there). **Not checked by hand**: the suite only proves the app's tokenizer agrees with `Intl.Segmenter`, not that the splits are linguistically right | expected word tokens for cues 1–5 | pending the v1.2.0 amendment. **[OWNER] spot-check pending: 5 cues** — the owner or a Japanese reader checks the token lists of cues 1, 2, 3, 4 and 5 and records the result and date here: *not yet done* |
-| `synthetic-ar-01.srt` | **synthetic**. Written by Claude (AI assistant) for tests; `scripts/fx1/write-fx1.py` | Arabic (RTL), 45 cues × 3 s (2:14.8), punctuated with `؟` and `.`, no `<` or `>`; first cue is the synthetic label (Arabic label first, then the English "synthetic fixture, written for tests", so the first strong character stays right-to-left) | pending the v1.2.0 amendment |
-| `synthetic-ar-01-untimed.txt` | **synthetic**. Same Arabic text as paragraphs (6 cues each); `scripts/fx1/write-fx1.py` | untimed Arabic plain text; first line is the synthetic label | pending the v1.2.0 amendment |
+| `synthetic-ja-01.srt` | **synthetic**. Written by Claude (AI assistant) for tests; regenerate with `scripts/fx1/write-fx1.py` | Japanese (no spaces between words), 45 cues × 3 s (2:14.8), punctuated with `。`; first cue is the synthetic label | synthetic; allowed under v1.2.0 |
+| `synthetic-ja-01.tokens.json` | **synthetic** expectation. Generated with `Intl.Segmenter('ja', { granularity: 'word' })` (`isWordLike`) by `scripts/fx1/ja-tokens.mjs` on Node v25.2.1 / ICU 78.1 (the implementing machine; Node 24 LTS was not installed there). **Not checked by hand**: the suite only proves the app's tokenizer agrees with `Intl.Segmenter`, not that the splits are linguistically right | expected word tokens for cues 1–5 | synthetic; allowed under v1.2.0. **[OWNER] spot-check pending: 5 cues** — the owner or a Japanese reader checks the token lists of cues 1, 2, 3, 4 and 5 and records the result and date here: *not yet done* |
+| `synthetic-ar-01.srt` | **synthetic**. Written by Claude (AI assistant) for tests; `scripts/fx1/write-fx1.py` | Arabic (RTL), 45 cues × 3 s (2:14.8), punctuated with `؟` and `.`, no `<` or `>`; first cue is the synthetic label (Arabic label first, then the English "synthetic fixture, written for tests", so the first strong character stays right-to-left) | synthetic; allowed under v1.2.0 |
+| `synthetic-ar-01-untimed.txt` | **synthetic**. Same Arabic text as paragraphs (6 cues each); `scripts/fx1/write-fx1.py` | untimed Arabic plain text; first line is the synthetic label | synthetic; allowed under v1.2.0 |
